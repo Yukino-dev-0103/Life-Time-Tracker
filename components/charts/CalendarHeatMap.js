@@ -1,4 +1,5 @@
 var React = require('react');
+var i18n = require('../../utils/i18n');
 var d3 = require('d3');
 var Moment = require('moment');
 var Q = require('q');
@@ -127,9 +128,9 @@ var CalendarHeatMap = React.createClass({
         }
         return (
             <div className="ltt_c-calendarHeapMap-streak">
-                <span className="streakItem">Current Streak: {currentStreak}</span>
-                {currentStreak === 0 && lastActiveDate ? <span className="streakItem">last activite is {new Moment(lastActiveDate).from(today)}</span> : null}
-                <span className="streakItem">Longest Streak: {longestStreak}</span>
+                <span className="streakItem">{i18n.t('heatmap.currentStreak', {count: currentStreak})}</span>
+                {currentStreak === 0 && lastActiveDate ? <span className="streakItem">{i18n.t('heatmap.lastActive', {time: new Moment(lastActiveDate).from(today)})}</span> : null}
+                <span className="streakItem">{i18n.t('heatmap.longestStreak', {count: longestStreak})}</span>
             </div>
         );
     },
@@ -203,11 +204,11 @@ function getCurrentStreak(data) {
         cellPadding: cellPadding,
         tooltip: true,
         subDomainTitleFormat: {
-            empty: 'No data'
+            empty: i18n.t('heatmap.noData')
         },
         legendColor: this.props.legendColor,
         subDomainDateFormat: function(date) {
-            return Moment(date).format('D号 dddd');
+            return Moment(date).format(i18n.getLanguage() === 'zh' ? 'D号 dddd' : 'D dddd');
         }
     };
     calendar.init(_.extend({}, defaulOptions, options));

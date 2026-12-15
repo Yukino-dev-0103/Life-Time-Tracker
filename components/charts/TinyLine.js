@@ -8,7 +8,8 @@ var TinyLine = React.createClass({
         return {
             value: 0,
             height: 20,
-            width: 60
+            width: 60,
+            fill: '#818cf8'
         };
     },
 

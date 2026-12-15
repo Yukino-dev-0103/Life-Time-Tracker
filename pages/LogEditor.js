@@ -3,6 +3,7 @@
  */
 
 var React = require('react');
+var i18n = require('../utils/i18n');
 var $ = require('jquery');
 var numeral = require('numeral');
 var Router = require('react-router');
@@ -123,7 +124,7 @@ var Page = React.createClass({
                             </SwiperSlide>
                         </Swiper>
                         <ButtonToolbar>
-                            <Button bsSize='xsmall'><Link to={"/reports/today?date=" + date}>More Detail</Link></Button>
+                            <Button bsSize='xsmall'><Link to={"/reports/today?date=" + date}>{i18n.t('editor.moreDetail')}</Link></Button>
                         </ButtonToolbar>
                         <div className="overtimeLog" ref="overtimeLog"></div>
                         <TaskInfo ref="taskInfo"/>
@@ -361,7 +362,7 @@ var TaskInfo = React.createClass({
     render: function () {
         return (
             <div className="ltt_c-page-logEditor-taskInfo">
-                { this.state.finishAmount > 0 ? <p>Finish task: {this.state.finishAmount}</p> : null }
+                { this.state.finishAmount > 0 ? <p>{i18n.t('editor.finishTask', {count: this.state.finishAmount})}</p> : null }
                 { this.state.unfinishAmount > 0 ? <p>Unfinish logs: {this.state.unfinishAmount}</p> : null }
             </div>
         )
@@ -390,14 +391,14 @@ var DateGoToWindow = React.createClass({
     render: function () {
         var inputBoxStyle = {'text-indent': '10px', 'padding': '2px 10px 2px 0'};
         return (
-            <Modal {...this.props} title="Goto any day" bsStyle="primary" animation={false}>
+            <Modal {...this.props} title={i18n.t('editor.gotoTitle')} bsStyle="primary" animation={false}>
                 <div className="modal-body">
                   <input type="text" placeholder="YYYY-MM-DD" value={this.state.value} style={inputBoxStyle}
                     ref="input" onChange={this.onDateChange} onKeyDown={this.onKeyDown}/>
                 </div>
                 <div className="modal-footer">
-                  <Button onClick={this.props.onRequestHide}>Close</Button>
-                  <Button bsStyle="primary" onClick={this.goto}>Goto</Button>
+                  <Button onClick={this.props.onRequestHide}>{i18n.t('common.close')}</Button>
+                  <Button bsStyle="primary" onClick={this.goto}>{i18n.t('editor.goto')}</Button>
                 </div>
             </Modal>
         );
@@ -596,7 +597,7 @@ var FilterableList = React.createClass({
         var items = this.props.items;
         return (
             <div className="ltt_c-filterableList">
-                <SearchBox placeholder="search here"/>
+                <SearchBox placeholder={i18n.t('editor.searchHere')}/>
                 <div className="ltt_c-filterableList-list scrollable">
                 {items.map(function (item) {
                     var selected = item.key === select;

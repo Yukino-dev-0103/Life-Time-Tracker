@@ -1,5 +1,6 @@
 'use strict';
 var React = require('react');
+var i18n = require('../../utils/i18n');
 var cx = React.addons.classSet;
 var Router = require('react-router');
 var _ = require('lodash');
@@ -249,16 +250,16 @@ var LogEditor = React.createClass({
                             <Button onClick={this.openReport} bsSize='small' title="open report"><i className="fa fa-line-chart"/></Button>
                             <Button onClick={this.sortLogs} bsSize='small' title="sort logs"><i className="fa fa-sort-alpha-asc"></i></Button>
                             <Button onClick={this.openHelpDoc} bsSize='small' title="open help document"><i className="fa fa-book"></i></Button>
-                            <DropdownButton bsSize='small' title='Copy' onSelect={this.copyTaskFromPast}>
-                                <MenuItem eventKey='today'>today</MenuItem>
-                                <MenuItem eventKey='yesterday'>yesterday</MenuItem>
-                                <MenuItem eventKey='week'>this week</MenuItem>
-                                <MenuItem eventKey='week'>this month</MenuItem>
+                            <DropdownButton bsSize='small' title={i18n.t('editor.copy')} onSelect={this.copyTaskFromPast}>
+                                <MenuItem eventKey='today'>{i18n.t('editor.today')}</MenuItem>
+                                <MenuItem eventKey='yesterday'>{i18n.t('editor.yesterday')}</MenuItem>
+                                <MenuItem eventKey='week'>{i18n.t('editor.thisWeek')}</MenuItem>
+                                <MenuItem eventKey='week'>{i18n.t('editor.thisMonth')}</MenuItem>
                                 <MenuItem divider />
-                                <MenuItem eventKey='last_3_days'>last three days</MenuItem>
-                                <MenuItem eventKey='last_7_days'>last seven days</MenuItem>
-                                <MenuItem eventKey='last_15_days'>last fifeen days</MenuItem>
-                                <MenuItem eventKey='last_month'>last month</MenuItem>
+                                <MenuItem eventKey='last_3_days'>{i18n.t('editor.last3Days')}</MenuItem>
+                                <MenuItem eventKey='last_7_days'>{i18n.t('editor.last7Days')}</MenuItem>
+                                <MenuItem eventKey='last_15_days'>{i18n.t('editor.last15Days')}</MenuItem>
+                                <MenuItem eventKey='last_month'>{i18n.t('editor.lastMonth')}</MenuItem>
                              </DropdownButton>
                         </ButtonToolbar>
                     </div>
@@ -273,10 +274,10 @@ var LogEditor = React.createClass({
                     </SlidePanel>
                     <SlidePanel className="helpDoc" ref="helpDoc" open={false} style={{padding: 20}}>
                         <TabbedArea>
-                            <TabPane eventKey="shortcut" tab="Shortcuts">
+                            <TabPane eventKey="shortcut" tab={i18n.t('editor.shortcuts')}>
                                 <HelpDocument src="./help/editor.shortcuts.md"/>
                             </TabPane>
-                            <TabPane eventKey="logExample" tab="Log Example">
+                            <TabPane eventKey="logExample" tab={i18n.t('editor.logExample')}>
                                 <HelpDocument src="./help/editor.logExample.md"/>
                             </TabPane>
                         </TabbedArea>
@@ -2173,23 +2174,23 @@ var Accomplishment = React.createClass({
             <div className="ltt_c-logEditor-accomplishment">
             {this.state.projects.length > 0 ?
                 <OverlayTrigger trigger="click" placement="bottom"
-                    overlay={this.renderPopOver(this.state.projects, "Project Today Achievement", function (proj) { return Util.getProjectUrl(proj)})}>
+                    overlay={this.renderPopOver(this.state.projects, i18n.t('editor.projectAchievement'), function (proj) { return Util.getProjectUrl(proj)})}>
                     <span className="accomplishment-item projects">
-                        project: <span className="ltt_c-number">{this.state.projects.length}</span>
+                        {i18n.t('editor.projectLabel')} <span className="ltt_c-number">{this.state.projects.length}</span>
                     </span>
                 </OverlayTrigger> : null}
             {this.state.versions.length > 0 ?
                 <OverlayTrigger trigger="click" placement="bottom"
-                    overlay={this.renderPopOver(this.state.versions, "Version Today Achievement", function (version) { return Util.getVersionUrl(version);})}>
+                    overlay={this.renderPopOver(this.state.versions, i18n.t('editor.versionAchievement'), function (version) { return Util.getVersionUrl(version);})}>
                     <span className="accomplishment-item task">
-                        version: <span className="ltt_c-number">{this.state.versions.length}</span>
+                        {i18n.t('editor.versionLabel')} <span className="ltt_c-number">{this.state.versions.length}</span>
                     </span>
                 </OverlayTrigger> : null}
             {this.state.tasks.length > 0 ?
                 <OverlayTrigger trigger="click" placement="bottom"
-                    overlay={this.renderPopOver(this.state.tasks, "Task Today Achievement", function (task) { return Util.getTaskUrl(task)})}>
+                    overlay={this.renderPopOver(this.state.tasks, i18n.t('editor.taskAchievement'), function (task) { return Util.getTaskUrl(task)})}>
                     <span className="accomplishment-item task">
-                        task:<span className="ltt_c-number">{this.state.tasks.length}</span>
+                        {i18n.t('editor.taskLabel')}<span className="ltt_c-number">{this.state.tasks.length}</span>
                     </span>
                 </OverlayTrigger> : null}
             </div>
@@ -2303,8 +2304,8 @@ var LogProgress = React.createClass({
         return <div className="ltt_c-LogProgress">
             <Progress value={state.done} max={state.total}/>
             {this.renderSelectionInfo()}
-            <div className="ltt-time">Total time: {Util.displayTime(this.state.totalTime)}</div>
-            <div className="ltt-time">Estimated Time: {Util.displayTime(this.state.estimatedTime)}</div>
+            <div className="ltt-time">{i18n.t('editor.totalTime', {time: Util.displayTime(this.state.totalTime)})}</div>
+            <div className="ltt-time">{i18n.t('editor.estimatedTime', {time: Util.displayTime(this.state.estimatedTime)})}</div>
         </div>
     },
 

@@ -3,6 +3,7 @@
  */
 
 var React = require('react');
+var i18n = require('../utils/i18n');
 var Q = require('q');
 var Router = require('react-router');
 var RouteHandler = Router.RouteHandler;
@@ -71,7 +72,7 @@ var Projects = React.createClass({
                     <div className="ltt_c-page-projects-filter">
                         <DateRangePicker ref="dateRange" start={this.state.startDate} end={this.state.endDate}
                             onDateRangeChange={this.onDateRangeChange}/>
-                        <input ref="nameInput" type="text" placeholder="Filter with project name"
+                        <input ref="nameInput" type="text" placeholder={i18n.t('projects.filterByName')}
                             className="ltt_c-page-projects-filter-name"
                             onChange={function(e) {
                                 var text = e.target.value;

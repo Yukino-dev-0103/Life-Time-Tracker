@@ -3,6 +3,7 @@
  */
 
 var React = require('react');
+var i18n = require('../utils/i18n');
 var Moment = require('moment');
 var _ = require('lodash');
 var PureRenderMixin = require('react/addons').addons.PureRenderMixin;
@@ -44,7 +45,7 @@ var RelationReport = React.createClass({
                     period="month"
                     onDateRangeChange={this.onDateRangeChange}/>
             <TabbedArea style={{marginTop: 10}}>
-                <TabPane eventKey="cluster" tab="Cluster">
+                <TabPane eventKey="cluster" tab={i18n.t('reports.cluster')}>
                     <RankBar className="chart"
                         type="peoples"
                         backgroundColor="rgba(255, 255, 255, 0.1)"
@@ -53,7 +54,7 @@ var RelationReport = React.createClass({
                             end: this.state.end
                         }}/>
                 </TabPane>
-                <TabPane eventKey="rank" tab="Rank">
+                <TabPane eventKey="rank" tab={i18n.t('reports.rank')}>
                     {this.state.relationData ? <NodeChart  height={300} data={this.state.relationData}/> : null}
                 </TabPane>
             </TabbedArea>

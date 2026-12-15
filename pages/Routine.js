@@ -3,6 +3,7 @@
  */
 
 var React = require('react');
+var i18n = require('../utils/i18n');
 var _ = require('lodash');
 var Moment = require('moment');
 var Router = require('react-router');
@@ -50,7 +51,7 @@ module.exports = React.createClass({
     renderTagsRoutine: function (tags) {
         if (_.isEmpty(tags)) { return null; }
         return [
-            <h3>Tags Routine</h3>
+            <h3>{i18n.t('routine.tags')}</h3>
         ].concat(tags.map(function (tag) {
             return <Tag>
                 {tag._id}
@@ -63,7 +64,7 @@ module.exports = React.createClass({
     renderTaskRoutine: function (tasks) {
         if (_.isEmpty(tasks)) { return null; }
         return [
-            <h3>Task Routine</h3>,
+            <h3>{i18n.t('routine.task')}</h3>,
             <List items={tasks} onOpenItem={function (task) {
                 var useVersion = task.versionId;
                 var url;
@@ -80,7 +81,7 @@ module.exports = React.createClass({
     renderProjectRoutine: function (projects) {
         if (_.isEmpty(projects)) { return null; }
         return [
-            <h3>Project Routine</h3>,
+            <h3>{i18n.t('routine.project')}</h3>,
             <List items={projects} onOpenItem={function (project) {
                 var url = '/projects/' + project._id;
                 this.transitionTo(url);
@@ -91,7 +92,7 @@ module.exports = React.createClass({
     renderVersionRoutine: function (versions) {
         if (_.isEmpty(versions)) { return null; }
         return [
-            <h3>Version Routine</h3>,
+            <h3>{i18n.t('routine.version')}</h3>,
             <List items={versions} onOpenItem={function (version) {
                 var url = '/projects/' + version.projectId + '/versions/' + version._id;
                 this.transitionTo(url);

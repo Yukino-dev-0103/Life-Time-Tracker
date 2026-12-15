@@ -3,6 +3,7 @@
  */
 
 var React = require('react');
+var i18n = require('../utils/i18n');
 var $ = require('jquery');
 var Moment = require('moment');
 var ReactBootStrap = require('react-bootstrap');
@@ -70,11 +71,11 @@ module.exports = React.createClass({
         return <div className="ltt_c-page ltt_c-page-Affects">
             <div className="ltt_c-page-Affects-content">
                 <div className="ltt_c-page-Affects-content-header">
-                    <div className="ltt_c-page-Affects-content-header-title">情绪管理</div>
+                    <div className="ltt_c-page-Affects-content-header-title">{i18n.t('affects.title')}</div>
                     <ModalTrigger modal={<RecordModal className="ltt_c-RecordModal"
                         negativeAffects={negativeAffects}
                         positiveAffects={positiveAffects}/>}>
-                        <Button bsSize="medium">New Record</Button>
+                        <Button bsSize="medium">{i18n.t('affects.newRecord')}</Button>
                     </ModalTrigger>
                 </div>
                 <Grid className="ltt_c-page-Affects-content-chart">
@@ -244,14 +245,14 @@ var Aside = React.createClass({
 
     render: function () {
         if (this.state.loadError) {
-            Notify.error('加载失败');
+            Notify.error(i18n.t('affects.loadFailed'));
         }
         return <aside className="ltt_c-page-Affects-sidebar">
             <TabbedArea defaultActiveKey={1} animation={false}>
-                <TabPane eventKey={1} tab="Positive">
+                <TabPane eventKey={1} tab={i18n.t('affects.positive')}>
                     <AffectsList items={this.state.positiveAffects} type="P"/>
                 </TabPane>
-                <TabPane eventKey={2} tab="Negative">
+                <TabPane eventKey={2} tab={i18n.t('affects.negative')}>
                     <AffectsList items={this.state.negativeAffects} type="N"/>
                 </TabPane>
             </TabbedArea>
@@ -302,15 +303,15 @@ var RecordModal = React.createClass({
     render: function() {
         var that = this;
         return (
-            <Modal {...this.props} bsStyle="primary" title="记录情绪" animation={true}>
+            <Modal {...this.props} bsStyle="primary" title={i18n.t('affects.modalTitle')} animation={true}>
                 <div className="modal-body">
-                    <h1>Positive</h1>
+                    <h1>{i18n.t('affects.positive')}</h1>
                     <div className="affectList">
                         {this.props.positiveAffects.map(function (affect){
                             return <AffectRange affect={affect} onChange={that._onValueChange}/>;
                         })}
                     </div>
-                    <h1>Negative</h1>
+                    <h1>{i18n.t('affects.negative')}</h1>
                     <div className="affectList">
                         {this.props.negativeAffects.map(function (affect){
                             return <AffectRange affect={affect} onChange={that._onValueChange}/>;
@@ -318,8 +319,8 @@ var RecordModal = React.createClass({
                     </div>
                 </div>
                 <div className="modal-footer">
-                    <Button onClick={this.props.onRequestHide}>Close</Button>
-                    <Button bsStyle="primary" onClick={this._onSave}>Save</Button>
+                    <Button onClick={this.props.onRequestHide}>{i18n.t('common.close')}</Button>
+                    <Button bsStyle="primary" onClick={this._onSave}>{i18n.t('common.save')}</Button>
                 </div>
             </Modal>
         );
@@ -384,7 +385,7 @@ var AffectsList = React.createClass({
                 return <Affect affect={affect}/>
             })}
             <div className="ltt_c-AffectsList-item ltt_c-AffectsList-add">
-                <AffectTextInput onSave={this.newAffect} placeholder="Add New Affect"/>
+                <AffectTextInput onSave={this.newAffect} placeholder={i18n.t('affects.addNew')}/>
             </div>
         </div>
     },

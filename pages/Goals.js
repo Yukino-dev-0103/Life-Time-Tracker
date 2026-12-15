@@ -24,6 +24,7 @@ var CreateAddGoalModal = require('../components/Goal/GoadEditWindow');
 
 /** Actions */
 var GoalAction = require('../actions/GoalAction');
+var i18n = require('../utils/i18n');
 
 /** Store */
 var GoalStore = require('../stores/GoalStore');
@@ -71,9 +72,9 @@ module.exports = React.createClass({
         return (
             <div className="ltt_c-page-Goals">
                 <h3>
-                    Goals
+                    {i18n.t('goals.title')}
                     <ModalTrigger modal={<CreateAddGoalModal onSave={this.addGoal}/>} ref="modalTrigger">
-                        <Button bsSize="medium" style={{float: 'right'}}>New Goal</Button>
+                        <Button bsSize="medium" style={{float: 'right'}}>{i18n.t('goals.new')}</Button>
                     </ModalTrigger>
                 </h3>
                 <GoalList goals={this.state.goals} ref="goalList" onEdit={this.editGoal} onDelete={this.deleteGoal}/>

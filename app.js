@@ -46,6 +46,7 @@ var MemStore = require('./stores/MemStore');
 /** Utils */
 var Util =require('./utils/Util');
 var DataAPI = require('./utils/DataAPI');
+var i18n = require('./utils/i18n');
 var Bus = require('./utils/Bus');
 window.__LttBus__ = Bus;
 var NWBridge = require('./NWBridge');
@@ -59,7 +60,8 @@ var App = React.createClass({
     getInitialState: function () {
         return {
             openNav: true,
-            isFullscreen: false
+            isFullscreen: false,
+            lang: i18n.getLanguage()
         };
     },
 
@@ -67,25 +69,34 @@ var App = React.createClass({
     render: function () {
         var clsObj = {ltt: true};
         var className = cx(clsObj);
+        var lang = this.state.lang;
         return (
             <div className={className}>
                 <Header
+                    key={'header-' + lang}
                     isFullscreen={this.state.isFullscreen}
                     onEnterFullscreen={this.enterFullscreen}
                     onLeaveFullscreen={this.leaveFullscreen}/>
                 <div className="ltt_c-outerContainer">
-                    <Nav initialMenuItem={this.getCurrentPage()} ref="nav"/>
+                    <Nav key={'nav-' + lang} initialMenuItem={this.getCurrentPage()} ref="nav"/>
                     <section className="ltt_c-innerContainer">
-                        <RouteHandler/>
+                        <RouteHandler key={'route-' + lang}/>
                     </section>
                 </div>
-                <Footer/>
+                <Footer key={'footer-' + lang}/>
             </div>
         );
     },
 
     componentDidMount: function () {
         this.$el = $(this.getDOMNode());
+        this._languageListener = i18n.onChange(function (lang) {
+            this.setState({lang: lang});
+        }.bind(this));
+    },
+
+    componentWillUnmount: function () {
+        i18n.offChange(this._languageListener);
     },
 
     getCurrentPage: function () {
@@ -321,8 +332,8 @@ var Footer = React.createClass({
                         {version ? <span className="item version" onClick={this.openVersion.bind(this, version)}>{version.name}{this.renderLink(version)}</span> : null}
                         {task ? <span className="item task" onClick={this.openTask.bind(this, task)}>{task.name}{this.renderLink(task)}</span> : null}
                         {subTask ? <span className="item task" onClick={this.openTask.bind(this, task)}>{subTask.name}{this.renderLink(subTask)}</span> : null}
-                        {log.len ? <span title="estimate time cost" className="item realcost">{Moment.duration(log.len, "minutes").format("M[m],d[d],h[h],mm[min]")} </span>: null}
-                        {log.estimatedTime ? <span title="real time cost" className="item estimatedTime">{Moment.duration(log.estimatedTime, "minutes").format("M[m],d[d],h[h],mm[min]")}</span>: null}
+                        {log.len ? <span title={i18n.t('footer.estimatedCost')} className="item realcost">{Moment.duration(log.len, "minutes").format("M[m],d[d],h[h],mm[min]")} </span>: null}
+                        {log.estimatedTime ? <span title={i18n.t('footer.realCost')} className="item estimatedTime">{Moment.duration(log.estimatedTime, "minutes").format("M[m],d[d],h[h],mm[min]")}</span>: null}
                     </span>
                 </div>
             );

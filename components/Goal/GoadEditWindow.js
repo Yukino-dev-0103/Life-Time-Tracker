@@ -22,6 +22,7 @@ var extend = require('extend');
 var TimeInput = require('../../components/TimeInput');
 var HelpDocument = require('../../components/HelpDocument');
 var Scroller = require('../../components/Scroller');
+var i18n = require('../../utils/i18n');
 
 /** Constant */
 var EMPTY_FUN = function () {};
@@ -43,31 +44,31 @@ module.exports = React.createClass({
     render: function() {
         var that = this;
         var goal = this.props.goal;
-        var title = (goal ? 'Edit' : 'Create') + ' Goal';
+        var title = goal ? i18n.t('goalEdit.editTitle') : i18n.t('goalEdit.createTitle');
         return (
             <Modal {...this.props} bsStyle="primary" title={title} animation={true}>
                 <div className="modal-body">
-                    <Input type='text' label='Name' placeholder='Enter text' value={this.state.name} onChange={this.onNameChange} ref="name"/>
-                    <TimeInput type='text' label='EstimatedTime' placeholder='any time you want'
+                    <Input type='text' label={i18n.t('goalEdit.name')} placeholder={i18n.t('goalEdit.namePlaceholder')} value={this.state.name} onChange={this.onNameChange} ref="name"/>
+                    <TimeInput type='text' label={i18n.t('goalEdit.estimatedTime')} placeholder={i18n.t('goalEdit.timePlaceholder')}
                         value={this.state.estimatedTime}
                         onChange={this.onEstimatedTimeChange}/>
                     {this.renderGranularity()}
                     <div className="form-group">
                         <label className="control-label">
-                            Filter Config
+                            {i18n.t('goalEdit.filterConfig')}
                             <OverlayTrigger trigger="click" placement="right" overlay={this.renderHelp()} bsStyle="info">
                                 <i className="filter-help fa fa-question-circle" style={{marginLeft: 10}}/>
                             </OverlayTrigger>
                         </label>
                         <pre id="ltt_c-CreateAddGoalModal-filterEditor" className="ltt_c-CreateAddGoalModal-filterEditor"/>
                         <div className="help-block">
-                            Use filter to filter the log for the goal
+                            {i18n.t('goalEdit.filterHelp')}
                         </div>
                     </div>
                 </div>
                 <div className="modal-footer">
-                    <Button onClick={this.props.onRequestHide}>Close</Button>
-                    <Button bsStyle="primary" onClick={this._onSave}>Save</Button>
+                    <Button onClick={this.props.onRequestHide}>{i18n.t('common.close')}</Button>
+                    <Button bsStyle="primary" onClick={this._onSave}>{i18n.t('common.save')}</Button>
                 </div>
             </Modal>
         );
@@ -75,7 +76,7 @@ module.exports = React.createClass({
 
     renderHelp: function () {
         return (
-            <Popover title="Filter Help" className="ltt_c-CreateAddGoalModal-helpTip">
+            <Popover title={i18n.t('goalEdit.filterHelpTitle')} className="ltt_c-CreateAddGoalModal-helpTip">
                 <Scroller height={200} ref="scroller">
                     <HelpDocument src="./help/goal.filter.md" onLoaded={function () {
                         this.refs.scroller.refresh();
@@ -90,13 +91,13 @@ module.exports = React.createClass({
         var granularity = this.state.granularity;
         return (
             <div className="form-group">
-                <label className="control-label" style={{display: 'block'}}>Display Type</label>
+                <label className="control-label" style={{display: 'block'}}>{i18n.t('goalEdit.displayType')}</label>
                 <div className="btn-group">
                 {[
-                    {label: 'Day', value: 'day'},
-                    {label: 'Week', value: 'week'},
-                    {label: 'Month', value: 'month'},
-                    {label: 'Year', value: 'year'},
+                    {label: i18n.t('goalEdit.day'), value: 'day'},
+                    {label: i18n.t('goalEdit.week'), value: 'week'},
+                    {label: i18n.t('goalEdit.month'), value: 'month'},
+                    {label: i18n.t('goalEdit.year'), value: 'year'},
                 ].map(function (btn) {
                     var className = "btn btn-xs btn-default";
                     if (btn.value === granularity) {

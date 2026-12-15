@@ -5,6 +5,7 @@
 
 
 var React = require('react');
+var i18n = require('../../utils/i18n');
 var cx = React.addons.classSet;
 var Moment = require('moment');
 require("moment-duration-format");
@@ -62,8 +63,8 @@ var ProjectCard = React.createClass({
                 versionId: lastVersionData._id
             };
             lastVersion = (
-                <span className="ltt_c-projectCard-lastVersion" title="version">
-                    <i className="fa fa-sitemap" title="version"></i>
+                <span className="ltt_c-projectCard-lastVersion" title={i18n.t('projects.version')}>
+                    <i className="fa fa-sitemap" title={i18n.t('projects.version')}></i>
                     <Link to="projectVersionTask" params={linkVersionParams}>{lastVersionData.name}</Link>
                 </span>
             )
@@ -95,7 +96,7 @@ var ProjectCard = React.createClass({
             <div className={"ltt_c-projectCard " + (this.props.className || '')} data-id={projectData._id}>
                 <h1>
                     <Link to={'/projects/' + projectData._id}>{projectData.name}</Link>
-                    <span className="ltt_c-projectCard-delete" onClick={this.props.onDelete}><i className="fa fa-close" title="delete project"></i></span>
+                    <span className="ltt_c-projectCard-delete" onClick={this.props.onDelete}><i className="fa fa-close" title={i18n.t('projects.deleteProject')}></i></span>
                 </h1>
                 <div>
                     <span className="ltt_c-projectCard-lastActiveTime">{new Moment(projectData.lastActiveTime).fromNow()}</span>

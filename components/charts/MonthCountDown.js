@@ -8,6 +8,7 @@ var R = React.DOM;
 var Moment = require('moment');
 var _ = require('lodash');
 var numeral = require('numeral');
+var i18n = require('../../utils/i18n');
 module.exports = React.createClass({
     displayName: 'MonthCountDown',
     getDefaultProps: function () {
@@ -23,7 +24,7 @@ module.exports = React.createClass({
 
         return (
             <div className="ltt_c-chart ltt_c-chart-MonthCountDown">
-                <h1>Total: {monthToLive}/ Lived: {livedMonth}({numeral(livedMonth/monthToLive).format('0.00 %')})</h1>
+                <h1>{i18n.t('monthCountdown.heading', {total: monthToLive, lived: livedMonth, percent: numeral(livedMonth / monthToLive).format('0.00 %')})}</h1>
                 <svg></svg>
             </div>
         );

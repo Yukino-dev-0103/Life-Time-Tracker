@@ -29,6 +29,7 @@ var GoalChart = require('../../components/charts/GoalChart');
 
 /** Utils */
 var Util = require('../../utils/Util');
+var i18n = require('../../utils/i18n');
 
 
 module.exports = React.createClass({
@@ -79,11 +80,11 @@ module.exports = React.createClass({
                         <span className="ltt_c-GoalCard-deleteBtn" onClick={this.onDelete}><i className="fa fa-trash"></i></span>
                     </div>
                 </div>
-                <div className="ltt_c-GoalCard-item ltt_c-GoalCard-granularity">{goal.granularity}</div>
+                <div className="ltt_c-GoalCard-item ltt_c-GoalCard-granularity">{i18n.t('granularity.' + goal.granularity)}</div>
                 <div className="ltt_c-GoalCard-item ltt_c-GoalCard-granularity" style={{width: 200}}>{this.renderCalendar()}</div>
                 <div className="ltt_c-GoalCard-item ltt_c-GoalCard-activities">
                     {this.state.activitiesLoadFailed ?
-                        'Load Activity Failed' :
+                        i18n.t('goals.loadFailed') :
                         (goal.filter ? <LogLine
                             logs={this.state.activities}
                             grouped={goal.granularity !== 'day'}

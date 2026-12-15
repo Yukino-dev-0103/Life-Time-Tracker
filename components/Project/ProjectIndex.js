@@ -3,6 +3,7 @@
  */
 
 var React = require('react');
+var i18n = require('../../utils/i18n');
 var Moment = require('moment');
 var Router = require('react-router');
 var PureRenderMixin = require('react/addons').addons.PureRenderMixin;
@@ -62,7 +63,7 @@ var ProjectIndex = React.createClass({
                     {!_.isEmpty(overDueTasks) ?
                     <div>
                         <div className="list-header">
-                            <h3>Over Due</h3>
+                            <h3>{i18n.t('projects.overDue')}</h3>
                         </div>
                         <TaskList>
                             {overDueTasks.map(function (task) {
@@ -78,14 +79,14 @@ var ProjectIndex = React.createClass({
                     {!_.isEmpty(dueTasks) ?
                     <div>
                         <div className="list-header">
-                            <h3> Due Soon</h3>
+                            <h3>{i18n.t('projects.dueSoon')}</h3>
                             <ButtonToolbar>
-                                <DropdownButton bsSize='small' title='Due soon in' onSelect={this.loadDueSoonTasks}>
-                                    <MenuItem eventKey='1'>tomorrow</MenuItem>
-                                    <MenuItem eventKey='3'>3 days</MenuItem>
-                                    <MenuItem eventKey='7'>7 days</MenuItem>
-                                    <MenuItem eventKey='30'>30 days</MenuItem>
-                                    <MenuItem eventKey='60'>60 days</MenuItem>
+                                <DropdownButton bsSize='small' title={i18n.t('projects.dueSoonIn')} onSelect={this.loadDueSoonTasks}>
+                                    <MenuItem eventKey='1'>{i18n.t('projects.tomorrow')}</MenuItem>
+                                    <MenuItem eventKey='3'>{i18n.t('projects.days', {count: 3})}</MenuItem>
+                                    <MenuItem eventKey='7'>{i18n.t('projects.days', {count: 7})}</MenuItem>
+                                    <MenuItem eventKey='30'>{i18n.t('projects.days', {count: 30})}</MenuItem>
+                                    <MenuItem eventKey='60'>{i18n.t('projects.days', {count: 60})}</MenuItem>
                                  </DropdownButton>
                             </ButtonToolbar>
                         </div>
@@ -105,19 +106,19 @@ var ProjectIndex = React.createClass({
                     {!_.isEmpty(notActiveDoingTasks) ?
                     <div>
                         <div className="list-header">
-                            <h3>Doing tasks not active <select className="select" onChange={function (e) {
+                            <h3>{i18n.t('projects.notActive')} <select className="select" onChange={function (e) {
                                 var val = e.target.value;
                                 this.setState({notActiveDay: val});
                                 this.loadDoingTaskNotActivieInAPeriod(val);
                             }.bind(this)} value={this.state.notActiveDay}>
                                 {[
-                                    {value: 3, label: '3 days'},
-                                    {value: 7, label: '1 week'},
-                                    {value: 15, label: '15 days'}
+                                    {value: 3, label: i18n.t('projects.days', {count: 3})},
+                                    {value: 7, label: i18n.t('projects.oneWeek')},
+                                    {value: 15, label: i18n.t('projects.days', {count: 15})}
                                 ].map(function (option) {
                                     return <option value={option.value}>{option.label}</option>
                                 })}
-                            </select> of Last 30 days</h3>
+                            </select> {i18n.t('projects.ofLast30Days')}</h3>
                         </div>
                         <TaskList>
                             {notActiveDoingTasks.map(function (task) {
@@ -135,9 +136,9 @@ var ProjectIndex = React.createClass({
                 {!_.isEmpty(markedTasks) ?
                 <div className="marked-list">
                     <div className="list-header">
-                        <h3>Marked Tasks</h3>
+                        <h3>{i18n.t('projects.markedTasks')}</h3>
                         <ButtonToolbar>
-                            <Button bsSize='small' active={this.state.showDone} onClick={this.showDone}>Show Done</Button>
+                            <Button bsSize='small' active={this.state.showDone} onClick={this.showDone}>{i18n.t('projects.showDone')}</Button>
                         </ButtonToolbar>
                     </div>
                     <TaskList>
@@ -306,16 +307,16 @@ var DoingTask = React.createClass({
         var data = this.state.tasks;
         return <div className="doing-tasks">
             <div className="list-header">
-                <h3>Doing tasks of <select className="select" onChange={function (e) {
+                <h3>{i18n.t('projects.doingTasksOf')} <select className="select" onChange={function (e) {
                     var val = e.target.value;
                     this.setState({type: val});
                     this.loadDoingTask(val);
                 }.bind(this)} value={this.state.type}>
                     {[
-                        {value: 'weekly', label: 'this week'},
-                        {value: 'monthly', label: 'this month'},
-                        {value: 'last_seven_days', label: 'last 7 days'},
-                        {value: 'last_three_days', label: 'last 3 days'}
+                        {value: 'weekly', label: i18n.t('editor.thisWeek')},
+                        {value: 'monthly', label: i18n.t('editor.thisMonth')},
+                        {value: 'last_seven_days', label: i18n.t('editor.last7Days')},
+                        {value: 'last_three_days', label: i18n.t('editor.last3Days')}
                     ].map(function (option) {
                         return <option value={option.value}>{option.label}</option>
                     })}
@@ -327,7 +328,7 @@ var DoingTask = React.createClass({
                         onClick={this.props.openTask}
                         onTitleClick={this.gotoTaskInProject.bind(this, task)}
                         key={task._id}/>
-                }, this) : <Well>No Doing Task.</Well>}
+                }, this) : <Well>{i18n.t('projects.noDoingTask')}</Well>}
             </TaskList>
         </div>
     },

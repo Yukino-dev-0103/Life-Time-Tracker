@@ -3,6 +3,7 @@
  */
 
 var React = require('react');
+var i18n = require('../utils/i18n');
 var Moment = require('moment');
 var Q = require('q');
 var _ = require('lodash');
@@ -119,33 +120,33 @@ var Report = React.createClass({
             <div className="ltt_c-report-multiDay">
                 <div className={baseClass}>
                     <Pie className={col4} ref="chart_logClassTime" />
-                    <Column title="Tag Time" className={col8} ref="chart_tagTime" legend={false} />
+                    <Column title={i18n.t('reports.tagTime')} className={col8} ref="chart_tagTime" legend={false} />
                 </div>
                 <div className={baseClass}>
-                    <Line title="Class time trend" type="area" className={colFull} ref="chart_logClassTimeTrend" />
+                    <Line title={i18n.t('reports.classTimeTrend')} type="area" className={colFull} ref="chart_logClassTimeTrend" />
                 </div>
                 <div className={baseClass}>
-                    <Line title="Tag time trend" type="area" className={colFull} ref="chart_tagTimeTrend" visibleCount={4}/>
+                    <Line title={i18n.t('reports.tagTimeTrend')} type="area" className={colFull} ref="chart_tagTimeTrend" visibleCount={4}/>
                 </div>
                 <div className={baseClass}>
                     <Bar className={col4} ref="chart_categoryTime" />
-                    <Column title="Top 10 Project" className={col8} ref="chart_projectTime" />
+                    <Column title={i18n.t('reports.top10Project')} className={col8} ref="chart_projectTime" />
                 </div>
                 <div className={baseClass}>
-                    <Line title="Project time trend" type="area" className={colFull} ref="chart_projectTimeTrend" visibleCount={4}/>
+                    <Line title={i18n.t('reports.projectTimeTrend')} type="area" className={colFull} ref="chart_projectTimeTrend" visibleCount={4}/>
                 </div>
                 <div className={baseClass}>
-                    <Column title="Active Time" type="stack" className={colFull} ref="chart_activeTime" xAxis="datetime" convert={false}/>
+                    <Column title={i18n.t('reports.activeTime')} type="stack" className={colFull} ref="chart_activeTime" xAxis="datetime" convert={false}/>
                 </div>
                 <div className={baseClass}>
                     <Pie className={col4} ref="chart_sitStandTime" />
-                    <Bar className={col4} title="Mean Class Time" ref="chart_meanLogClassTime" legend={false} />
-                    <Bar className={col4} title="Mean Top 8 Project Time" ref="chart_meanProjectTime" legend={false} />
+                    <Bar className={col4} title={i18n.t('reports.meanClassTime')} ref="chart_meanLogClassTime" legend={false} />
+                    <Bar className={col4} title={i18n.t('reports.meanProjectTime')} ref="chart_meanProjectTime" legend={false} />
                 </div>
                 <div className={baseClass}>
                     <BubbleCloud
                         className={colFull}
-                        title="Tag Cloud"
+                        title={i18n.t('reports.tagCloud')}
                         ref="chart_bubbleCloud"/>
                 </div>
             </div>

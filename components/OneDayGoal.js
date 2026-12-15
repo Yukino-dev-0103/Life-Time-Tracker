@@ -208,7 +208,7 @@ var Goal = React.createClass({
     _calculateTime: function (goal, userParams) {
         var params = _.extend({
             sum: true
-        }, JSON.parse(goal.filter), userParams);
+        }, JSON.parse(goal.filter || '{}'), userParams);
        return DataAPI.Log.load(params)
             .then(function (data) {
                 data = data[0];

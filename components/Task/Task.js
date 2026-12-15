@@ -2,6 +2,7 @@
  * @jsx React.DOM
  */
 var React = require('react');
+var i18n = require('../../utils/i18n');
 var ReactCSSTransitionGroup = React.addons.CSSTransitionGroup;
 var Router = require('react-router');
 var Moment = require('moment');
@@ -124,12 +125,12 @@ var Task = React.createClass({
         var completeOrLastActivieTime;
         if (!task.completeTime) {
             completeOrLastActivieTime = <span  className="ltt_c-task-timeInfo-item" title={new Moment(task.lastActiveTime).format('YYYY-MM-DD HH:mm:ss')}>
-                <i className="fa fa-user" title="last active"></i>
+                <i className="fa fa-user" title={i18n.t('task.lastActive')}></i>
                 {new Moment(task.lastActiveTime).fromNow()}
             </span>
         } else {
             completeOrLastActivieTime = <span  className="ltt_c-task-timeInfo-item" title={new Moment(task.completeTime).format('YYYY-MM-DD HH:mm:ss')}>
-                <i className="fa fa-check-circle" title="completed time"></i>
+                <i className="fa fa-check-circle" title={i18n.t('task.completedTime')}></i>
                 {new Moment(task.completeTime).fromNow()}
             </span>;
         }
@@ -155,20 +156,20 @@ var Task = React.createClass({
                                 : null}
                             {dueTime ? <span className="ltt_c-task-timeInfo-item" title={dueTime.format('YYYY-MM-DD HH:mm:ss')}>
                                 {dueTime.diff(Date.now()) > 0 ?
-                                    <span className={cx({"willDue": true,  "warning": dueDiffDays > 0 && dueDiffDays <= 3})}>will due {dueTime.fromNow()} at {dueTime.format('YYYY-MM-DD HH:mm')}</span>
+                                    <span className={cx({"willDue": true,  "warning": dueDiffDays > 0 && dueDiffDays <= 3})}>{i18n.t('task.willDue', {time: dueTime.fromNow(), at: dueTime.format('YYYY-MM-DD HH:mm')})}</span>
                                     :
-                                    <span className="overDue">due {dueTime.fromNow()} at {dueTime.format('YYYY-MM-DD HH:mm')}</span>
+                                    <span className="overDue">{i18n.t('task.overDue', {time: dueTime.fromNow(), at: dueTime.format('YYYY-MM-DD HH:mm')})}</span>
                                 }
                             </span> : null}
                         </div>
                         <div className="ltt_c-task-timeInfo">
                             <span className="ltt_c-task-timeInfo-item" title={new Moment(task.createTime).format('YYYY-MM-DD HH:mm:ss')}>
-                                <i className="fa fa-plus" title="create time"></i>
+                                <i className="fa fa-plus" title={i18n.t('task.createTime')}></i>
                                 {new Moment(task.createTime).fromNow()}
                             </span>
                             {this.props.totalTime ?
                             <span  className="ltt_c-task-timeInfo-item">
-                                <i className="fa fa-clock-o" title="total time"></i>
+                                <i className="fa fa-clock-o" title={i18n.t('task.totalTime')}></i>
                                 {Moment.duration(task.totalTime, "minutes").format("M[m],d[d],h[h],mm[min]")} across {new Moment(task.lastActiveTime).from(task.createTime, true)}
                             </span> : null
                             }

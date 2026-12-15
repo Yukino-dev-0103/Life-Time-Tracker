@@ -20,6 +20,7 @@ var LogLine = require('./charts/LogLine');
 
 /** Utils */
 var DataAPI = require('../utils/DataAPI');
+var i18n = require('../utils/i18n');
 
 /** constants */
 var DATE_FORMAT = 'YYYY-MM-DD HH:mm:ss';
@@ -85,11 +86,11 @@ module.exports = React.createClass({
                     <Table striped condensed hover>
                         <thead>
                           <tr>
-                            <th className="col-sm-1">Name</th>
-                            <th className="col-sm-1">Time</th>
-                            <th className="col-sm-3">Percent</th>
-                            <th className="col-sm-4">Compare</th>
-                            <th className="col-sm-4">Activity</th>
+                            <th className="col-sm-1">{i18n.t('reports.pie.name')}</th>
+                            <th className="col-sm-1">{i18n.t('reports.pie.time')}</th>
+                            <th className="col-sm-3">{i18n.t('reports.pie.percent')}</th>
+                            <th className="col-sm-4">{i18n.t('reports.pie.compare')}</th>
+                            <th className="col-sm-4">{i18n.t('reports.pie.activity')}</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -222,15 +223,15 @@ Detail = React.createClass({
                 <td className="vert-align text-center">{item.name}</td>
                 <td className="vert-align text-center">{Moment.duration(todayTime, "minutes").format("M[m],d[d],h[h],mm[min]")}</td>
                 <td className="vert-align">
-                    <p>今日占比: {todayTotal && todayTime ? numeral(todayTime / todayTotal * 100).format('0.0') : '0'}%</p>
-                    <p>一周占比: {weekTotal && todayTime ? numeral(todayTime / weekTotal * 100).format('0.0') : '0'}%</p>
+                    <p>{i18n.t('reports.pie.todayRatio', {percent: todayTotal && todayTime ? numeral(todayTime / todayTotal * 100).format('0.0') : '0'})}</p>
+                    <p>{i18n.t('reports.pie.weekRatio', {percent: weekTotal && todayTime ? numeral(todayTime / weekTotal * 100).format('0.0') : '0'})}</p>
                 </td>
                 <td className="vert-align">
                     <div className={"change " + (cpToYesterday > 0 ? 'rise' : (cpToYesterday < 0 ? 'down' : 'equal'))}>
-                        较昨日:{this._toNumItem(cpToYesterday)}
+                        {i18n.t('reports.pie.vsYesterday')}{this._toNumItem(cpToYesterday)}
                     </div>
                     <div className={"change " + (cpToMeanWeek> 0 ? 'rise' : (cpToMeanWeek < 0 ? 'down' : 'equal'))}>
-                        较本周平均: {this._toNumItem(cpToMeanWeek)}
+                        {i18n.t('reports.pie.vsWeekMean')}{this._toNumItem(cpToMeanWeek)}
                     </div>
                 </td>
                 <td className="vert-align">

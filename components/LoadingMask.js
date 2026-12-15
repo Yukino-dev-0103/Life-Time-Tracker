@@ -3,6 +3,7 @@ var React = require('react');
 var R = React.DOM;
 var $ = require('jquery');
 var _ = require('lodash');
+var i18n = require('../utils/i18n');
 
 var defaultHeight = 40,
     defaultWidth = 80;
@@ -66,7 +67,7 @@ module.exports = React.createClass({
             <div className='loadingMask' style={style}>
                 <div className="vertical-align">
                     <i className="fa fa-spinner fa-spin"></i>
-                    {this.state.msg}
+                    {this.state.msg === 'loading' ? i18n.t('common.loading') : this.state.msg}
                 </div>
             </div>);
     },

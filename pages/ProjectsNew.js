@@ -3,6 +3,7 @@
  */
 
 var React = require('react');
+var i18n = require('../utils/i18n');
 var Q = require('q');
 var Router = require('react-router');
 var Link = Router.Link;
@@ -177,7 +178,7 @@ var FilterableProjects = React.createClass({
     render: function () {
         return (
             <div className="ltt_c-page-projectsNew-FilterableList">
-                <input ref="nameInput" type="text" placeholder="name/classs/tag"
+                <input ref="nameInput" type="text" placeholder={i18n.t('projects.searchPlaceholder')}
                         className="ltt_c-page-projectsNew-filter-name"
                         onChange={function(e) {
                             var text = e.target.value;

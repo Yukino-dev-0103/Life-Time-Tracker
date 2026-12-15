@@ -3,6 +3,7 @@
  */
 
 var React = require('react');
+var i18n = require('../../utils/i18n');
 var $ = require('jquery');
 require('../../libs/bootstrap-datepicker');
 var Moment = require('moment');
@@ -58,13 +59,13 @@ module.exports = React.createClass({
                 <div className="ltt_c-LogList" key={task._id}>
                     <div className="ltt_c-LogList-header">
                         <span className="searchInput">{task.name}</span>
-                        <span className="closeWindow" onClick={this.hide} title="close">
+                        <span className="closeWindow" onClick={this.hide} title={i18n.t('common.close')}>
                             <i className="fa fa-close"></i>
                         </span>
                     </div>
                     <div className="ltt_c-taskDetail-dateInfo">
                         <Row className="ltt_c-taskDetail-dateInfo-item">
-                            <Col xs={6} className="ltt_c-taskDetail-dateInfo-item-label" md={4}>Estimated</Col>
+                            <Col xs={6} className="ltt_c-taskDetail-dateInfo-item-label" md={4}>{i18n.t('taskDetail.estimated')}</Col>
                             <Col xs={12} className="ltt_c-taskDetail-dateInfo-item-input" md={8}>
                                 <input type="text" name="estimatedTime" ref="estimatedTime"
                                     onKeyDown={this.onEstimatedTimeKeyDown}
@@ -73,25 +74,25 @@ module.exports = React.createClass({
                             </Col>
                         </Row>
                         <Row className="ltt_c-taskDetail-dateInfo-item">
-                            <Col xs={6} className="ltt_c-taskDetail-dateInfo-item-label" md={4}>Defer until</Col>
+                            <Col xs={6} className="ltt_c-taskDetail-dateInfo-item-label" md={4}>{i18n.t('taskDetail.deferUntil')}</Col>
                             <Col xs={12} className="ltt_c-taskDetail-dateInfo-item-input" md={8}>
                                 <DateTimePicker name="deferUntil" ref="deferUntil" onChange={this.updateTime} value={task.deferUntil}/>
                             </Col>
                         </Row>
                         <Row className="ltt_c-taskDetail-dateInfo-item">
-                            <Col xs={6} className="ltt_c-taskDetail-dateInfo-item-label" md={4}>Complete</Col>
+                            <Col xs={6} className="ltt_c-taskDetail-dateInfo-item-label" md={4}>{i18n.t('taskDetail.complete')}</Col>
                             <Col xs={12} className="ltt_c-taskDetail-dateInfo-item-input" md={8}>
                                 <DateTimePicker name="completeTime" ref="completeTime" onChange={this.updateTime} value={task.completeTime}/>
                             </Col>
                         </Row>
                         <Row className="ltt_c-taskDetail-dateInfo-item">
-                            <Col xs={6} className="ltt_c-taskDetail-dateInfo-item-label" md={4}>Due Time</Col>
+                            <Col xs={6} className="ltt_c-taskDetail-dateInfo-item-label" md={4}>{i18n.t('taskDetail.dueTime')}</Col>
                             <Col xs={12} className="ltt_c-taskDetail-dateInfo-item-input" md={8}>
                                 <DateTimePicker name="dueTime" ref="dueTime" onChange={this.updateTime} value={task.dueTime}/>
                             </Col>
                         </Row>
                         <Row className="ltt_c-taskDetail-dateInfo-item">
-                            <Col xs={6} className="ltt_c-taskDetail-dateInfo-item-label" md={4}>Created</Col>
+                            <Col xs={6} className="ltt_c-taskDetail-dateInfo-item-label" md={4}>{i18n.t('taskDetail.created')}</Col>
                             <Col xs={12} className="ltt_c-taskDetail-dateInfo-item-input" md={8}>
                                 <OverlayTrigger placement="bottom"
                                         overlay={<Tooltip>{new Moment(task.createTime).format(DATE_TIME_FORMAT)}</Tooltip>}
@@ -105,7 +106,7 @@ module.exports = React.createClass({
                         {
                             task.lastActiveTime ?
                             <Row className="ltt_c-taskDetail-dateInfo-item">
-                                <Col xs={6} className="ltt_c-taskDetail-dateInfo-item-label" md={4}>Update</Col>
+                                <Col xs={6} className="ltt_c-taskDetail-dateInfo-item-label" md={4}>{i18n.t('taskDetail.update')}</Col>
                                 <Col xs={12} className="ltt_c-taskDetail-dateInfo-item-input" md={8}>
                                     <OverlayTrigger placement="bottom"
                                         overlay={lastActiveTimeToolTip}
@@ -113,7 +114,7 @@ module.exports = React.createClass({
                                         delayHide={300}>
                                     <span>{new Moment(task.lastActiveTime).fromNow()}</span>
                                     </OverlayTrigger>
-                                    <Button bsStyle="warning" bsSize="xsmall" style={{marginLeft: 10}} onClick={this.correctLastActiveTime}>correct</Button>
+                                    <Button bsStyle="warning" bsSize="xsmall" style={{marginLeft: 10}} onClick={this.correctLastActiveTime}>{i18n.t('taskDetail.correct')}</Button>
                                 </Col>
                             </Row> : null
                         }

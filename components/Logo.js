@@ -23,7 +23,7 @@ var Logo = React.createClass({
             fontColor = "#494849";
         }
         return {
-            backgroundColor: chroma(backgroundColor).alpha(0.3).css(),
+            backgroundColor: backgroundColor,
             fontColor: fontColor
         };
     },

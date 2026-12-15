@@ -3,6 +3,7 @@
  */
 
 var React = require('react');
+var i18n = require('../../utils/i18n');
 var Moment = require('moment');
 var Router = require('react-router');
 var RouteHandler = Router.RouteHandler;
@@ -202,15 +203,15 @@ module.exports = React.createClass({
                     </SlidePanel>
                     <div className="ltt_c-projectTask-moreInfo">
                         <div>
-                            <span className="ltt-number">Count: {this.state.tasks.length}, </span>
-                            <span className="ltt-time">Time: {Util.displayTime(this.state.tasks.reduce(function (s, t) { return t.totalTime + s;}, 0))}</span>
+                            <span className="ltt-number">{i18n.t('projects.count', {count: this.state.tasks.length})}</span>
+                            <span className="ltt-time">{i18n.t('projects.time', {time: Util.displayTime(this.state.tasks.reduce(function (s, t) { return t.totalTime + s;}, 0))})}</span>
                         </div>
                         <div className="btn-container">
                             <div className="btn-group">
                                 {[
-                                    {label: 'All', status: 'all'},
-                                    {label: 'Doing', status: 'doing'},
-                                    {label: 'Done', status: 'done'}
+                                    {label: i18n.t('projects.all'), status: 'all'},
+                                    {label: i18n.t('projects.doing'), status: 'doing'},
+                                    {label: i18n.t('projects.done'), status: 'done'}
                                 ].map(function (btn) {
                                     var className = "btn btn-xs btn-default";
                                     if (btn.status === taskStatus) {
@@ -226,8 +227,8 @@ module.exports = React.createClass({
                             </div>
                             <ButtonToolbar style={{float: 'right'}}>
                                 <ButtonGroup>
-                                    <Button bsSize='xsmall' onClick={this.openStastics}>statistic</Button>
-                                    <Button bsSize='xsmall' onClick={this.openTreeMap}>TreeMap</Button>
+                                    <Button bsSize='xsmall' onClick={this.openStastics}>{i18n.t('projects.statistic')}</Button>
+                                    <Button bsSize='xsmall' onClick={this.openTreeMap}>{i18n.t('projects.treeMap')}</Button>
                                 </ButtonGroup>
                             </ButtonToolbar>
                         </div>
@@ -251,7 +252,7 @@ module.exports = React.createClass({
                                 selected={taskId === childTaskId}
                                 project={project}/>
                         })}
-                        </TaskList> : <Well><i className="fa fa-beer"></i>No Task. Simple life.</Well>
+                        </TaskList> : <Well><i className="fa fa-beer"></i>{i18n.t('projects.noTask')}</Well>
                     }
                         </div>
                     </div>
@@ -955,9 +956,9 @@ var ProjectInfo = React.createClass({
                             <RecentTaskTrend project={project}/>
                             <TaskCountChart key={"taskcountchart" + project._id} project={project} width={70}/>
                             <div className="moreinfo" style={{width: 150}}>
-                                <div className="moreinfo-item"><span className="ltt-num">{versoins.length}</span> Versions</div>
-                                <div className="moreinfo-item"><span className="ltt-num">{tags.length}</span> Tags</div>
-                                <div className="moreinfo-item"><span className="ltt-num">{logClasses.length}</span> Classes</div>
+                                <div className="moreinfo-item"><span className="ltt-num">{versoins.length}</span> {i18n.t('projects.versions')}</div>
+                                <div className="moreinfo-item"><span className="ltt-num">{tags.length}</span> {i18n.t('projects.tagsCount')}</div>
+                                <div className="moreinfo-item"><span className="ltt-num">{logClasses.length}</span> {i18n.t('projects.classes')}</div>
                             </div>
                         </div>
                         <ActivityChart project={project} onActicityClick={this.props.onDateColumnClick} start={Moment(mProjectLastActiveTime).subtract(3, 'month').toDate()} end={mProjectLastActiveTime.toDate()}/>
@@ -1075,9 +1076,9 @@ var TaskCountChart = React.createClass({
             <div className="pieChart" ref="easychart" data-percent={percent}>{percent.toFixed(1) + '%'}</div>
             : null}
             <div className="desc">
-                <p className="item"> <span className="ltt-num">{total}</span> Total</p>
-                <p className="item"> <span className="ltt-num">{doing}</span> Doing</p>
-                <p className="item"><span className="ltt-num">{done}</span>  Done</p>
+                <p className="item"> <span className="ltt-num">{total}</span> {i18n.t('projects.total')}</p>
+                <p className="item"> <span className="ltt-num">{doing}</span> {i18n.t('projects.doing')}</p>
+                <p className="item"><span className="ltt-num">{done}</span> {i18n.t('projects.done')}</p>
             </div>
         </div>
     },
@@ -1301,11 +1302,11 @@ var Statistics = React.createClass({
             {
                 !_.isEmpty(versionData) ?
                 [
-                <h2>Version Bar</h2>,
+                <h2>{i18n.t('projects.versionBar')}</h2>,
                 <Bar data={this.convertData(versionData)} exporting={false}  legend={false}/>
                 ] : null
             }
-            <h2>Top 10 List</h2>
+            <h2>{i18n.t('projects.top10List')}</h2>
             <TimeConsumeRanking tabs={['tags', 'classes', 'task']}
                     params={{
                         projects: this.props.project.name,
@@ -1375,7 +1376,7 @@ var TaskTrend = React.createClass({
         var trendGroupOption = this.state.trendGroupOption;
         return (
         <div>
-            <h2> Task Trend <ButtonGroup>
+            <h2> {i18n.t('projects.taskTrend')} <ButtonGroup>
                 {['year', 'month', 'week', 'day'].map(function (type) {
                     return <Button bsSize='xsmall' active={trendGroupOption === type} onClick={this._onTaskTrendGroupOptionChange.bind(this, type)}>{type}</Button>
                 }, this)}</ButtonGroup>

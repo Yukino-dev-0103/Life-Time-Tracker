@@ -47,7 +47,7 @@ module.exports = React.createClass({
 
 
     componentWillUnmount: function () {
-        Bus.removeListener(EVENT.LOG_CHANGE, this.loadAppInfo);
+        Bus.removeListener(EVENT.LOG_CHANGE, this.onLogContentChange);
         //Bus.removeListener(EVENT.CHECK_SYNC_STATUS, this.checkSyncStatus);
     },
 

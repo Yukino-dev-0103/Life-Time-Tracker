@@ -13,6 +13,7 @@ var Highcharts = window.Highcharts;
 var Q = require('q');
 
 var config = require('../conf/config');
+var i18n = require('../utils/i18n');
 /** components */
 var LoadingMask = require('../components/LoadingMask');
 var PieDetail = require('../components/PieDetail');
@@ -71,7 +72,7 @@ module.exports = React.createClass({
                             }}/>
                     </div>
                     <div className="Grid-cell u-1of2">
-                        <ClassStackChart title="Today and Yesterday Class Time Compare" date1={today} date2={yesterday} style={{height: 362}}/>
+                        <ClassStackChart title={i18n.t('reports.todayCompare')} date1={today} date2={yesterday} style={{height: 362}}/>
                     </div>
                 </div>
             </div>

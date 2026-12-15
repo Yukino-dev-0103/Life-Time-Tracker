@@ -3,6 +3,7 @@
  */
 
 var React = require('react');
+var i18n = require('../utils/i18n');
 var _ = require('lodash');
 var ReactBootStrap = require('react-bootstrap');
 var Q = require('q');
@@ -44,8 +45,8 @@ module.exports = React.createClass({
         return (
             <div className="ltt_c-page ltt_c-page-logCheck">
                 <ButtonGroup>
-                    {!scanning ? <Button bsStyle='primary' onClick={this.beginScan}>Start</Button>
-                        :<Button bsStyle='danger' onClick={this.stopScan}><i className="fa fa-spinner fa-spin"></i> Stop</Button>}
+                    {!scanning ? <Button bsStyle='primary' onClick={this.beginScan}>{i18n.t('logCheck.start')}</Button>
+                        :<Button bsStyle='danger' onClick={this.stopScan}><i className="fa fa-spinner fa-spin"></i> {i18n.t('logCheck.stop')}</Button>}
                 </ButtonGroup>
                 <div ref='scanResult' className="scan-result">
                     {items}

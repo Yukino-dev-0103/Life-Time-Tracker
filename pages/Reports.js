@@ -11,6 +11,7 @@ var Router = require('react-router');
 var RouteHandler = Router.RouteHandler;
 var Sidebar = require('../components/Sidebar');
 var Menu = require('../components/Menu');
+var i18n = require('../utils/i18n');
 /** const **/
 var DATE_FORMAT = 'YYYY-MM-DD';
 
@@ -19,42 +20,42 @@ var Reports = React.createClass({
     render: function () {
         var defaultMenuIndex = 0;
         var menuItems = [{
-            text: 'Overview',
+            text: i18n.t('reports.overview'),
             key: 'overview',
             path: '/reports/overview',
             icon: 'fa fa-area-chart'
         }, {
-            text: 'Today',
+            text: i18n.t('reports.today'),
             key: 'today',
             path: '/reports/today',
             icon: 'fa fa-sun-o'
         }, {
-            text: 'Weekly',
+            text: i18n.t('reports.weekly'),
             key: 'weekly',
             path: '/reports/weekly',
             icon: 'fa fa-calendar'
         }, {
-            text: 'Tag',
+            text: i18n.t('reports.tags'),
             key: 'tags',
             path: '/reports/tags',
             icon: 'fa fa-tag'
         }, {
-            text: 'Project',
+            text: i18n.t('reports.project'),
             key: 'project',
             path: '/reports/projects',
             icon: 'fa fa-rocket'
         }, {
-            text: 'Relationship',
+            text: i18n.t('reports.relation'),
             key: 'relation',
             path: '/reports/relationship',
             icon: 'fa fa-users'
         }, {
-            text: 'Classes',
+            text: i18n.t('reports.classes'),
             key: 'classes',
             path: '/reports/classes',
             icon: 'fa fa-th-large'
         }, {
-            text: 'Annual',
+            text: i18n.t('reports.annual'),
             key: 'annual',
             path: '/reports/annual',
             icon: 'fa fa-newspaper-o'

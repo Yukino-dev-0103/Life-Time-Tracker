@@ -22,6 +22,8 @@ var FORWARD = 1;
 var BACKWARD = -1;
 var Bus = require('../utils/Bus');
 var EVENT = require('../constants/EventConstant');
+var i18n = require('../utils/i18n');
+var LanguageSwitcher = require('./LanguageSwitcher');
 
 var Header = React.createClass({
 
@@ -52,10 +54,12 @@ var Header = React.createClass({
         var screenBtn = null;
         if (this.props.isFullscreen) {
             screenBtn = (<Button className="btn btn-default ltt_c-header-cfgBtn"
+                title={i18n.t('header.exitFullscreen')}
                 onClick={this.props.onLeaveFullscreen}>
                 <i className="fa fa-compress"></i></Button>);
         } else {
             screenBtn = (<Button className="btn btn-default ltt_c-header-cfgBtn"
+                title={i18n.t('header.fullscreen')}
                 onClick={this.props.onEnterFullscreen}>
                 <i className="fa fa-expand"></i></Button>);
         }
@@ -68,30 +72,33 @@ var Header = React.createClass({
             <header className="ltt_c-header" style={style}>
                 <div className="ltt_c-header-controls">
                     <ButtonGroup className="history-btn-group">
-                        <Button className="ltt_c-header-backBtn" disabled={this.state.disabledBackButton} onClick={this.back}>
+                        <Button className="ltt_c-header-backBtn" title={i18n.t('header.back')} disabled={this.state.disabledBackButton} onClick={this.back}>
                             <i className="fa fa-angle-left"></i>
                         </Button>
-                        <Button className="ltt_c-header-forwardBtn" disabled={this.state.disabledForwardButton} onClick={this.forward}>
+                        <Button className="ltt_c-header-forwardBtn" title={i18n.t('header.forward')} disabled={this.state.disabledForwardButton} onClick={this.forward}>
                             <i className="fa fa-angle-right"></i>
                         </Button>
 
                     </ButtonGroup>
                     <ButtonToolbar>
+                        <ButtonGroup className="ltt_c-header-langGroup">
+                            <LanguageSwitcher/>
+                        </ButtonGroup>
                         <ButtonGroup>
-                            <Button onClick={this.openLab}>
-                                <i className="fa fa-flask" title="lab"></i>
+                            <Button onClick={this.openLab} title={i18n.t('header.lab')}>
+                                <i className="fa fa-flask" title={i18n.t('header.lab')}></i>
                             </Button>
-                            <Button onClick={this.openLogCheck}>
-                                <i className="fa fa-file-text" title="check log file"></i>
+                            <Button onClick={this.openLogCheck} title={i18n.t('header.logCheck')}>
+                                <i className="fa fa-file-text" title={i18n.t('header.logCheck')}></i>
                             </Button>
-                            <Button onClick={this.openConfigs}>
-                                <i className="fa fa-cogs" title="applicaton configs"></i>
+                            <Button onClick={this.openConfigs} title={i18n.t('header.configs')}>
+                                <i className="fa fa-cogs" title={i18n.t('header.configs')}></i>
                             </Button>
-                            <Button className="ltt_c-header-debugBtn js-debugApplication" onClick={this.debugApplication}>
+                            <Button className="ltt_c-header-debugBtn js-debugApplication" title={i18n.t('header.debug')} onClick={this.debugApplication}>
                                 <i className="fa fa-gear"></i>
                             </Button>
                             {screenBtn}
-                            <Button className="ltt_c-header-closeBtn js-closeWindow" onClick={this.closeWindow}>
+                            <Button className="ltt_c-header-closeBtn js-closeWindow" title={i18n.t('header.close')} onClick={this.closeWindow}>
                                 <i className="fa fa-close"></i>
                             </Button>
                         </ButtonGroup>

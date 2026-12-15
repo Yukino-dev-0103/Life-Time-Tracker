@@ -1,5 +1,6 @@
 'use strict';
 var _ = require('lodash');
+var i18n = require('../../utils/i18n');
 var $ = require('jquery');
 window.$ = window.jQuery = $;
 //var Highcharts = require('highcharts-browserify');
@@ -13,9 +14,12 @@ Highcharts.setOptions({
     credits: {
         enabled: false
     },
-    //colors: ['#47bac1', '#F0A0A5', '#ffea88', '#9999ff','#2f7ed8', '#009944', , '#F04C3B' , '#878bb6', '#ff8153','#b2d767'],
-    //colors: ['#2f7ed8', '#0d233a', '#8bbc21', '#910000', '#1aadce', '#492970', '#f28f43', '#77a1e5', '#c42525', '#a6c96a'],
-    //colors: ['#1bd0dc', '#f9b700', '#eb6100', '#009944', '#eb6877', '#5674b9', '#a98fc2', '#9999ff', '#1c95bd', '#9dd30d'],
+    colors: ['#6366f1', '#10b981', '#f59e0b', '#0ea5e9', '#ec4899', '#8b5cf6', '#14b8a6', '#f43f5e', '#84cc16', '#64748b'],
+    chart: {
+        style: {
+            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Inter, Roboto, Arial, sans-serif'
+        }
+    },
     global: {
         useUTC: false
     },
@@ -95,7 +99,7 @@ exports.timeline = function(options) {
                 day: '%H:%M'
             }
         }, {
-            title: 'Sleep Length',
+            title: i18n.t('dashboard.sleepLength'),
             opposite: true,
             min: 0,
             labels: {

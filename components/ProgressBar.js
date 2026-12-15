@@ -12,7 +12,7 @@ var ProgressBar = React.createClass({
         var expect = numeral(this.props.expect).value();
         var max = numeral(this.props.max).value();
         var today = numeral(this.props.today).value();
-        var colors = ['#86e01e', '#f2d31b', '#f2b01e', '#f27011', '#f63a0f'].reverse();
+        var colors = ['#10b981', '#84cc16', '#f59e0b', '#f97316', '#ef4444'].reverse();
         var level = 0;
         var value = this.props.value;
         var expectPg = 0, realPg = 0;

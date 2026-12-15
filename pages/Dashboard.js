@@ -27,6 +27,7 @@ var TodayGoal = require('../components/TodayGoal');
 /** Utils */
 var DataAPI = require('../utils/DataAPI');
 var Util = require('../utils/Util');
+var i18n = require('../utils/i18n');
 
 /** Configs */
 var config = require('../conf/config');
@@ -34,7 +35,7 @@ var config = require('../conf/config');
 /**
  <div className="ltt_c-page-com">
                     <p className="ltt_c-page-title">Sleep Period</p>
-                    <SleepPeriod title="Last 30 Day's Sleep Period"
+                    <SleepPeriod title={i18n.t('dashboard.sleepTitle')}
                         url="/api/sleepPeriods"
                         start={new Moment().subtract(30, 'days').toDate()}
                         end={new Moment().toDate()}/>
@@ -60,34 +61,34 @@ var Dashboard = React.createClass({
                         <div className="Grid Grid--gutters Grid--stretch">
                             <div className="Grid-cell u-2of3">
                                 <div className="ltt_c-page-dashboard-com yesterdayGoals">
-                                    <p className="ltt_c-page-title">Yesterday Goal Achievement</p>
+                                    <p className="ltt_c-page-title">{i18n.t('dashboard.yesterdayGoal')}</p>
                                     <TodayGoal date={new Moment().subtract(1, 'day').format(Util.DATE_FORMAT)}/>
                                 </div>
                             </div>
                             <div className="Grid-cell u-1of3" ref="logClassPieContainer">
-                                <LogClassPie type="classes" title="All Time's Class distribution" start={new Moment(Settings.get('startDate'))} end={new Moment()} compare={false} legend={true}/>
+                                <LogClassPie type="classes" title={i18n.t('dashboard.classDistribution')} start={new Moment(Settings.get('startDate'))} end={new Moment()} compare={false} legend={true}/>
                             </div>
                         </div>
                         <div className="ltt_c-page-com">
-                            <p className="ltt_c-page-title">Sport Cal-Heatmap</p>
+                            <p className="ltt_c-page-title">{i18n.t('dashboard.sportHeatmap')}</p>
                             <CalendarHeatMap
                                 getData={this.loadSportCalendar}
-                                empty="no sport data"
-                                filled="{date} 运动时间 {count}分钟"/>
+                                empty={i18n.t('dashboard.empty.noSport')}
+                                filled={i18n.t('dashboard.filled.sport')}/>
                         </div>
                         <div className="ltt_c-page-com">
-                            <p className="ltt_c-page-title">Meditation</p>
+                            <p className="ltt_c-page-title">{i18n.t('dashboard.meditation')}</p>
                             <CalendarHeatMap
                                 getData={this.loadMeditationCalendar}
-                                empty="do not meditate this day"
-                                filled="{date} meditate {count}"/>
+                                empty={i18n.t('dashboard.empty.noMeditate')}
+                                filled={i18n.t('dashboard.filled.meditate')}/>
                         </div>
                         <div className="ltt_c-page-com">
-                            <p className="ltt_c-page-title">Thinking</p>
+                            <p className="ltt_c-page-title">{i18n.t('dashboard.thinking')}</p>
                             <CalendarHeatMap
                                 getData={this.loadThinkingCalendar}
-                                empty="do not meditate this day"
-                                filled="{date} think {count}"/>
+                                empty={i18n.t('dashboard.empty.noThink')}
+                                filled={i18n.t('dashboard.filled.think')}/>
                         </div>
                         <div className="Grid Grid--gutters Grid--stretch">
                             <div className="Grid-cell u-1of3">
@@ -95,7 +96,7 @@ var Dashboard = React.createClass({
                                     itemPadding={2} lifeYear={70} birthday={Settings.get('birthday')}/>
                             </div>
                             <div className="Grid-cell u-2of3">
-                                <SleepPeriod title="Last 30 Day's Sleep Period"
+                                <SleepPeriod title={i18n.t('dashboard.sleepTitle')}
                                     start={new Moment().subtract(31, 'days').toDate()}
                                     end={new Moment().subtract(1, 'days').toDate()}/>
                             </div>
@@ -233,27 +234,27 @@ var RecentActivity = React.createClass({
     render: function () {
         return (
             <div class="ltt_c-RecentActivity">
-                <p className="ltt_c-page-title">Recent Activity</p>
+                <p className="ltt_c-page-title">{i18n.t('dashboard.recentActivity')}</p>
                 <TabbedArea defaultActiveKey={this.props.initialTab} activeKey={this.state.currentTab} animation={false} onSelect={this.handleTabSelect}>
-                    <TabPane eventKey="yesterday" tab="Yesterday">
+                    <TabPane eventKey="yesterday" tab={i18n.t('dashboard.tab.yesterday')}>
                         {this.renderPane('yesterday')}
                     </TabPane>
-                    <TabPane eventKey="today" tab="Today">
+                    <TabPane eventKey="today" tab={i18n.t('dashboard.tab.today')}>
                         {this.renderPane('today')}
                     </TabPane>
-                    <TabPane eventKey="weekly" tab="Weekly">
+                    <TabPane eventKey="weekly" tab={i18n.t('dashboard.tab.weekly')}>
                         {this.renderPane('weekly')}
                     </TabPane>
-                    <TabPane eventKey="last_three_day" tab="Last Three Day">
+                    <TabPane eventKey="last_three_day" tab={i18n.t('dashboard.tab.lastThreeDay')}>
                         {this.renderPane('last_three_day')}
                     </TabPane>
-                    <TabPane eventKey="last_seven_day" tab="Last Seven Days">
+                    <TabPane eventKey="last_seven_day" tab={i18n.t('dashboard.tab.lastSevenDays')}>
                         {this.renderPane('last_seven_day')}
                     </TabPane>
-                    <TabPane eventKey="monthly" tab="Monthly">
+                    <TabPane eventKey="monthly" tab={i18n.t('dashboard.tab.monthly')}>
                         {this.renderPane('monthly')}
                     </TabPane>
-                    <TabPane eventKey="last_month" tab="Last Month">
+                    <TabPane eventKey="last_month" tab={i18n.t('dashboard.tab.lastMonth')}>
                         {this.renderPane('last_month')}
                     </TabPane>
                     <LoadingMask loaded={this.state.loaded} />
@@ -289,8 +290,8 @@ var RecentActivity = React.createClass({
     renderButtonGroup: function (type) {
         return (
             <div className="btn-group">
-                <button className="btn btn-xs" onClick={this.loadDoing.bind(this, type)}>Doing</button>
-                <button className="btn btn-xs" onClick={this.loadDone.bind(this, type)}>Done</button>
+                <button className="btn btn-xs" onClick={this.loadDoing.bind(this, type)}>{i18n.t('dashboard.doing')}</button>
+                <button className="btn btn-xs" onClick={this.loadDone.bind(this, type)}>{i18n.t('dashboard.done')}</button>
             </div>
         );
     },
@@ -328,7 +329,7 @@ var RecentActivity = React.createClass({
 var EmptyMsg = React.createClass({
 
     render: function () {
-        return <div className="empty-task">没有任务</div>
+        return <div className="empty-task">{i18n.t('dashboard.noTask')}</div>
     }
 });
 

@@ -33,6 +33,7 @@ var DateRangePicker = require('../components/DateRangePicker');
 /* utils */
 var DataAPI = require('../utils/DataAPI');
 var Util = require('../utils/Util');
+var i18n = require('../utils/i18n');
 var TIME_FORMAT = "HH:mm";
 var DATE_FORMAT = Util.DATE_FORMAT;
 
@@ -86,9 +87,9 @@ var Logs = React.createClass({
                         <CalendarHeatMap
                             className="ltt-box-shadow"
                             getData={this.loadCalendarHeatMapData}
-                            empty="no data"
+                            empty={i18n.t('logs.noData')}
                             ref="calendarHeatMap"
-                            filled="{date} {count}分钟"/>
+                            filled={i18n.t('logs.filled')}/>
                     </div>
                 </div>
                 : null}
@@ -108,9 +109,9 @@ var Logs = React.createClass({
             var height = $tableContaner.height();
             return <LogsTable logs={logs} height={height} width={width}/>
         } else if (!logs){
-            return <Well className="align-center MT-20">通过条件查找日志</Well>
+            return <Well className="align-center MT-20">{i18n.t('logs.emptyHint')}</Well>
         } else {
-            return <Well className="align-center MT-20">找不到日志!</Well>
+            return <Well className="align-center MT-20">{i18n.t('logs.empty')}</Well>
         }
     },
 
@@ -184,7 +185,7 @@ var Logs = React.createClass({
                             onDateRangeChange={this.onDateRangeChange}/>
                     </div>
                     <div className="Grid-cell Grid">
-                        <label className="filter-label">Class:</label>
+                        <label className="filter-label">{i18n.t('logs.class')}</label>
                         <select className="filter-input" ref="classFilter">
                             <option></option>
                             {this.state.classes.map(function (cls) {
@@ -193,7 +194,7 @@ var Logs = React.createClass({
                         </select>
                     </div>
                     <div className="Grid-cell Grid">
-                        <label className="filter-label">Project:</label>
+                        <label className="filter-label">{i18n.t('logs.project')}</label>
                         <select className="filter-input" ref="projectFilter">
                             <option></option>
                             {this.state.projects.map(function (project) {
@@ -202,7 +203,7 @@ var Logs = React.createClass({
                         </select>
                     </div>
                     <div className="Grid-cell Grid">
-                        <label className="filter-label">Version:</label>
+                        <label className="filter-label">{i18n.t('logs.version')}</label>
                         <select className="filter-input" ref="versionFilter">
                             <option></option>
                             {this.state.versions.map(function (item) {
@@ -211,7 +212,7 @@ var Logs = React.createClass({
                         </select>
                     </div>
                     <div className="Grid-cell Grid">
-                        <label className="filter-label">Task:</label>
+                        <label className="filter-label">{i18n.t('logs.task')}</label>
                         <select className="filter-input" ref="taskFilter">
                             <option></option>
                         {this.state.tasks.map(function (item) {
@@ -221,13 +222,13 @@ var Logs = React.createClass({
                     </div>
                 </div>
                 <div>
-                    <label className="filter-label">Tags:</label>
+                    <label className="filter-label">{i18n.t('logs.tags')}</label>
                     <select className="filter-input filter-tags" ref="tagFilter" multiple="multiple">
                         {this.state.tags.map(function (tag) {
                             return <option value={tag.name}>{tag.name}</option>
                         })}
                     </select>
-                    <Button bsSize='small' active={this.state.tagOperatorAnd} onClick={this.onTagOperatorChange}>And</Button>
+                    <Button bsSize='small' active={this.state.tagOperatorAnd} onClick={this.onTagOperatorChange}>{i18n.t('logs.and')}</Button>
                 </div>
             </div>
         );
@@ -262,7 +263,7 @@ var Logs = React.createClass({
         this.loadProjects(function () {
             var $select = $(that.refs.projectFilter.getDOMNode());
             $select.select2({
-                placeholder: "Select a project",
+                placeholder: i18n.t('logs.selectProject'),
                 allowClear: true
             });
             $select.on('change', function (e) {
@@ -273,7 +274,7 @@ var Logs = React.createClass({
         this.loadClasses(function () {
             var $select = $(that.refs.classFilter.getDOMNode());
             $select.select2({
-                placeholder: "Select a class",
+                placeholder: i18n.t('logs.selectClass'),
                 allowClear: true
             });
             $select.on('change', function (e) {
@@ -284,7 +285,7 @@ var Logs = React.createClass({
         this.loadVersions(function () {
             var $select = $(that.refs.versionFilter.getDOMNode());
             $select.select2({
-                placeholder: "Select a version",
+                placeholder: i18n.t('logs.selectVersion'),
                 allowClear: true
             });
             $select.on('change', function (e) {
@@ -295,7 +296,7 @@ var Logs = React.createClass({
         this.loadTasks(function () {
             var $select = $(that.refs.taskFilter.getDOMNode());
             $select.select2({
-                placeholder: "Select a task",
+                placeholder: i18n.t('logs.selectTask'),
                 allowClear: true
             });
             $select.on('change', function (e) {
@@ -603,15 +604,15 @@ var LogsTable = React.createClass({
                 }
             }}
             headerHeight={50}>
-            <Column label={getLabel("Date", "date")}  width={100} dataKey="date" cellRenderer={renderDate}  headerRenderer={this._renderHeader}/>
-            <Column label=""  width={80} dateKey="classes" cellRenderer={renderClasses} headerRenderer={this._renderHeader.bind(this, getLabel("Class", "classes"), "classes")}/>
-            <Column label={getLabel("Start", "start")}  width={150} dataKey="start" cellRenderer={renderDateTime} headerRenderer={this._renderHeader}/>
-            <Column label={getLabel("End" , "end" )} width={150}  dataKey="end" cellRenderer={renderDateTime} headerRenderer={this._renderHeader}/>
-            <Column label={getLabel("Length", "length")}  width={100} dataKey="len" cellRenderer={renderTimeLength} headerRenderer={this._renderHeader}/>
-            <Column label={getLabel("Project", "project")}  width={150}  dataKey="project" cellRenderer={renderProject} headerRenderer={this._renderHeader}/>
-            <Column label={getLabel("Version", "version")}  width={150}  dataKey="version" cellRenderer={renderVersion} headerRenderer={this._renderHeader}/>
-            <Column label={getLabel("Task", "task")}  width={150}  dataKey="task" cellRenderer={renderTask} headerRenderer={this._renderHeader}/>
-            <Column label="Content" width={300} headerRenderer={this._renderHeader} dataKey="content" />
+            <Column label={getLabel(i18n.t('logs.col.date'), "date")}  width={100} dataKey="date" cellRenderer={renderDate}  headerRenderer={this._renderHeader}/>
+            <Column label=""  width={80} dateKey="classes" cellRenderer={renderClasses} headerRenderer={this._renderHeader.bind(this, getLabel(i18n.t('logs.col.class'), "classes"), "classes")}/>
+            <Column label={getLabel(i18n.t('logs.col.start'), "start")}  width={150} dataKey="start" cellRenderer={renderDateTime} headerRenderer={this._renderHeader}/>
+            <Column label={getLabel(i18n.t('logs.col.end'), "end")} width={150}  dataKey="end" cellRenderer={renderDateTime} headerRenderer={this._renderHeader}/>
+            <Column label={getLabel(i18n.t('logs.col.length'), "length")}  width={100} dataKey="len" cellRenderer={renderTimeLength} headerRenderer={this._renderHeader}/>
+            <Column label={getLabel(i18n.t('logs.col.project'), "project")}  width={150}  dataKey="project" cellRenderer={renderProject} headerRenderer={this._renderHeader}/>
+            <Column label={getLabel(i18n.t('logs.col.version'), "version")}  width={150}  dataKey="version" cellRenderer={renderVersion} headerRenderer={this._renderHeader}/>
+            <Column label={getLabel(i18n.t('logs.col.task'), "task")}  width={150}  dataKey="task" cellRenderer={renderTask} headerRenderer={this._renderHeader}/>
+            <Column label={i18n.t('logs.col.content')} width={300} headerRenderer={this._renderHeader} dataKey="content" />
         </Table>
     },
 

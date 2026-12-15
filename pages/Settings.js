@@ -27,6 +27,7 @@ require('../libs/fontawesome-iconpicker.js');
 
 /** Utils */
 var DataAPI = require('../utils/DataAPI');
+var i18n = require('../utils/i18n');
 
 /** constants */
 var ENERGY_STORAGE_KEY = 'energy_value';
@@ -98,9 +99,9 @@ module.exports = React.createClass({
         return (
             <div className="ltt_c-page ltt_c-page-settings">
                 <TabbedArea defaultActiveKey={1} animation={false}>
-                    <TabPane eventKey={1} tab='App Settings'>{this.renderApplicationSettings()}</TabPane>
-                    <TabPane eventKey={2} tab='Enery Settings'>{this.renderEnerySettings()}</TabPane>
-                    <TabPane eventKey={3} tab='Classes Settings'><ClassesSettings/></TabPane>
+                    <TabPane eventKey={1} tab={i18n.t('settings.tab.app')}>{this.renderApplicationSettings()}</TabPane>
+                    <TabPane eventKey={2} tab={i18n.t('settings.tab.energy')}>{this.renderEnerySettings()}</TabPane>
+                    <TabPane eventKey={3} tab={i18n.t('settings.tab.classes')}><ClassesSettings/></TabPane>
                 </TabbedArea>
             </div>
         );
@@ -111,26 +112,26 @@ module.exports = React.createClass({
         return (
             <form className='ltt_c-page-settings-form'>
                 <Grid>
-                    <h3>Basic Settings</h3>
+                    <h3>{i18n.t('settings.basic')}</h3>
                     <hr/>
                     <Row>
                         <Col xs={6} md={4}>
-                            <Input name="name" type='text' label='Name' placeholder='input your name' value={settings.name} onChange={this.onSettingChange}/>
+                            <Input name="name" type='text' label={i18n.t('settings.name')} placeholder={i18n.t('settings.namePlaceholder')} value={settings.name} onChange={this.onSettingChange}/>
                         </Col>
                     </Row>
                     <Row>
                         <Col xs={6} md={4}>
-                            <Input name="birthday" type='text' label='Birthday'
-                                placeholder='your birthday'
-                                help="Birthday is required for time statistical"
+                            <Input name="birthday" type='text' label={i18n.t('settings.birthday')}
+                                placeholder={i18n.t('settings.birthdayPlaceholder')}
+                                help={i18n.t('settings.birthdayHelp')}
                                 value={settings.birthday} onChange={this.onSettingChange}/>
                         </Col>
                     </Row>
                     <Row>
                         <Col xs={6} md={4}>
-                            <Input  name="startDate" type='text' label='Start Day'
-                                placeholder='the first day start using this app'
-                                help="Start date is the first day when you log your activity."
+                            <Input  name="startDate" type='text' label={i18n.t('settings.startDay')}
+                                placeholder={i18n.t('settings.startDayPlaceholder')}
+                                help={i18n.t('settings.startDayHelp')}
                                 value={settings.startDate} onChange={this.onSettingChange}/>
                         </Col>
                     </Row>
@@ -138,31 +139,31 @@ module.exports = React.createClass({
                         <Col xs={12} md={8}>
                         <div class="form-group">
                             <label class="control-label">
-                                <span>Log file folder</span>
+                                <span>{i18n.t('settings.logDir')}</span>
                             </label>
                             <input type="text" name="logDir"
-                                placeholder="full path"
+                                placeholder={i18n.t('settings.logDirPlaceholder')}
                                 className="form-control"
                                 webkitdirectory
                                 onChange={this.onSettingChange}
                                 value={settings.logDir}/>
-                            <span className="help-block">where to save your log file, if you have Dropbox, you may set this option to your Dropbox folder , so you can backup your log data in Dropbox.</span>
+                            <span className="help-block">{i18n.t('settings.logDirHelp')}</span>
                         </div>
                         </Col>
                     </Row>
-                    <h3>Advanced settings</h3>
+                    <h3>{i18n.t('settings.advanced')}</h3>
                     <hr/>
                     <Row>
                         <Col xs={4} md={2}>
-                            <Input type='text' label='Server Port'  name="serverPort"
-                                help="If server port is ocupy, you can change here"
+                            <Input type='text' label={i18n.t('settings.serverPort')}  name="serverPort"
+                                help={i18n.t('settings.serverPortHelp')}
                                 onChange={this.onSettingChange}
                                 value={settings.serverPort}/>
                         </Col>
                     </Row>
                     <ButtonToolbar>
-                        <Button bsStyle='primary' onClick={this.save}>Apply</Button>
-                        <Button onClick={this.cancel}>Cancel</Button>
+                        <Button bsStyle='primary' onClick={this.save}>{i18n.t('common.apply')}</Button>
+                        <Button onClick={this.cancel}>{i18n.t('common.cancel')}</Button>
                     </ButtonToolbar>
                 </Grid>
             </form>
@@ -174,7 +175,7 @@ module.exports = React.createClass({
             <Grid>
                 <Row>
                     <Col xs={4} md={2} className="vcenter">
-                        <Input name="energyValue" type='number' label='Energy Value'
+                        <Input name="energyValue" type='number' label={i18n.t('settings.energyValue')}
                             value={this.state.energy} onChange={this.onEneryChange}/>
                     </Col>
                     <Col xs={8} md={4} className="vcenter">
@@ -183,17 +184,17 @@ module.exports = React.createClass({
                 </Row>
                 <Row>
                     <Col xs={4} md={2}>
-                        <Input name="normalCost" type='number' label='一般消耗'
-                            addonAfter="Per Hour"
+                        <Input name="normalCost" type='number' label={i18n.t('settings.normalCost')}
+                            addonAfter={i18n.t('settings.perHour')}
                             value={this.state.normalCost} onChange={this.onNormalChange}/>
-                        <Input name="Sleep Value" type='number' label='睡眠值'
-                            addonAfter="Per Hour"
+                        <Input name="Sleep Value" type='number' label={i18n.t('settings.sleepValue')}
+                            addonAfter={i18n.t('settings.perHour')}
                             value={this.state.sleepValue} onChange={this.onSleepValueChange}/>
                     </Col>
                 </Row>
                 <Row>
                     <Col xs={8} md={6}>
-                        <label className="control-label"> Energy Config</label>
+                        <label className="control-label">{i18n.t('settings.energyConfig')}</label>
                         <pre id="energy-config"/>
                     </Col>
                 </Row>
@@ -255,9 +256,9 @@ module.exports = React.createClass({
                 Ltt.serverPort = newPort;
                 Ltt.restartServer();
             }
-            Notify.success('Change setting success!');
+            Notify.success(i18n.t('settings.changeSuccess'));
         }).catch(function (err) {
-            Notify.error('Change settting failed', err);
+            Notify.error(i18n.t('settings.changeFailed'), err);
         });
     },
 
@@ -355,7 +356,7 @@ var ClassesSettings = React.createClass({
             removeClassFromConfig(logClass);
         }).catch(function(err) {
             console.error(err.stack);
-            Notify.error('delete log class failed! ' + err.message);
+            Notify.error(i18n.t('settings.deleteClassFailed') + ' ' + err.message);
         })
     }
 });
@@ -372,12 +373,12 @@ var LogClassCard = React.createClass({
         var logClass = this.props.data;
         return (
             <form className='form-horizontal logClassCard'>
-                <Input type='text' value={this.state._id} label='Code' disabled={true} labelClassName='col-xs-2' wrapperClassName='col-xs-10' />
-                <Input type='text' name="name" value={this.state.name} label='Name' onChange={this.onFieldChange} labelClassName='col-xs-2' wrapperClassName='col-xs-10' />
-                <Input type='text' name="icon" ref="icon" value={this.state.icon} label='Icon' onChange={this.onFieldChange} labelClassName='col-xs-2' wrapperClassName='col-xs-10' />
-                <Input type='textarea' name="description" value={this.state.description} onChange={this.onFieldChange} label='Description' labelClassName='col-xs-2' wrapperClassName='col-xs-10' placeholder="log class description."/>
+                <Input type='text' value={this.state._id} label={i18n.t('settings.code')} disabled={true} labelClassName='col-xs-2' wrapperClassName='col-xs-10' />
+                <Input type='text' name="name" value={this.state.name} label={i18n.t('settings.name')} onChange={this.onFieldChange} labelClassName='col-xs-2' wrapperClassName='col-xs-10' />
+                <Input type='text' name="icon" ref="icon" value={this.state.icon} label={i18n.t('settings.icon')} onChange={this.onFieldChange} labelClassName='col-xs-2' wrapperClassName='col-xs-10' />
+                <Input type='textarea' name="description" value={this.state.description} onChange={this.onFieldChange} label={i18n.t('settings.description')} labelClassName='col-xs-2' wrapperClassName='col-xs-10' placeholder={i18n.t('settings.descriptionPlaceholder')}/>
                 <div className="form-group">
-                    <label className="control-label col-xs-2"><span>Color</span></label>
+                    <label className="control-label col-xs-2"><span>{i18n.t('settings.color')}</span></label>
                     <div className="col-xs-10">
                         <input type="text" value={logClass.color} name="color" className="pick-a-color form-control"/>
                     </div>

@@ -3,6 +3,7 @@
  */
 
 var React = require('react');
+var i18n = require('../utils/i18n');
 var Moment = require('moment');
 var _ = require('lodash');
 var PureRenderMixin = require('react/addons').addons.PureRenderMixin;
@@ -41,14 +42,14 @@ var YearReport = React.createClass({
             endOfYear = new Moment().year(year).endOf('year');
         return (
             <div className="ltt_c-report ltt_c-report-YearReport" onClick={this.onMainClick}>
-                <h1 className="title">{year}年度报告</h1>
-                <h2> 基本生活数据 </h2>
+                <h1 className="title">{i18n.t('year.title', {year: year})}</h1>
+                <h2>{i18n.t('year.basicData')}</h2>
                 <WakeAndSleep start={startOfYear} end={endOfYear}/>
-                <h4>各个类别的时间比例</h4>
+                <h4>{i18n.t('year.classShare')}</h4>
                 <div className="Grid Grid--gutters Grid--stretch">
                     <div className="Grid-cell u-1of2">
                         <LogClassPie type="classes"
-                        title="时间分类饼图"
+                        title={i18n.t('year.classPie')}
                         backgroundColor="rgba(255, 255, 255, 0.1)"
                         start={startOfYear}
                         end={endOfYear}
@@ -65,9 +66,9 @@ var YearReport = React.createClass({
                             }}/>
                     </div>
                 </div>
-                <h4>Tag标签图</h4>
+                <h4>{i18n.t('year.tagChart')}</h4>
                 <YearTag year={year}/>
-                <h5>Tag 前30强</h5>
+                <h5>{i18n.t('year.top30Tags')}</h5>
                 <RankBar className="chart"
                     type="tags"
                     backgroundColor="rgba(255, 255, 255, 0.1)"
@@ -76,7 +77,7 @@ var YearReport = React.createClass({
                         end: endOfYear.toDate(),
                         limit: 30
                     }}/>
-                <h4>投入时间最多的20个项目</h4>
+                <h4>{i18n.t('year.top20Projects')}</h4>
                 <RankBar className="chart"
                     type="project"
                     backgroundColor="rgba(255, 255, 255, 0.1)"
@@ -86,8 +87,8 @@ var YearReport = React.createClass({
                         limit: 20
                     }}/>
 
-                <h2> 人际关系 </h2>
-                <pre>通过时间的维度来展示{year}这一年我与其他人的关系</pre>
+                <h2>{i18n.t('year.relationships')}</h2>
+                <pre>{i18n.t('year.relationshipsDesc', {year: year})}</pre>
                 <RankBar className="chart"
                     type="peoples"
                     backgroundColor="rgba(255, 255, 255, 0.1)"
@@ -96,7 +97,7 @@ var YearReport = React.createClass({
                         end: endOfYear.toDate(),
                     }}/>
                 <div className="achievement">
-                <h2> 成就 </h2>
+                <h2>{i18n.t('year.achievements')}</h2>
                     <div>一共得到了<Calculator type="log.count"
                             params={{tags: '启发', start: startOfYear, end: endOfYear}}/>次启发，<span className="ltt-link" onClick={this.viewLogs.bind(this, {tags: '启发', start: startOfYear.toDate(), end: endOfYear.toDate()})}>点击查看那些启发</span></div>
                     <div>读了 <Calculator type="task.count"
@@ -115,8 +116,8 @@ var YearReport = React.createClass({
                             range={12}
                             start={startOfYear.toDate()}
                             getData={this.loadSportCalendar}
-                            empty="no sport data"
-                            filled="{date} 运动时间 {count}分钟"/>
+                            empty={i18n.t('dashboard.empty.noSport')}
+                            filled={i18n.t('dashboard.filled.sport')}/>
                         <ul>
                             <li>健身: <Calculator type="log.time" params={{tags: '健身',classes: 'SPR', start: startOfYear, end: endOfYear}}/></li>
                             <li>跑步: <Calculator type="log.time" params={{tags: '跑步',classes: 'SPR', start: startOfYear, end: endOfYear}}/></li>
@@ -128,8 +129,8 @@ var YearReport = React.createClass({
                         params={{start: startOfYear, end: endOfYear, populate: false}}/> 个task， 完成了<Calculator type="task.count"
                         params={{status: 'done', start: startOfYear, end: endOfYear, populate: false}}/>个</div>
                 </div>
-                <h2> 娱乐 </h2>
-                <pre> 看电视，看美剧，等等花的时间</pre>
+                <h2>{i18n.t('year.entertainment')}</h2>
+                <pre>{i18n.t('year.entertainmentDesc')}</pre>
                 <ul>
                     <li>电影: 看了<Calculator type="task.count" params={{status: 'done', projects: '看电影', start: startOfYear, end: endOfYear, populate: false}}/>部电影， 一共花了<Calculator type="log.time" params={{tags: 'movie', start: startOfYear, end: endOfYear}}/>，
                     认为是好电影的有<span className="ltt-link" onClick={this.viewLogs.bind(this, {projects: '看电影', tags:'好电影', start: startOfYear.toDate(), end: endOfYear.toDate()})}>
@@ -137,8 +138,8 @@ var YearReport = React.createClass({
                     </span>部</li>
                     <li>电视: <Calculator type="log.time" params={{tags: 'tv', start: startOfYear, end: endOfYear}}/>, 其中美剧花了 <Calculator type="log.time" params={{tags: '美剧', start: startOfYear, end: endOfYear}}/></li>
                 </ul>
-                <h2> 情感生活 </h2>
-                <pre> 花了多少时间在家人上 ， 时间的热力图, 花了多少时间在恋爱, 时间的热力图 花了多少时间在朋友聚会</pre>
+                <h2>{i18n.t('year.emotional')}</h2>
+                <pre>{i18n.t('year.emotionalDesc')}</pre>
                  <ul>
                     <li>家庭: <Calculator type="log.time" params={{tags: '家庭', start: startOfYear, end: endOfYear}}/></li>
                     <li>恋爱: <Calculator type="log.time" params={{tags: '恋爱', start: startOfYear, end: endOfYear}}/></li>
