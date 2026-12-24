@@ -42,6 +42,7 @@ npm run web:dev
 | `npm run web:build` | 新前端类型检查 + Vite 生产构建 |
 | `npm run package:win` | 构建新前端并打包 Windows NW.js 应用与 zip（输出到 `production/`） |
 | `npm run smoke:frontend` | 用 Edge headless 逐页冒烟检查新前端（需后端与前端服务运行） |
+| `npm run e2e` | Playwright 交互式 E2E（Dashboard/Logs/LogEditor 保存/Goals CRUD/Tasks/Projects/Settings/Reports；需后端与前端服务运行） |
 | `npm --prefix frontend run lint` | 前端 ESLint 检查 |
 | `npm --prefix frontend run format` | 前端 Prettier 格式化 |
 | `node scripts/migrate-mongo.js --from <uri> --to <uri> --db lifeTimeTracker` | 跨 MongoDB 实例复制数据库（保留 BSON 类型与索引） |
@@ -54,6 +55,18 @@ npm run web:dev
 - `production/Life-Time-Tracker-0.1.17-win-x64.zip` 及 `.sha256`
 
 应用**未进行代码签名**：首次运行可能被 Windows SmartScreen 提示“未知发布者”，请点击“更多信息 → 仍要运行”。运行前需要本机已启动 MongoDB 8 服务。
+
+## Web 运行方式（免安装 exe）
+
+可把新前端作为 Web 页面运行，规避未签名 exe 提示：
+
+```bash
+npm run server                                  # 本地后端 API
+npm --prefix frontend run build                 # 构建 frontend/dist
+npx serve frontend/dist                         # 任意静态服务器托管前端
+```
+
+若静态服务器与后端不同源，请在构建前设置 `VITE_API_BASE=http://localhost:24763`（或在启动脚本中注入对应环境变量），使前端直接请求本机后端。
 
 ## 日志格式
 
