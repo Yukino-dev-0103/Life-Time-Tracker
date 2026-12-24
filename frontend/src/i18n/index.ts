@@ -148,6 +148,8 @@ const messages: Record<Language, Record<string, string>> = {
         'reports.relations': 'Relations',
         'reports.noPeople': 'No people data in this period',
         'reports.sportHeatmap': 'Sport Calendar',
+        'reports.yearlyTrend': 'Year-over-Year Monthly Trend',
+        'reports.annualSunburst': 'Annual Project Sunburst',
         'reports.year': 'Year',
         'reports.empty': 'No data in this period',
         'reports.logs': 'logs',
@@ -311,7 +313,12 @@ const messages: Record<Language, Record<string, string>> = {
         'projects.deleted': 'Project deleted',
         'projects.deleteFailed': 'Failed to delete project',
         'projects.progress': 'Progress',
-        'projects.searchPlaceholder': 'Search projects'
+        'projects.searchPlaceholder': 'Search projects',
+        'projects.newVersion': 'New Version',
+        'projects.newTask': 'New Task',
+        'projects.versionName': 'Version Name',
+        'projects.taskName': 'Task Name',
+        'projects.noVersion': 'No Version'
     },
     zh: {
         'brand.title': 'Life Time Tracker',
@@ -457,6 +464,8 @@ const messages: Record<Language, Record<string, string>> = {
         'reports.relations': '关系',
         'reports.noPeople': '该时段暂无人员数据',
         'reports.sportHeatmap': '运动日历',
+        'reports.yearlyTrend': '年度同比月度趋势',
+        'reports.annualSunburst': '年度项目 Sunburst',
         'reports.year': '年份',
         'reports.empty': '该时段暂无数据',
         'reports.logs': '条日志',
@@ -618,7 +627,12 @@ const messages: Record<Language, Record<string, string>> = {
         'projects.deleted': '项目已删除',
         'projects.deleteFailed': '删除项目失败',
         'projects.progress': '进度',
-        'projects.searchPlaceholder': '搜索项目'
+        'projects.searchPlaceholder': '搜索项目',
+        'projects.newVersion': '新建版本',
+        'projects.newTask': '新建任务',
+        'projects.versionName': '版本名称',
+        'projects.taskName': '任务名称',
+        'projects.noVersion': '不关联版本'
     }
 };
 

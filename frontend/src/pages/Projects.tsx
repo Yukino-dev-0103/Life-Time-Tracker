@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
-import { Clock3, FolderKanban, ListTodo, Search, Trash2 } from 'lucide-react';
-import { deleteProject, deleteTask, deleteVersion, fetchProjects, type Project } from '../api/client';
+import { Clock3, FolderKanban, ListTodo, Plus, Search, Trash2 } from 'lucide-react';
+import { createTask, createVersion, deleteProject, deleteTask, deleteVersion, fetchProjects, type Project } from '../api/client';
 import { useAppStore } from '../stores/appStore';
 import { useToastStore } from '../stores/toastStore';
 import { useT } from '../i18n/useT';
@@ -16,7 +16,7 @@ export default function Projects() {
     const pushToast = useToastStore((s) => s.pushToast);
     const classes = useAppStore((s) => s.classes);
     const [keyword, setKeyword] = useState('');
-    const [selected, setSelected] = useState<Project | null>(null);
+    const [selectedId, setSelectedId] = useState<string | null>(null);
     const [deleting, setDeleting] = useState<Project | null>(null);
     const classMap = useMemo(() => new Map(classes.map((c) => [c._id, c])), [classes]);
 
@@ -32,12 +32,13 @@ export default function Projects() {
             queryClient.invalidateQueries({ queryKey: ['appInfo'] });
             queryClient.invalidateQueries({ queryKey: ['tasks-page'] });
             setDeleting(null);
-            setSelected(null);
+            setSelectedId(null);
             pushToast(t('projects.deleted'), 'success');
         },
         onError: () => pushToast(t('projects.deleteFailed'), 'error')
     });
 
+    const selected = useMemo(() => (projectsQuery.data ?? []).find((p) => p._id === selectedId) ?? null, [projectsQuery.data, selectedId]);
     const projects = useMemo(() => {
         const list = projectsQuery.data ?? [];
         const q = keyword.trim().toLowerCase();
@@ -86,7 +87,7 @@ export default function Projects() {
                             key={project._id}
                             project={project}
                             classMap={classMap}
-                            onOpen={() => setSelected(project)}
+                            onOpen={() => setSelectedId(project._id)}
                             onDelete={() => setDeleting(project)}
                         />
                     ))}
@@ -96,7 +97,7 @@ export default function Projects() {
             <Modal
                 open={!!selected}
                 title={selected ? `${t('projects.detailTitle')} · ${selected.name}` : ''}
-                onClose={() => setSelected(null)}
+                onClose={() => setSelectedId(null)}
                 width={640}
             >
                 {selected ? <ProjectDetail project={selected} classMap={classMap} /> : null}
@@ -229,8 +230,15 @@ function ProjectDetail({
     const t = useT();
     const queryClient = useQueryClient();
     const pushToast = useToastStore((s) => s.pushToast);
+    const [versionModalOpen, setVersionModalOpen] = useState(false);
+    const [versionName, setVersionName] = useState('');
+    const [taskModalOpen, setTaskModalOpen] = useState(false);
+    const [taskName, setTaskName] = useState('');
+    const [taskVersionId, setTaskVersionId] = useState('');
+    const [taskProgress, setTaskProgress] = useState(0);
     const invalidate = () => {
         queryClient.invalidateQueries({ queryKey: ['projects'] });
+        queryClient.invalidateQueries({ queryKey: ['projects-lite'] });
         queryClient.invalidateQueries({ queryKey: ['tasks-page'] });
         queryClient.invalidateQueries({ queryKey: ['tasks-recent'] });
         queryClient.invalidateQueries({ queryKey: ['appInfo'] });
@@ -251,30 +259,62 @@ function ProjectDetail({
         },
         onError: () => pushToast(t('common.error'), 'error')
     });
+    const createVersionMutation = useMutation({
+        mutationFn: () =>
+            createVersion({
+                name: versionName.trim(),
+                projectId: project._id,
+                createTime: new Date().toISOString(),
+                lastActiveTime: new Date().toISOString(),
+                progress: 0
+            }),
+        onSuccess: () => {
+            invalidate();
+            setVersionModalOpen(false);
+            setVersionName('');
+            pushToast(t('common.saved'), 'success');
+        },
+        onError: () => pushToast(t('common.error'), 'error')
+    });
+    const createTaskMutation = useMutation({
+        mutationFn: () =>
+            createTask({
+                name: taskName.trim(),
+                projectId: project._id,
+                versionId: taskVersionId || undefined,
+                progress: Number(taskProgress) || 0,
+                children: [],
+                tags: [],
+                createTime: new Date().toISOString(),
+                lastActiveTime: new Date().toISOString()
+            }),
+        onSuccess: () => {
+            invalidate();
+            setTaskModalOpen(false);
+            setTaskName('');
+            setTaskVersionId('');
+            setTaskProgress(0);
+            pushToast(t('common.saved'), 'success');
+        },
+        onError: () => pushToast(t('common.error'), 'error')
+    });
     return (
         <div className="project-detail">
             <div className="project-detail-section">
-                <h4>{t('projects.versions')}</h4>
+                <div className="section-head">
+                    <h4>{t('projects.versions')}</h4>
+                    <button type="button" className="btn btn-sm" onClick={() => setVersionModalOpen(true)}>
+                        <Plus size={13} /> {t('projects.newVersion')}
+                    </button>
+                </div>
                 {project.versions?.length ? (
                     <ul className="detail-list">
                         {project.versions.map((version) => (
                             <li key={version._id}>
                                 <span className="detail-list-title">{version.name}</span>
-                                <span className="muted">
-                                    {version.lastActiveTime
-                                        ? dayjs(version.lastActiveTime).format('YYYY-MM-DD HH:mm')
-                                        : '-'}
-                                </span>
-                                <span className="muted">
-                                    {' '}
-                                    · {version.totalTime !== undefined ? formatDuration(version.totalTime) : ''}
-                                </span>
-                                <button
-                                    type="button"
-                                    className="icon-btn danger detail-action"
-                                    title={t('common.delete')}
-                                    onClick={() => versionMutation.mutate(version._id)}
-                                >
+                                <span className="muted">{version.lastActiveTime ? dayjs(version.lastActiveTime).format('YYYY-MM-DD HH:mm') : '-'}</span>
+                                <span className="muted"> · {version.totalTime !== undefined ? formatDuration(version.totalTime) : ''}</span>
+                                <button type="button" className="icon-btn danger detail-action" title={t('common.delete')} onClick={() => versionMutation.mutate(version._id)}>
                                     <Trash2 size={13} />
                                 </button>
                             </li>
@@ -285,22 +325,20 @@ function ProjectDetail({
                 )}
             </div>
             <div className="project-detail-section">
-                <h4>{t('projects.lastTasks')}</h4>
+                <div className="section-head">
+                    <h4>{t('projects.lastTasks')}</h4>
+                    <button type="button" className="btn btn-sm" onClick={() => setTaskModalOpen(true)}>
+                        <Plus size={13} /> {t('projects.newTask')}
+                    </button>
+                </div>
                 {project.lastTasks?.length ? (
                     <ul className="detail-list">
                         {project.lastTasks.map((task) => (
                             <li key={task._id}>
                                 <span className="detail-list-title">{task.name}</span>
                                 <span className="badge">{task.progress ?? 0}%</span>
-                                <span className="muted">
-                                    {task.lastActiveTime ? dayjs(task.lastActiveTime).format('YYYY-MM-DD HH:mm') : '-'}
-                                </span>
-                                <button
-                                    type="button"
-                                    className="icon-btn danger detail-action"
-                                    title={t('common.delete')}
-                                    onClick={() => taskMutation.mutate(task._id)}
-                                >
+                                <span className="muted">{task.lastActiveTime ? dayjs(task.lastActiveTime).format('YYYY-MM-DD HH:mm') : '-'}</span>
+                                <button type="button" className="icon-btn danger detail-action" title={t('common.delete')} onClick={() => taskMutation.mutate(task._id)}>
                                     <Trash2 size={13} />
                                 </button>
                             </li>
@@ -314,16 +352,73 @@ function ProjectDetail({
                 {(project.classes ?? []).map((clsId) => {
                     const cls = classMap.get(clsId);
                     return (
-                        <span
-                            key={clsId}
-                            className="badge"
-                            style={{ background: `${cls?.color || '#6366f1'}1a`, color: cls?.color || '#6366f1' }}
-                        >
+                        <span key={clsId} className="badge" style={{ background: `${cls?.color || '#6366f1'}1a`, color: cls?.color || '#6366f1' }}>
                             {cls?.name || clsId}
                         </span>
                     );
                 })}
             </div>
+            <Modal
+                open={versionModalOpen}
+                title={t('projects.newVersion')}
+                onClose={() => setVersionModalOpen(false)}
+                width={420}
+                footer={
+                    <>
+                        <button type="button" className="btn" onClick={() => setVersionModalOpen(false)}>
+                            {t('common.cancel')}
+                        </button>
+                        <button type="button" className="btn btn-primary" disabled={!versionName.trim() || createVersionMutation.isPending} onClick={() => createVersionMutation.mutate()}>
+                            {t('common.save')}
+                        </button>
+                    </>
+                }
+            >
+                <label className="field">
+                    <span>{t('projects.versionName')}</span>
+                    <input className="input" autoFocus value={versionName} onChange={(e) => setVersionName(e.target.value)} />
+                </label>
+            </Modal>
+            <Modal
+                open={taskModalOpen}
+                title={t('projects.newTask')}
+                onClose={() => setTaskModalOpen(false)}
+                width={460}
+                footer={
+                    <>
+                        <button type="button" className="btn" onClick={() => setTaskModalOpen(false)}>
+                            {t('common.cancel')}
+                        </button>
+                        <button type="button" className="btn btn-primary" disabled={!taskName.trim() || createTaskMutation.isPending} onClick={() => createTaskMutation.mutate()}>
+                            {t('common.save')}
+                        </button>
+                    </>
+                }
+            >
+                <div className="form-stack">
+                    <label className="field">
+                        <span>{t('projects.taskName')}</span>
+                        <input className="input" autoFocus value={taskName} onChange={(e) => setTaskName(e.target.value)} />
+                    </label>
+                    <div className="form-grid two">
+                        <label className="field">
+                            <span>{t('projects.versions')}</span>
+                            <select className="input" value={taskVersionId} onChange={(e) => setTaskVersionId(e.target.value)}>
+                                <option value="">{t('projects.noVersion')}</option>
+                                {(project.versions ?? []).map((v) => (
+                                    <option key={v._id} value={v._id}>
+                                        {v.name}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+                        <label className="field">
+                            <span>{t('tasks.progress')}</span>
+                            <input className="input" type="number" min={0} max={100} value={taskProgress} onChange={(e) => setTaskProgress(Number(e.target.value))} />
+                        </label>
+                    </div>
+                </div>
+            </Modal>
         </div>
     );
 }

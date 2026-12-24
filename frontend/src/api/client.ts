@@ -313,6 +313,7 @@ export const fetchSleepPeriods = (params: { start: string; end: string }) =>
     );
 
 export const fetchTasks = (params?: TaskQuery) => apiGet<Task[]>('/tasks', params);
+export const createTask = (task: Partial<Task>) => apiPost<Task>('/tasks', task);
 export const fetchTask = (id: string) => apiGet<Task>(`/tasks/${id}`);
 export const updateTask = (id: string, data: Record<string, unknown>) => apiPost<Task>(`/tasks/${id}`, data);
 export const deleteTask = (id: string) => apiDelete<{ success: boolean }>(`/tasks/${id}`);
@@ -321,6 +322,8 @@ export const fetchTaskCountTrend = (params?: QueryParams) =>
     apiGet<Array<Record<string, unknown>>>('/taskCountTrend', params);
 
 export const fetchGoals = () => apiGet<Goal[]>('/goals');
+export const globalSearch = (q: string) =>
+    apiGet<{ logs: Log[]; projects: Project[]; tasks: Task[] }>('/search', { q });
 export const createGoal = (goal: Partial<Goal>) => apiPost<Goal>('/goals', goal);
 export const updateGoal = (goal: Partial<Goal> & { _id: string }) => apiPost<Goal>(`/goals/${goal._id}`, goal);
 export const deleteGoal = (id: string) => apiDelete<Goal>(`/goals/${id}`);
@@ -331,6 +334,8 @@ export const fetchProjects = (params?: QueryParams) => apiGet<Project[]>('/proje
 export const fetchProject = (id: string) => apiGet<Project>(`/projects/${id}`);
 export const deleteProject = (id: string) => apiDelete<{ success: boolean }>(`/projects/${id}`);
 export const fetchVersions = (params?: QueryParams) => apiGet<Version[]>('/versions', params);
+export const createVersion = (version: Partial<Version>) => apiPost<Version>('/versions', version);
+export const updateVersion = (id: string, data: Partial<Version>) => apiPost<Version>(`/versions/${id}`, data);
 export const deleteVersion = (id: string) => apiDelete<{ success: boolean }>(`/versions/${id}`);
 export const fetchTags = () => apiGet<Tag[]>('/tags');
 export const fetchPeoples = () => apiGet<Person[]>('/peoples');
