@@ -41,6 +41,8 @@ npm run web:dev
 | `LTT_API_SNAPSHOT=1 node --test tests/api-snapshot.test.js` | 对运行中的后端做 API 快照回归（需先 `npm run server`） |
 | `npm run web:build` | 新前端类型检查 + Vite 生产构建 |
 | `npm run package:win` | 构建新前端并打包 Windows NW.js 应用与 zip（输出到 `production/`） |
+| `npm run build:installer` | 用 Inno Setup 将已打包目录封装为单个安装程序 exe（需安装 Inno Setup 6 或设置 `ISCC_PATH`） |
+| `npm run release` | 依次执行 `package:win` 与 `build:installer`，一键生成绿色包 + 安装包 |
 | `npm run smoke:frontend` | 用 Edge headless 逐页冒烟检查新前端（需后端与前端服务运行） |
 | `npm run e2e` | Playwright 交互式 E2E（Dashboard/Logs/LogEditor 保存/Goals CRUD/Tasks/Projects/Settings/Reports；需后端与前端服务运行） |
 | `npm --prefix frontend run lint` | 前端 ESLint 检查 |
@@ -53,6 +55,11 @@ npm run web:dev
 
 - `production/Life-Time-Tracker-win-x64/`（可运行目录）
 - `production/Life-Time-Tracker-0.1.17-win-x64.zip` 及 `.sha256`
+
+`npm run build:installer` 输出：
+
+- `production/Life-Time-Tracker-Setup-0.1.17-win-x64.exe`（单文件安装程序，默认按当前用户安装到 `%LocalAppData%\Programs\Life Time Tracker`，创建桌面/开始菜单快捷方式并自带卸载器）
+- 同名 `.sha256` 校验文件
 
 应用**未进行代码签名**：首次运行可能被 Windows SmartScreen 提示“未知发布者”，请点击“更多信息 → 仍要运行”。运行前需要本机已启动 MongoDB 8 服务。
 
