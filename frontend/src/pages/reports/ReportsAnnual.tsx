@@ -23,7 +23,8 @@ export default function ReportsAnnual() {
 
     const sportQuery = useQuery({
         queryKey: ['report-annual-sport', year],
-        queryFn: () => fetchLogsAggregate({ sum: true, group: 'date.day', classes: 'SPR', start: startIso, end: endIso })
+        queryFn: () =>
+            fetchLogsAggregate({ sum: true, group: 'date.day', classes: 'SPR', start: startIso, end: endIso })
     });
     const classQuery = useQuery({
         queryKey: ['report-annual-class', year],
@@ -41,15 +42,30 @@ export default function ReportsAnnual() {
     const sportRows = sportQuery.data ?? [];
     const heatmapOption = useMemo(() => makeCalendarHeatmapOption(sportRows, year), [sportRows, year]);
     const classOption = useMemo(
-        () => makePieOption((classQuery.data ?? []).map((r) => ({ name: bucketLabel(r._id, classMap), value: r.totalTime, color: classMap.get(String(r._id))?.color }))),
+        () =>
+            makePieOption(
+                (classQuery.data ?? []).map((r) => ({
+                    name: bucketLabel(r._id, classMap),
+                    value: r.totalTime,
+                    color: classMap.get(String(r._id))?.color
+                }))
+            ),
         [classQuery.data, classMap]
     );
     const tagOption = useMemo(
-        () => makeBarOption((tagQuery.data ?? []).slice(0, 10).map((r) => ({ name: bucketLabel(r._id), value: r.totalTime })), true),
+        () =>
+            makeBarOption(
+                (tagQuery.data ?? []).slice(0, 10).map((r) => ({ name: bucketLabel(r._id), value: r.totalTime })),
+                true
+            ),
         [tagQuery.data]
     );
     const projectOption = useMemo(
-        () => makeBarOption((projectQuery.data ?? []).slice(0, 10).map((r) => ({ name: bucketLabel(r._id), value: r.totalTime })), true),
+        () =>
+            makeBarOption(
+                (projectQuery.data ?? []).slice(0, 10).map((r) => ({ name: bucketLabel(r._id), value: r.totalTime })),
+                true
+            ),
         [projectQuery.data]
     );
 
@@ -77,14 +93,32 @@ export default function ReportsAnnual() {
                 <EChart option={heatmapOption} height={250} />
             </ReportPanel>
             <div className="report-grid two">
-                <ReportPanel title={t('reports.classTime')} loading={classQuery.isLoading} error={classQuery.error} empty={!classQuery.data?.length} onRetry={() => classQuery.refetch()}>
+                <ReportPanel
+                    title={t('reports.classTime')}
+                    loading={classQuery.isLoading}
+                    error={classQuery.error}
+                    empty={!classQuery.data?.length}
+                    onRetry={() => classQuery.refetch()}
+                >
                     <EChart option={classOption} height={280} />
                 </ReportPanel>
-                <ReportPanel title={t('reports.topTags')} loading={tagQuery.isLoading} error={tagQuery.error} empty={!tagQuery.data?.length} onRetry={() => tagQuery.refetch()}>
+                <ReportPanel
+                    title={t('reports.topTags')}
+                    loading={tagQuery.isLoading}
+                    error={tagQuery.error}
+                    empty={!tagQuery.data?.length}
+                    onRetry={() => tagQuery.refetch()}
+                >
                     <EChart option={tagOption} height={280} />
                 </ReportPanel>
             </div>
-            <ReportPanel title={t('reports.topProjects')} loading={projectQuery.isLoading} error={projectQuery.error} empty={!projectQuery.data?.length} onRetry={() => projectQuery.refetch()}>
+            <ReportPanel
+                title={t('reports.topProjects')}
+                loading={projectQuery.isLoading}
+                error={projectQuery.error}
+                empty={!projectQuery.data?.length}
+                onRetry={() => projectQuery.refetch()}
+            >
                 <EChart option={projectOption} height={300} />
             </ReportPanel>
         </div>

@@ -19,10 +19,22 @@ export default function ReportsOverview() {
         end: dayjs(end).endOf('day').toISOString()
     };
     const classMap = useMemo(() => new Map(classes.map((c) => [c._id, c])), [classes]);
-    const classQuery = useQuery({ queryKey: ['report-overview-class', params.start, params.end], queryFn: () => fetchLogsAggregate({ ...params, group: 'classes' }) });
-    const tagQuery = useQuery({ queryKey: ['report-overview-tag', params.start, params.end], queryFn: () => fetchLogsAggregate({ ...params, group: 'tags' }) });
-    const projectQuery = useQuery({ queryKey: ['report-overview-project', params.start, params.end], queryFn: () => fetchLogsAggregate({ ...params, group: 'project' }) });
-    const totalQuery = useQuery({ queryKey: ['report-overview-total', params.start, params.end], queryFn: () => fetchLogsAggregate(params) });
+    const classQuery = useQuery({
+        queryKey: ['report-overview-class', params.start, params.end],
+        queryFn: () => fetchLogsAggregate({ ...params, group: 'classes' })
+    });
+    const tagQuery = useQuery({
+        queryKey: ['report-overview-tag', params.start, params.end],
+        queryFn: () => fetchLogsAggregate({ ...params, group: 'tags' })
+    });
+    const projectQuery = useQuery({
+        queryKey: ['report-overview-project', params.start, params.end],
+        queryFn: () => fetchLogsAggregate({ ...params, group: 'project' })
+    });
+    const totalQuery = useQuery({
+        queryKey: ['report-overview-total', params.start, params.end],
+        queryFn: () => fetchLogsAggregate(params)
+    });
     const classRows = classQuery.data ?? [];
     const tagRows = tagQuery.data ?? [];
     const projectRows = projectQuery.data ?? [];
@@ -30,15 +42,30 @@ export default function ReportsOverview() {
     const sumRows = (rows: ReportBucket[]) => rows.reduce((sum, row) => sum + (row.totalTime || 0), 0);
 
     const classOption = useMemo(
-        () => makePieOption(classRows.map((r) => ({ name: bucketLabel(r._id, classMap), value: r.totalTime, color: classMap.get(String(r._id))?.color }))),
+        () =>
+            makePieOption(
+                classRows.map((r) => ({
+                    name: bucketLabel(r._id, classMap),
+                    value: r.totalTime,
+                    color: classMap.get(String(r._id))?.color
+                }))
+            ),
         [classRows, classMap]
     );
     const tagOption = useMemo(
-        () => makeBarOption(tagRows.slice(0, 12).map((r) => ({ name: bucketLabel(r._id), value: r.totalTime })), true),
+        () =>
+            makeBarOption(
+                tagRows.slice(0, 12).map((r) => ({ name: bucketLabel(r._id), value: r.totalTime })),
+                true
+            ),
         [tagRows]
     );
     const projectOption = useMemo(
-        () => makeBarOption(projectRows.slice(0, 12).map((r) => ({ name: bucketLabel(r._id), value: r.totalTime })), true),
+        () =>
+            makeBarOption(
+                projectRows.slice(0, 12).map((r) => ({ name: bucketLabel(r._id), value: r.totalTime })),
+                true
+            ),
         [projectRows]
     );
 
@@ -62,18 +89,38 @@ export default function ReportsOverview() {
                 </div>
                 <div className="stat-card">
                     <div className="stat-label">{t('reports.projectTime')}</div>
-                    <div className="stat-value">{formatDuration(sumRows(projectRows.filter((r) => r._id !== null && r._id !== undefined)))}</div>
+                    <div className="stat-value">
+                        {formatDuration(sumRows(projectRows.filter((r) => r._id !== null && r._id !== undefined)))}
+                    </div>
                 </div>
             </div>
             <div className="report-grid two">
-                <ReportPanel title={t('reports.classTime')} loading={classQuery.isLoading} error={classQuery.error} empty={!classRows.length} onRetry={() => classQuery.refetch()}>
+                <ReportPanel
+                    title={t('reports.classTime')}
+                    loading={classQuery.isLoading}
+                    error={classQuery.error}
+                    empty={!classRows.length}
+                    onRetry={() => classQuery.refetch()}
+                >
                     <EChart option={classOption} height={280} />
                 </ReportPanel>
-                <ReportPanel title={t('reports.topTags')} loading={tagQuery.isLoading} error={tagQuery.error} empty={!tagRows.length} onRetry={() => tagQuery.refetch()}>
+                <ReportPanel
+                    title={t('reports.topTags')}
+                    loading={tagQuery.isLoading}
+                    error={tagQuery.error}
+                    empty={!tagRows.length}
+                    onRetry={() => tagQuery.refetch()}
+                >
                     <EChart option={tagOption} height={280} />
                 </ReportPanel>
             </div>
-            <ReportPanel title={t('reports.topProjects')} loading={projectQuery.isLoading} error={projectQuery.error} empty={!projectRows.length} onRetry={() => projectQuery.refetch()}>
+            <ReportPanel
+                title={t('reports.topProjects')}
+                loading={projectQuery.isLoading}
+                error={projectQuery.error}
+                empty={!projectRows.length}
+                onRetry={() => projectQuery.refetch()}
+            >
                 <EChart option={projectOption} height={300} />
             </ReportPanel>
         </div>

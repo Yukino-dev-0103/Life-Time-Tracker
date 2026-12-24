@@ -68,7 +68,11 @@ export function makeBarOption(
         return {
             grid: { left: 90, right: 20, top: 10, bottom: 24 },
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            xAxis: { type: 'value', axisLabel: { fontSize: 10, color: '#94a3b8' }, splitLine: { lineStyle: { color: '#eef2f7' } } },
+            xAxis: {
+                type: 'value',
+                axisLabel: { fontSize: 10, color: '#94a3b8' },
+                splitLine: { lineStyle: { color: '#eef2f7' } }
+            },
             yAxis: {
                 type: 'category',
                 inverse: true,
@@ -90,8 +94,16 @@ export function makeBarOption(
     return {
         grid: { left: 38, right: 14, top: 14, bottom: 28 },
         tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-        xAxis: { type: 'category', data: rows.map((r) => r.name), axisLabel: { fontSize: 10, color: '#94a3b8', rotate: rows.length > 6 ? 30 : 0 } },
-        yAxis: { type: 'value', axisLabel: { fontSize: 10, color: '#94a3b8' }, splitLine: { lineStyle: { color: '#eef2f7' } } },
+        xAxis: {
+            type: 'category',
+            data: rows.map((r) => r.name),
+            axisLabel: { fontSize: 10, color: '#94a3b8', rotate: rows.length > 6 ? 30 : 0 }
+        },
+        yAxis: {
+            type: 'value',
+            axisLabel: { fontSize: 10, color: '#94a3b8' },
+            splitLine: { lineStyle: { color: '#eef2f7' } }
+        },
         series: [
             {
                 type: 'bar',
@@ -152,7 +164,9 @@ export function makeCalendarHeatmapOption(rows: ReportBucket[], year: number): E
     const data = rows.map((row) => [String(row._id), row.totalTime]);
     const max = Math.max(1, ...rows.map((r) => r.totalTime || 0));
     return {
-        tooltip: { formatter: (p: { value?: [string, number] }) => (p.value ? `${p.value[0]}: ${p.value[1]} min` : '') },
+        tooltip: {
+            formatter: (p: { value?: [string, number] }) => (p.value ? `${p.value[0]}: ${p.value[1]} min` : '')
+        },
         visualMap: {
             min: 0,
             max,

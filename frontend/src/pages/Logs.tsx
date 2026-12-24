@@ -3,7 +3,15 @@ import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import type { EChartsCoreOption } from 'echarts/core';
 import { ChevronLeft, ChevronRight, Filter, LayoutList, ListTree, Search } from 'lucide-react';
-import { fetchLogCount, fetchLogs, fetchLogsAggregate, fetchProjects, fetchTags, type Log, type Project } from '../api/client';
+import {
+    fetchLogCount,
+    fetchLogs,
+    fetchLogsAggregate,
+    fetchProjects,
+    fetchTags,
+    type Log,
+    type Project
+} from '../api/client';
 import { useAppStore } from '../stores/appStore';
 import { useT } from '../i18n/useT';
 import EChart from '../components/ui/EChart';
@@ -66,7 +74,7 @@ export default function Logs() {
 
     const heatmapStart = applied.start ? dayjs(applied.start).startOf('year') : dayjs().startOf('year');
     const heatmapEnd = applied.end ? dayjs(applied.end).endOf('year') : dayjs().endOf('year');
-    const heatYear = (applied.start ? dayjs(applied.start).year() : dayjs().year());
+    const heatYear = applied.start ? dayjs(applied.start).year() : dayjs().year();
     const heatQuery = useQuery({
         queryKey: ['logs-heatmap', heatmapStart.toISOString(), heatmapEnd.toISOString(), applied.classId],
         queryFn: () =>
@@ -78,7 +86,10 @@ export default function Logs() {
                 classes: applied.classId || undefined
             })
     });
-    const heatOption = useMemo(() => makeCalendarHeatmapOption(heatQuery.data ?? [], heatYear), [heatQuery.data, heatYear]);
+    const heatOption = useMemo(
+        () => makeCalendarHeatmapOption(heatQuery.data ?? [], heatYear),
+        [heatQuery.data, heatYear]
+    );
 
     const update = (key: keyof Filters, value: string) => setFilters((f) => ({ ...f, [key]: value }));
     const apply = () => {
@@ -101,7 +112,11 @@ export default function Logs() {
                     <button type="button" className={view === 'table' ? 'active' : ''} onClick={() => setView('table')}>
                         <LayoutList size={13} /> Table
                     </button>
-                    <button type="button" className={view === 'timeline' ? 'active' : ''} onClick={() => setView('timeline')}>
+                    <button
+                        type="button"
+                        className={view === 'timeline' ? 'active' : ''}
+                        onClick={() => setView('timeline')}
+                    >
                         <ListTree size={13} /> Timeline
                     </button>
                 </div>
@@ -111,14 +126,28 @@ export default function Logs() {
                     <label className="field">
                         <span>{t('logs.col.date')}</span>
                         <div className="date-range">
-                            <input className="input" type="date" value={filters.start} onChange={(e) => update('start', e.target.value)} />
+                            <input
+                                className="input"
+                                type="date"
+                                value={filters.start}
+                                onChange={(e) => update('start', e.target.value)}
+                            />
                             <span className="muted">~</span>
-                            <input className="input" type="date" value={filters.end} onChange={(e) => update('end', e.target.value)} />
+                            <input
+                                className="input"
+                                type="date"
+                                value={filters.end}
+                                onChange={(e) => update('end', e.target.value)}
+                            />
                         </div>
                     </label>
                     <label className="field">
                         <span>{t('logs.class')}</span>
-                        <select className="input" value={filters.classId} onChange={(e) => update('classId', e.target.value)}>
+                        <select
+                            className="input"
+                            value={filters.classId}
+                            onChange={(e) => update('classId', e.target.value)}
+                        >
                             <option value="">{t('logs.all')}</option>
                             {classes.map((cls) => (
                                 <option key={cls._id} value={cls._id}>
@@ -129,7 +158,11 @@ export default function Logs() {
                     </label>
                     <label className="field">
                         <span>{t('logs.project')}</span>
-                        <select className="input" value={filters.projectId} onChange={(e) => update('projectId', e.target.value)}>
+                        <select
+                            className="input"
+                            value={filters.projectId}
+                            onChange={(e) => update('projectId', e.target.value)}
+                        >
                             <option value="">{t('logs.all')}</option>
                             {(projectsQuery.data ?? []).map((p: Project) => (
                                 <option key={p._id} value={p._id}>
@@ -140,7 +173,13 @@ export default function Logs() {
                     </label>
                     <label className="field">
                         <span>{t('logs.tags')}</span>
-                        <input className="input" list="ltt-tags" value={filters.tags} placeholder={t('logs.tags')} onChange={(e) => update('tags', e.target.value)} />
+                        <input
+                            className="input"
+                            list="ltt-tags"
+                            value={filters.tags}
+                            placeholder={t('logs.tags')}
+                            onChange={(e) => update('tags', e.target.value)}
+                        />
                         <datalist id="ltt-tags">
                             {(tagsQuery.data ?? []).map((tag) => (
                                 <option key={tag._id} value={tag.name} />
@@ -160,8 +199,12 @@ export default function Logs() {
 
             <section className="panel">
                 <div className="panel-header">
-                    <h2>{t('logs.col.date')} · {heatYear}</h2>
-                    <span className="muted">{total} {t('reports.logs')}</span>
+                    <h2>
+                        {t('logs.col.date')} · {heatYear}
+                    </h2>
+                    <span className="muted">
+                        {total} {t('reports.logs')}
+                    </span>
                 </div>
                 {heatQuery.isLoading ? (
                     <LoadingState label={t('common.loading')} />
@@ -176,7 +219,11 @@ export default function Logs() {
                 {logsQuery.isLoading ? (
                     <LoadingState label={t('common.loading')} />
                 ) : logsQuery.isError ? (
-                    <ErrorState message={t('common.error')} retryLabel={t('common.retry')} onRetry={() => logsQuery.refetch()} />
+                    <ErrorState
+                        message={t('common.error')}
+                        retryLabel={t('common.retry')}
+                        onRetry={() => logsQuery.refetch()}
+                    />
                 ) : !logsQuery.data?.length ? (
                     <EmptyState>{applied === emptyFilters ? t('logs.emptyHint') : t('logs.empty')}</EmptyState>
                 ) : view === 'table' ? (
@@ -185,13 +232,23 @@ export default function Logs() {
                     <LogsTimeline logs={logsQuery.data} classMap={classMap} />
                 )}
                 <div className="pagination">
-                    <button type="button" className="btn btn-sm" disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>
+                    <button
+                        type="button"
+                        className="btn btn-sm"
+                        disabled={page <= 1}
+                        onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    >
                         <ChevronLeft size={14} />
                     </button>
                     <span className="muted">
                         {page} / {totalPages} · {total}
                     </span>
-                    <button type="button" className="btn btn-sm" disabled={page >= totalPages} onClick={() => setPage((p) => Math.min(totalPages, p + 1))}>
+                    <button
+                        type="button"
+                        className="btn btn-sm"
+                        disabled={page >= totalPages}
+                        onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                    >
                         <ChevronRight size={14} />
                     </button>
                 </div>
@@ -200,7 +257,13 @@ export default function Logs() {
     );
 }
 
-function LogsTable({ logs, classMap }: { logs: Log[]; classMap: Map<string, { _id: string; name: string; color?: string }> }) {
+function LogsTable({
+    logs,
+    classMap
+}: {
+    logs: Log[];
+    classMap: Map<string, { _id: string; name: string; color?: string }>;
+}) {
     const t = useT();
     return (
         <div className="table-wrap">
@@ -229,7 +292,14 @@ function LogsTable({ logs, classMap }: { logs: Log[]; classMap: Map<string, { _i
                                         {log.classes?.map((clsId) => {
                                             const cls = classMap.get(clsId);
                                             return (
-                                                <span key={clsId} className="badge" style={{ background: `${cls?.color || '#6366f1'}1a`, color: cls?.color || '#6366f1' }}>
+                                                <span
+                                                    key={clsId}
+                                                    className="badge"
+                                                    style={{
+                                                        background: `${cls?.color || '#6366f1'}1a`,
+                                                        color: cls?.color || '#6366f1'
+                                                    }}
+                                                >
                                                     {cls?.name || clsId}
                                                 </span>
                                             );
@@ -262,7 +332,13 @@ function LogsTable({ logs, classMap }: { logs: Log[]; classMap: Map<string, { _i
     );
 }
 
-function LogsTimeline({ logs, classMap }: { logs: Log[]; classMap: Map<string, { _id: string; name: string; color?: string }> }) {
+function LogsTimeline({
+    logs,
+    classMap
+}: {
+    logs: Log[];
+    classMap: Map<string, { _id: string; name: string; color?: string }>;
+}) {
     return (
         <div className="logs-timeline">
             {logs.map((log) => {
@@ -280,11 +356,17 @@ function LogsTimeline({ logs, classMap }: { logs: Log[]; classMap: Map<string, {
                         <span className="logs-timeline-dot" style={{ background: color }} />
                         <div className="timeline-card">
                             <div className="timeline-card-head">
-                                <span className="timeline-title">{[project?.name, task?.name].filter(Boolean).join(' · ') || log.origin}</span>
+                                <span className="timeline-title">
+                                    {[project?.name, task?.name].filter(Boolean).join(' · ') || log.origin}
+                                </span>
                                 {log.classes?.map((clsId) => {
                                     const c = classMap.get(clsId);
                                     return (
-                                        <span key={clsId} className="badge" style={{ background: `${c?.color || color}1a`, color: c?.color || color }}>
+                                        <span
+                                            key={clsId}
+                                            className="badge"
+                                            style={{ background: `${c?.color || color}1a`, color: c?.color || color }}
+                                        >
                                             {c?.name || clsId}
                                         </span>
                                     );
@@ -294,7 +376,9 @@ function LogsTimeline({ logs, classMap }: { logs: Log[]; classMap: Map<string, {
                             {log.tags?.length ? (
                                 <div className="timeline-tags">
                                     {log.tags.map((tag) => (
-                                        <span key={tag} className="chip chip-soft">{tag}</span>
+                                        <span key={tag} className="chip chip-soft">
+                                            {tag}
+                                        </span>
                                     ))}
                                 </div>
                             ) : null}

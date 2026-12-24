@@ -58,9 +58,19 @@ export default function LogCheck() {
                     <h1>{t('logCheck.title')}</h1>
                 </div>
                 <div className="header-actions">
-                    <input className="input date-input" type="date" value={start} onChange={(e) => setStart(e.target.value)} />
+                    <input
+                        className="input date-input"
+                        type="date"
+                        value={start}
+                        onChange={(e) => setStart(e.target.value)}
+                    />
                     <span className="muted">~</span>
-                    <input className="input date-input" type="date" value={end} onChange={(e) => setEnd(e.target.value)} />
+                    <input
+                        className="input date-input"
+                        type="date"
+                        value={end}
+                        onChange={(e) => setEnd(e.target.value)}
+                    />
                     <button type="button" className="btn btn-primary" disabled={mutation.isPending} onClick={runCheck}>
                         <PlayCircle size={14} /> {mutation.isPending ? t('logCheck.scanning') : t('logCheck.start')}
                     </button>
@@ -87,8 +97,12 @@ export default function LogCheck() {
                             <div key={result.date} className="check-day">
                                 <div className="check-day-head">
                                     <span className="check-date">{result.date}</span>
-                                    <span className="badge badge-negative">{t('logCheck.errors')}: {result.errors?.length ?? 0}</span>
-                                    <span className="badge badge-warning">{t('logCheck.warns')}: {result.warns?.length ?? 0}</span>
+                                    <span className="badge badge-negative">
+                                        {t('logCheck.errors')}: {result.errors?.length ?? 0}
+                                    </span>
+                                    <span className="badge badge-warning">
+                                        {t('logCheck.warns')}: {result.warns?.length ?? 0}
+                                    </span>
                                 </div>
                                 {result.errors?.map((issue, idx) => (
                                     <div key={`e-${idx}`} className="check-issue check-issue-error">

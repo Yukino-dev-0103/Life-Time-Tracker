@@ -2,14 +2,7 @@ import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { CheckCircle2, Pencil, RotateCcw, Trash2 } from 'lucide-react';
-import {
-    deleteTask,
-    fetchProjects,
-    fetchTasks,
-    updateTask,
-    type Project,
-    type Task
-} from '../api/client';
+import { deleteTask, fetchProjects, fetchTasks, updateTask, type Project, type Task } from '../api/client';
 import { useToastStore } from '../stores/toastStore';
 import { useT } from '../i18n/useT';
 import Modal from '../components/ui/Modal';
@@ -59,7 +52,10 @@ export default function Tasks() {
         queryKey: ['projects-lite'],
         queryFn: () => fetchProjects()
     });
-    const projectMap = useMemo(() => new Map<string, Project>((projectsQuery.data ?? []).map((p) => [p._id, p])), [projectsQuery.data]);
+    const projectMap = useMemo(
+        () => new Map<string, Project>((projectsQuery.data ?? []).map((p) => [p._id, p])),
+        [projectsQuery.data]
+    );
     const filtered = useMemo(() => {
         const q = keyword.trim().toLowerCase();
         if (!q) return tasksQuery.data ?? [];
@@ -130,10 +126,18 @@ export default function Tasks() {
                         onChange={(e) => setKeyword(e.target.value)}
                     />
                     <div className="segmented">
-                        <button type="button" className={status === 'doing' ? 'active' : ''} onClick={() => setStatus('doing')}>
+                        <button
+                            type="button"
+                            className={status === 'doing' ? 'active' : ''}
+                            onClick={() => setStatus('doing')}
+                        >
                             {t('tasks.doing')}
                         </button>
-                        <button type="button" className={status === 'done' ? 'active' : ''} onClick={() => setStatus('done')}>
+                        <button
+                            type="button"
+                            className={status === 'done' ? 'active' : ''}
+                            onClick={() => setStatus('done')}
+                        >
                             {t('tasks.done')}
                         </button>
                     </div>
@@ -143,7 +147,11 @@ export default function Tasks() {
                 {tasksQuery.isLoading ? (
                     <LoadingState label={t('common.loading')} />
                 ) : tasksQuery.isError ? (
-                    <ErrorState message={t('common.error')} retryLabel={t('common.retry')} onRetry={() => tasksQuery.refetch()} />
+                    <ErrorState
+                        message={t('common.error')}
+                        retryLabel={t('common.retry')}
+                        onRetry={() => tasksQuery.refetch()}
+                    />
                 ) : filtered.length === 0 ? (
                     <EmptyState>{t('tasks.empty')}</EmptyState>
                 ) : (
@@ -169,30 +177,55 @@ export default function Tasks() {
                                                 {t('dashboard.spent', { time: formatDuration(task.totalTime ?? 0) })}
                                             </span>
                                             {task.lastActiveTime ? (
-                                                <span className="muted">· {dayjs(task.lastActiveTime).format('YYYY-MM-DD HH:mm')}</span>
+                                                <span className="muted">
+                                                    · {dayjs(task.lastActiveTime).format('YYYY-MM-DD HH:mm')}
+                                                </span>
                                             ) : null}
                                         </div>
                                     </div>
                                     <div className="task-card-progress">
                                         <div className="progress-track">
-                                            <div className={'progress-fill' + (progress >= 100 ? ' done' : '')} style={{ width: `${progress}%` }} />
+                                            <div
+                                                className={'progress-fill' + (progress >= 100 ? ' done' : '')}
+                                                style={{ width: `${progress}%` }}
+                                            />
                                         </div>
                                         <span className="progress-label">{progress >= 0 ? `${progress}%` : '-'}</span>
                                     </div>
                                     <div className="task-card-actions">
                                         {status === 'doing' ? (
-                                            <button type="button" className="icon-btn" title={t('tasks.complete')} onClick={() => quickProgress(task, 100)}>
+                                            <button
+                                                type="button"
+                                                className="icon-btn"
+                                                title={t('tasks.complete')}
+                                                onClick={() => quickProgress(task, 100)}
+                                            >
                                                 <CheckCircle2 size={15} />
                                             </button>
                                         ) : (
-                                            <button type="button" className="icon-btn" title={t('tasks.restart')} onClick={() => quickProgress(task, 0)}>
+                                            <button
+                                                type="button"
+                                                className="icon-btn"
+                                                title={t('tasks.restart')}
+                                                onClick={() => quickProgress(task, 0)}
+                                            >
                                                 <RotateCcw size={15} />
                                             </button>
                                         )}
-                                        <button type="button" className="icon-btn" title={t('common.edit')} onClick={() => openEdit(task)}>
+                                        <button
+                                            type="button"
+                                            className="icon-btn"
+                                            title={t('common.edit')}
+                                            onClick={() => openEdit(task)}
+                                        >
                                             <Pencil size={15} />
                                         </button>
-                                        <button type="button" className="icon-btn danger" title={t('common.delete')} onClick={() => setDeleting(task)}>
+                                        <button
+                                            type="button"
+                                            className="icon-btn danger"
+                                            title={t('common.delete')}
+                                            onClick={() => setDeleting(task)}
+                                        >
                                             <Trash2 size={15} />
                                         </button>
                                     </div>
@@ -215,7 +248,12 @@ export default function Tasks() {
                         <button type="button" className="btn" onClick={() => setEditing(null)}>
                             {t('common.cancel')}
                         </button>
-                        <button type="button" className="btn btn-primary" disabled={updateMutation.isPending} onClick={saveEdit}>
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                            disabled={updateMutation.isPending}
+                            onClick={saveEdit}
+                        >
                             {t('common.save')}
                         </button>
                     </>
@@ -225,7 +263,11 @@ export default function Tasks() {
                     <div className="form-stack">
                         <label className="field">
                             <span>{t('goals.name')}</span>
-                            <input className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                            <input
+                                className="input"
+                                value={form.name}
+                                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                            />
                         </label>
                         <div className="form-grid two">
                             <label className="field">
@@ -260,7 +302,11 @@ export default function Tasks() {
                             />
                         </label>
                         <label className="checkbox-field">
-                            <input type="checkbox" checked={form.marked} onChange={(e) => setForm({ ...form, marked: e.target.checked })} />
+                            <input
+                                type="checkbox"
+                                checked={form.marked}
+                                onChange={(e) => setForm({ ...form, marked: e.target.checked })}
+                            />
                             <span>{t('tasks.marked')}</span>
                         </label>
                     </div>

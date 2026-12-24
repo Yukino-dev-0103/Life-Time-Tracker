@@ -69,7 +69,11 @@ export default function Projects() {
                 </section>
             ) : projectsQuery.isError ? (
                 <section className="panel">
-                    <ErrorState message={t('common.error')} retryLabel={t('common.retry')} onRetry={() => projectsQuery.refetch()} />
+                    <ErrorState
+                        message={t('common.error')}
+                        retryLabel={t('common.retry')}
+                        onRetry={() => projectsQuery.refetch()}
+                    />
                 </section>
             ) : projects.length === 0 ? (
                 <section className="panel">
@@ -203,10 +207,12 @@ function ProjectCard({
             </div>
             <div className="project-card-meta">
                 <span>
-                    {t('projects.lastActive')}: {project.lastActiveTime ? dayjs(project.lastActiveTime).format('YYYY-MM-DD HH:mm') : '-'}
+                    {t('projects.lastActive')}:{' '}
+                    {project.lastActiveTime ? dayjs(project.lastActiveTime).format('YYYY-MM-DD HH:mm') : '-'}
                 </span>
                 <span>
-                    {t('projects.created')}: {project.createdTime ? dayjs(project.createdTime).format('YYYY-MM-DD') : '-'}
+                    {t('projects.created')}:{' '}
+                    {project.createdTime ? dayjs(project.createdTime).format('YYYY-MM-DD') : '-'}
                 </span>
             </div>
         </article>
@@ -255,9 +261,14 @@ function ProjectDetail({
                             <li key={version._id}>
                                 <span className="detail-list-title">{version.name}</span>
                                 <span className="muted">
-                                    {version.lastActiveTime ? dayjs(version.lastActiveTime).format('YYYY-MM-DD HH:mm') : '-'}
+                                    {version.lastActiveTime
+                                        ? dayjs(version.lastActiveTime).format('YYYY-MM-DD HH:mm')
+                                        : '-'}
                                 </span>
-                                <span className="muted"> · {version.totalTime !== undefined ? formatDuration(version.totalTime) : ''}</span>
+                                <span className="muted">
+                                    {' '}
+                                    · {version.totalTime !== undefined ? formatDuration(version.totalTime) : ''}
+                                </span>
                                 <button
                                     type="button"
                                     className="icon-btn danger detail-action"
@@ -281,7 +292,9 @@ function ProjectDetail({
                             <li key={task._id}>
                                 <span className="detail-list-title">{task.name}</span>
                                 <span className="badge">{task.progress ?? 0}%</span>
-                                <span className="muted">{task.lastActiveTime ? dayjs(task.lastActiveTime).format('YYYY-MM-DD HH:mm') : '-'}</span>
+                                <span className="muted">
+                                    {task.lastActiveTime ? dayjs(task.lastActiveTime).format('YYYY-MM-DD HH:mm') : '-'}
+                                </span>
                                 <button
                                     type="button"
                                     className="icon-btn danger detail-action"

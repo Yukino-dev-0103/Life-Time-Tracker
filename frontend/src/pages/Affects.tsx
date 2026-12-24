@@ -3,13 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import type { EChartsCoreOption } from 'echarts/core';
 import { HeartPulse, Plus } from 'lucide-react';
-import {
-    createAffect,
-    createAffectRecords,
-    fetchAffectRecords,
-    fetchAffects,
-    type Affect
-} from '../api/client';
+import { createAffect, createAffectRecords, fetchAffectRecords, fetchAffects, type Affect } from '../api/client';
 import { useToastStore } from '../stores/toastStore';
 import { useT } from '../i18n/useT';
 import EChart from '../components/ui/EChart';
@@ -70,7 +64,12 @@ export default function Affects() {
                     <button type="button" className="btn" onClick={() => setAffectModalOpen(true)}>
                         <HeartPulse size={14} /> {t('affects.newAffect')}
                     </button>
-                    <button type="button" className="btn btn-primary" disabled={!allAffects.length} onClick={openRecordModal}>
+                    <button
+                        type="button"
+                        className="btn btn-primary"
+                        disabled={!allAffects.length}
+                        onClick={openRecordModal}
+                    >
                         <Plus size={14} /> {t('affects.newRecord')}
                     </button>
                 </div>
@@ -81,7 +80,11 @@ export default function Affects() {
                 </section>
             ) : affectsQuery.isError ? (
                 <section className="panel">
-                    <ErrorState message={t('affects.loadFailed')} retryLabel={t('common.retry')} onRetry={() => affectsQuery.refetch()} />
+                    <ErrorState
+                        message={t('affects.loadFailed')}
+                        retryLabel={t('common.retry')}
+                        onRetry={() => affectsQuery.refetch()}
+                    />
                 </section>
             ) : !allAffects.length ? (
                 <section className="panel">
@@ -122,7 +125,11 @@ export default function Affects() {
                     </label>
                     <label className="field">
                         <span>{t('affects.type')}</span>
-                        <select className="input" value={newType} onChange={(e) => setNewType(e.target.value as 'P' | 'N')}>
+                        <select
+                            className="input"
+                            value={newType}
+                            onChange={(e) => setNewType(e.target.value as 'P' | 'N')}
+                        >
                             <option value="P">{t('affects.positive')}</option>
                             <option value="N">{t('affects.negative')}</option>
                         </select>
@@ -154,13 +161,17 @@ export default function Affects() {
                 <div className="score-list">
                     {allAffects.map((affect) => (
                         <div key={affect._id} className="score-row">
-                            <span className={`badge ${affect.type === 'P' ? 'badge-positive' : 'badge-negative'}`}>{affect.name}</span>
+                            <span className={`badge ${affect.type === 'P' ? 'badge-positive' : 'badge-negative'}`}>
+                                {affect.name}
+                            </span>
                             <input
                                 type="range"
                                 min={0}
                                 max={10}
                                 value={scores[affect._id] ?? 5}
-                                onChange={(e) => setScores((prev) => ({ ...prev, [affect._id]: Number(e.target.value) }))}
+                                onChange={(e) =>
+                                    setScores((prev) => ({ ...prev, [affect._id]: Number(e.target.value) }))
+                                }
                             />
                             <span className="score-value">{scores[affect._id] ?? 5}</span>
                         </div>
@@ -209,7 +220,13 @@ function AffectTrend({ affect, tone }: { affect: Affect; tone: 'positive' | 'neg
                 data: records.map((r) => dayjs(r.createTime).format('MM-DD HH:mm')),
                 axisLabel: { fontSize: 10, color: '#94a3b8' }
             },
-            yAxis: { type: 'value', min: 0, max: 10, axisLabel: { fontSize: 10, color: '#94a3b8' }, splitLine: { lineStyle: { color: '#eef2f7' } } },
+            yAxis: {
+                type: 'value',
+                min: 0,
+                max: 10,
+                axisLabel: { fontSize: 10, color: '#94a3b8' },
+                splitLine: { lineStyle: { color: '#eef2f7' } }
+            },
             series: [
                 {
                     type: 'line',
@@ -226,7 +243,9 @@ function AffectTrend({ affect, tone }: { affect: Affect; tone: 'positive' | 'neg
     return (
         <div className="affect-card">
             <div className="affect-card-head">
-                <span className={`badge ${tone === 'positive' ? 'badge-positive' : 'badge-negative'}`}>{affect.name}</span>
+                <span className={`badge ${tone === 'positive' ? 'badge-positive' : 'badge-negative'}`}>
+                    {affect.name}
+                </span>
                 <span className="muted">{t('affects.trendTitle')}</span>
             </div>
             {query.isLoading ? (

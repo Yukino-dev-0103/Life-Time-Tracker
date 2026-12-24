@@ -38,7 +38,13 @@ export default function ReportsRelation() {
             <div className="reports-toolbar">
                 <RangeControls start={start} end={end} onStart={setStart} onEnd={setEnd} />
             </div>
-            <ReportPanel title={t('reports.peopleTime')} loading={query.isLoading} error={query.error} empty={!rows.length} onRetry={() => query.refetch()}>
+            <ReportPanel
+                title={t('reports.peopleTime')}
+                loading={query.isLoading}
+                error={query.error}
+                empty={!rows.length}
+                onRetry={() => query.refetch()}
+            >
                 <EChart option={option} height={300} />
             </ReportPanel>
             <section className="panel">

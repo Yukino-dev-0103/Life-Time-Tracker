@@ -28,7 +28,12 @@ export default function HelpModal({ open, onClose }: { open: boolean; onClose: (
                 <div className="modal-body help-body">
                     <div className="tabs">
                         {tabs.map((item) => (
-                            <button key={item.key} type="button" className={'tab-btn' + (tab === item.key ? ' active' : '')} onClick={() => setTab(item.key)}>
+                            <button
+                                key={item.key}
+                                type="button"
+                                className={'tab-btn' + (tab === item.key ? ' active' : '')}
+                                onClick={() => setTab(item.key)}
+                            >
                                 {t(item.labelKey)}
                             </button>
                         ))}

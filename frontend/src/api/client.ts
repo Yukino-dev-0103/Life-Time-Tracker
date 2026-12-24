@@ -2,11 +2,7 @@ import { isNw } from '../platform/nw';
 
 export const API_BASE =
     import.meta.env.VITE_API_BASE ??
-    (import.meta.env.DEV
-        ? '/api'
-        : isNw || window.location.protocol === 'file:'
-          ? 'http://localhost:24763'
-          : '');
+    (import.meta.env.DEV ? '/api' : isNw || window.location.protocol === 'file:' ? 'http://localhost:24763' : '');
 
 export class ApiError extends Error {
     constructor(
@@ -285,7 +281,8 @@ export const fetchAppInfo = () => apiGet<AppInfo>('/appInfo');
 export const fetchSettings = () => apiGet<AppSettings>('/settings');
 export const saveSettings = (settings: Partial<AppSettings>) => apiPost<{ success: boolean }>('/settings', settings);
 export const fetchClasses = () => apiGet<LogClass[]>('/classes');
-export const updateClass = (id: string, data: Partial<LogClass>) => apiPost<LogClass>(`/classes/${encodeURIComponent(id)}`, data);
+export const updateClass = (id: string, data: Partial<LogClass>) =>
+    apiPost<LogClass>(`/classes/${encodeURIComponent(id)}`, data);
 export const deleteClass = (id: string) => apiDelete<LogClass>(`/classes/${encodeURIComponent(id)}`);
 
 export const fetchLogs = (params?: LogQuery) => apiGet<Log[]>('/logs', params);
@@ -293,7 +290,8 @@ export const fetchLogsAggregate = (params: LogQuery) => apiGet<AggregateBucket[]
 export const fetchLogCount = (params: LogQuery) => apiGet<{ count: number }>('/logs', { ...params, count: true });
 export const fetchClassifyLogs = (params?: LogQuery) => apiGet<Project[]>('/classifyLogs', params);
 export const fetchLogContent = (date: string) => apiGet<{ date: string; fileContent: string }>(`/logContents/${date}`);
-export const writeLogContent = (date: string, content: string) => apiPost<{ success: boolean }>(`/logContents/${date}`, { content });
+export const writeLogContent = (date: string, content: string) =>
+    apiPost<{ success: boolean }>(`/logContents/${date}`, { content });
 export const importLogContent = (date: string, logContent: string) =>
     apiPost<{ success: boolean }>('/importLogContent', { date, logContent });
 export const checkLogContent = (params: { start: string; end: string }) =>
@@ -309,14 +307,18 @@ export const fetchWakeAndSleep = (params: { start: string; end: string; group?: 
 export const fetchSleepLength = (params: { start: string; end: string; mean?: boolean; sum?: boolean }) =>
     apiGet<SleepStat[] | { mean: number } | { total: number }>('/sleepLength', params);
 export const fetchSleepPeriods = (params: { start: string; end: string }) =>
-    apiGet<Array<{ date: string; sleepMoment: string; wakeMoment: string; sleepTime: number }>>('/sleepPeriods', params);
+    apiGet<Array<{ date: string; sleepMoment: string; wakeMoment: string; sleepTime: number }>>(
+        '/sleepPeriods',
+        params
+    );
 
 export const fetchTasks = (params?: TaskQuery) => apiGet<Task[]>('/tasks', params);
 export const fetchTask = (id: string) => apiGet<Task>(`/tasks/${id}`);
 export const updateTask = (id: string, data: Record<string, unknown>) => apiPost<Task>(`/tasks/${id}`, data);
 export const deleteTask = (id: string) => apiDelete<{ success: boolean }>(`/tasks/${id}`);
 export const countTasks = (params?: TaskQuery) => apiGet<{ count: number }>('/countTasks', params);
-export const fetchTaskCountTrend = (params?: QueryParams) => apiGet<Array<Record<string, unknown>>>('/taskCountTrend', params);
+export const fetchTaskCountTrend = (params?: QueryParams) =>
+    apiGet<Array<Record<string, unknown>>>('/taskCountTrend', params);
 
 export const fetchGoals = () => apiGet<Goal[]>('/goals');
 export const createGoal = (goal: Partial<Goal>) => apiPost<Goal>('/goals', goal);
@@ -334,7 +336,8 @@ export const fetchTags = () => apiGet<Tag[]>('/tags');
 export const fetchPeoples = () => apiGet<Person[]>('/peoples');
 export const fetchAffects = () => apiGet<Record<'P' | 'N', Affect[]>>('/affects');
 export const createAffect = (affect: { name: string; type: 'P' | 'N' }) => apiPost<Affect>('/affects', affect);
-export const createAffectRecords = (scores: Record<string, number>) => apiPost<AffectRecord[]>('/affectRecords', scores);
+export const createAffectRecords = (scores: Record<string, number>) =>
+    apiPost<AffectRecord[]>('/affectRecords', scores);
 export const fetchAffectRecords = (params: { from: string; to: string; affectId?: string }) =>
     apiGet<AffectRecord[]>('/affectRecords', params);
 export const fetchRoutine = (params: { start: string; end: string }) =>

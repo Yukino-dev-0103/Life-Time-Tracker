@@ -37,6 +37,7 @@
 | 2026-12-24 | UI 风格与配色保留（对齐旧版视觉） | - 按用户要求保留旧版 modern.css 视觉语言，并在新前端对齐：顶栏去掉临时标题/平台徽标，加入实验室/日志检查/设置/全屏/关闭快捷图标与中英文切换<br>- 分类时间卡片改为旧版布局（大数字在上、名称居下、蓝色 Sparkline、灰色变化率）；Tab 激活下划线改为琥珀色；任务/设置进度条改为琥珀渐变；目标进度环默认琥珀色；活动时间线改为白色卡片 + 彩色圆形图标（按分类映射图标）<br>- 将当前数据库分类颜色规范为喜欢的色板：WK #10b981、STU #f59e0b、SPR #6366f1、NT #0ea5e9、ENT #ec4899、BRK #8b5cf6（仍可在设置页修改）<br>- Dashboard 截图验证与旧版风格一致；`npm run web:build` 通过 | - 旧版具体文案/图标细节与新页面数据略有差异（旧截图是 mock 数据，当前为真实数据）；其他页面（Logs/Settings/Reports 等）仍沿用新版统一风格，仅少量控件色与旧版对齐<br>- 若需进一步逐像素还原旧版，可继续对照旧版页面截图微调间距/字号 | - 后续页面改动继续沿用同一套 CSS Variables 与配色，不再引入第二套视觉主题 |
 | 2026-12-24 | 时间线图标微 UI 保留（旧版 halo/图标细节） | - 按用户提供的旧版局部截图还原时间线图标样式：25px 彩色圆 + 8px 浅灰外环 halo（`box-shadow: 0 0 0 8px #e3e3e3`）+ 白色内图标，时间文字恢复 18px，卡片内边距/箭头位置对齐旧版<br>- 图标按分类映射（SPR→自行车、WK→公文包、STU→书本、NT→咖啡、ENT→场记板、BRK→床），wake/sleep 采用太阳/月亮图标；外环尺寸/颜色与旧版 `cbp_tmicon` 一致<br>- Dashboard 截图复核通过；`npm run web:build` 通过；重新打包 Windows zip | - 图标为 lucide 线性图标，与旧版 FontAwesome 字形存在极细微差别（语义一致）；如需逐像素一致可引入旧版 font-awesome 字体 | - 继续沿用该时间线样式到其他页面 |
 | 2026-12-24 | 阶段 3（第六批）：补齐页面细节、全局搜索/快捷键/帮助 | - Logs：新增总条数计数与分页（50/页）、表格/时间线视图切换、按当前筛选范围的日历热力图<br>- Dashboard：新增能量条 EnergyBar（读取 settings.energy）<br>- Goals：新增每个目标的当前周期进度条、已投入/预计时长与“已达成”徽章<br>- Projects：项目详情弹窗支持删除版本与最近任务（调用 DELETE /versions/:id、/tasks/:id 并刷新相关查询）<br>- 全局搜索：顶栏搜索入口与 Ctrl+K 快捷键，客户端跨日志/项目/任务搜索，结果可跳转 LogEditor/Projects/Tasks；Esc 关闭<br>- 快捷键：Ctrl+Shift+A 通过 NW 适配层注册（打开当天 LogEditor）<br>- 帮助文档：复制 help/*.md 到前端 `src/content/help/`，新增 HelpModal（日志示例/编辑器快捷键/目标过滤 三个 Tab，顶栏 ? 入口）<br>- 样式补齐分页、日志时间线、搜索弹窗、帮助弹窗、能量条、目标进度条等；`npm run web:build` 通过，前端冒烟脚本 15 页面 0 控制台错误 | - 阶段 3 清理部分尚未做：旧前端 React/Flux/jQuery/Bootstrap/material-ui 源码与依赖、bower_components/libs 旧库未删除；前端 ESLint/Prettier 未接入运行<br>- Projects 仅支持删除版本/任务，暂不支持新建/编辑版本或任务（后端缺少对应创建接口）；年度报告同比/sunburst 等增强项待补<br>- 全站搜索为客户端过滤最近数据，不是服务端全文检索；编辑器快捷键文档仅展示未全部绑定<br>- 前端改动尚未重新打包 zip；阶段 4 Playwright 交互 E2E、README 更新待做 | - 下一批做阶段 3 清理：删除旧前端与废弃依赖/静态库，配置并运行 frontend ESLint + Prettier，重新打包 exe<br>- 进入阶段 4：补交互 E2E（保存日志/目标/任务/项目删除等）、更新 README 与发布说明 |
+| 2026-12-24 | 阶段 3 清理与阶段 4 文档：删除旧前端、ESLint/Prettier、README | - 删除旧前端源码与构建产物：`app.js/boot.js/NWBridge.js/index.html/index.src.html/gulpfile.js/server.js/server.html/nodeMain.js/load.js` 以及 `components/pages/reports/stores/actions/dispatcher/mixins/convertors/constants/utils/css/libs/bower_components/nw/conf/help/fonts/images` 等旧目录；移除归档的 `packages/ltt-sdk`、`packages/ltt-nw` 与旧 `scripts/capture-baseline-pages.js`；旧 README 归档到 `docs/legacy-README.md`<br>- 根 `package.json` 清理为 workspace 脚本清单 + `winresourcer` 开发依赖，移除旧 React/Flux/jQuery/Bootstrap/material-ui/browserify/gulp/bower 依赖声明与旧 browser 字段<br>- 前端接入 ESLint 9 + typescript-eslint + react-hooks + Prettier：新增 `frontend/eslint.config.js`，`npm --prefix frontend run lint` 0 errors 0 warnings；`npm --prefix frontend run format` 已格式化全部前端源码；TypeScript 固定 6.0.3 以兼容 typescript-eslint<br>- 重写根 README：环境要求（Node 24 + MongoDB 8）、目录结构、开发命令、测试、打包/未签名说明、迁移脚本说明<br>- `npm run web:build` 通过；重新打包 Windows zip | - 根目录 `node_modules` 仍保留旧安装残留（已不再声明或使用，gitignored；如需彻底释放磁盘可手动删除后仅安装 `winresourcer`）<br>- 阶段 4 未完成：Playwright 交互 E2E（当前为无依赖的 Edge CDP 冒烟脚本）、后端超级测试集成测试、发布 CHANGELOG/自动更新可选<br>- 年度报告同比/sunburst、Projects 新建/编辑版本任务（后端缺接口）、全站搜索改为服务端检索等增强项待补 | - 补交互 E2E 与后端接口级测试，完成阶段 4 验收<br>- 如需继续优化可删除根 node_modules 残留并执行 `npm install` 仅保留打包所需依赖 |
 
 ---
 
@@ -233,9 +234,9 @@
 
 ### 清理
 
-- [ ] 删除旧 React/Flux/jQuery/Bootstrap/material-ui 代码与依赖
-- [ ] 删除 `bower_components`、`libs` 中不再使用的旧库
-- [ ] 统一 ESLint/TS 检查并清零告警
+- [✓] 删除旧 React/Flux/jQuery/Bootstrap/material-ui 代码与依赖
+- [✓] 删除 `bower_components`、`libs` 中不再使用的旧库
+- [✓] 统一 ESLint/TS 检查并清零告警（前端 `npm --prefix frontend run lint` 0 errors 0 warnings）
 
 **验收**：所有页面新实现功能不弱于旧版；E2E 冒烟测试通过；包体积与首屏加载时间不劣于旧版；无 jQuery/Bootstrap/material-ui 残留。
 
@@ -249,7 +250,7 @@
   - [ ] Windows zip 绿色包
   - [ ] 版本号与 CHANGELOG 自动关联
   - [ ] SHA256 校验文件
-- [ ] 更新 README：环境要求（Node、MongoDB、Windows 运行说明）、开发命令、构建命令、未签名提示说明
+- [✓] 更新 README：环境要求（Node、MongoDB、Windows 运行说明）、开发命令、构建命令、未签名提示说明
 - [ ] 可选：Web 部署/运行说明（本地后端 + 浏览器访问，规避 exe 签名问题）
 - [ ] 可选：自动更新方案（暂不做签名，先手动分发 zip）
 

@@ -66,9 +66,19 @@ export default function Routine() {
                     <h1>{t('routine.title')}</h1>
                 </div>
                 <div className="header-actions">
-                    <input className="input date-input" type="date" value={start} onChange={(e) => setStart(e.target.value)} />
+                    <input
+                        className="input date-input"
+                        type="date"
+                        value={start}
+                        onChange={(e) => setStart(e.target.value)}
+                    />
                     <span className="muted">~</span>
-                    <input className="input date-input" type="date" value={end} onChange={(e) => setEnd(e.target.value)} />
+                    <input
+                        className="input date-input"
+                        type="date"
+                        value={end}
+                        onChange={(e) => setEnd(e.target.value)}
+                    />
                 </div>
             </div>
             {query.isLoading ? (
@@ -77,7 +87,11 @@ export default function Routine() {
                 </section>
             ) : query.isError ? (
                 <section className="panel">
-                    <ErrorState message={t('common.error')} retryLabel={t('common.retry')} onRetry={() => query.refetch()} />
+                    <ErrorState
+                        message={t('common.error')}
+                        retryLabel={t('common.retry')}
+                        onRetry={() => query.refetch()}
+                    />
                 </section>
             ) : !data || allEmpty ? (
                 <section className="panel">
@@ -101,7 +115,8 @@ export default function Routine() {
                                             <div key={`${section.key}-${index}`} className="routine-row">
                                                 <span className="routine-label">{itemLabel(item)}</span>
                                                 <span className="routine-meta">
-                                                    {formatDuration(item.totalTime)} · {t('routine.count', { count: item.count })}
+                                                    {formatDuration(item.totalTime)} ·{' '}
+                                                    {t('routine.count', { count: item.count })}
                                                 </span>
                                             </div>
                                         ))}

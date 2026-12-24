@@ -16,7 +16,13 @@ export default function ReportsTags() {
         queryKey: ['report-tags', startIso, endIso],
         queryFn: () => fetchLogsAggregate({ sum: true, group: 'tags', start: startIso, end: endIso })
     });
-    const rows = useMemo(() => (query.data ?? []).filter((r) => r._id !== null && r._id !== undefined).map((r) => ({ name: bucketLabel(r._id), value: r.totalTime })), [query.data]);
+    const rows = useMemo(
+        () =>
+            (query.data ?? [])
+                .filter((r) => r._id !== null && r._id !== undefined)
+                .map((r) => ({ name: bucketLabel(r._id), value: r.totalTime })),
+        [query.data]
+    );
     const barOption = useMemo(() => makeBarOption(rows.slice(0, 15), true), [rows]);
     const max = Math.max(1, ...rows.map((r) => r.value));
     const min = Math.min(...rows.map((r) => r.value), max);
@@ -27,10 +33,22 @@ export default function ReportsTags() {
                 <RangeControls start={start} end={end} onStart={setStart} onEnd={setEnd} />
             </div>
             <div className="report-grid two">
-                <ReportPanel title={t('reports.topTags')} loading={query.isLoading} error={query.error} empty={!rows.length} onRetry={() => query.refetch()}>
+                <ReportPanel
+                    title={t('reports.topTags')}
+                    loading={query.isLoading}
+                    error={query.error}
+                    empty={!rows.length}
+                    onRetry={() => query.refetch()}
+                >
                     <EChart option={barOption} height={320} />
                 </ReportPanel>
-                <ReportPanel title={t('reports.tagCloud')} loading={query.isLoading} error={query.error} empty={!rows.length} onRetry={() => query.refetch()}>
+                <ReportPanel
+                    title={t('reports.tagCloud')}
+                    loading={query.isLoading}
+                    error={query.error}
+                    empty={!rows.length}
+                    onRetry={() => query.refetch()}
+                >
                     <div className="tag-cloud">
                         {rows.map((row, index) => {
                             const ratio = max === min ? 0.5 : (row.value - min) / (max - min);

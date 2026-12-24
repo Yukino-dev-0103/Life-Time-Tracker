@@ -43,7 +43,8 @@ function goalToForm(goal: Goal): GoalForm {
 
 function parseFilter(filter: Goal['filter']): Record<string, string | number | boolean | undefined> {
     try {
-        if (filter && typeof filter === 'object') return filter as Record<string, string | number | boolean | undefined>;
+        if (filter && typeof filter === 'object')
+            return filter as Record<string, string | number | boolean | undefined>;
         if (typeof filter === 'string' && filter.trim()) return JSON.parse(filter);
     } catch {
         /* ignore */
@@ -65,7 +66,10 @@ function GoalProgress({ goal }: { goal: Goal }) {
     return (
         <div className="goal-progress">
             <div className="progress-track">
-                <div className={'progress-fill' + (achieved ? ' done' : '')} style={{ width: `${Math.min(100, Math.max(0, percent))}%` }} />
+                <div
+                    className={'progress-fill' + (achieved ? ' done' : '')}
+                    style={{ width: `${Math.min(100, Math.max(0, percent))}%` }}
+                />
             </div>
             <span className="goal-progress-text">
                 {formatDuration(time)} / {formatDuration(goal.estimatedTime)} · {formatPercent(percent)}
@@ -172,7 +176,11 @@ export default function Goals() {
                 {goalsQuery.isLoading ? (
                     <LoadingState label={t('common.loading')} />
                 ) : goalsQuery.isError ? (
-                    <ErrorState message={t('common.error')} retryLabel={t('common.retry')} onRetry={() => goalsQuery.refetch()} />
+                    <ErrorState
+                        message={t('common.error')}
+                        retryLabel={t('common.retry')}
+                        onRetry={() => goalsQuery.refetch()}
+                    />
                 ) : !goalsQuery.data?.length ? (
                     <EmptyState>{t('goals.empty')}</EmptyState>
                 ) : (
@@ -191,18 +199,32 @@ export default function Goals() {
                                         {t('goals.estimatedTime')}: {formatDuration(goal.estimatedTime)}
                                         {goal.start || goal.end ? (
                                             <span>
-                                                {' '}· {goal.start ? dayjs(goal.start).format('YYYY-MM-DD') : '...'} ~ {goal.end ? dayjs(goal.end).format('YYYY-MM-DD') : '...'}
+                                                {' '}
+                                                · {goal.start ? dayjs(goal.start).format('YYYY-MM-DD') : '...'} ~{' '}
+                                                {goal.end ? dayjs(goal.end).format('YYYY-MM-DD') : '...'}
                                             </span>
                                         ) : null}
                                     </div>
-                                    <div className="goal-card-filter mono">{typeof goal.filter === 'string' ? goal.filter : JSON.stringify(goal.filter)}</div>
+                                    <div className="goal-card-filter mono">
+                                        {typeof goal.filter === 'string' ? goal.filter : JSON.stringify(goal.filter)}
+                                    </div>
                                     <GoalProgress goal={goal} />
                                 </div>
                                 <div className="goal-card-actions">
-                                    <button type="button" className="icon-btn" title={t('common.edit')} onClick={() => openEdit(goal)}>
+                                    <button
+                                        type="button"
+                                        className="icon-btn"
+                                        title={t('common.edit')}
+                                        onClick={() => openEdit(goal)}
+                                    >
                                         <Pencil size={14} />
                                     </button>
-                                    <button type="button" className="icon-btn danger" title={t('common.delete')} onClick={() => setDeleting(goal)}>
+                                    <button
+                                        type="button"
+                                        className="icon-btn danger"
+                                        title={t('common.delete')}
+                                        onClick={() => setDeleting(goal)}
+                                    >
                                         <Trash2 size={14} />
                                     </button>
                                 </div>
@@ -221,7 +243,12 @@ export default function Goals() {
                         <button type="button" className="btn" onClick={() => setModalOpen(false)}>
                             {t('common.cancel')}
                         </button>
-                        <button type="button" className="btn btn-primary" disabled={saveMutation.isPending} onClick={submit}>
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                            disabled={saveMutation.isPending}
+                            onClick={submit}
+                        >
                             {t('common.save')}
                         </button>
                     </>
@@ -245,7 +272,11 @@ export default function Goals() {
                         </label>
                         <label className="field">
                             <span>{t('goals.granularity')}</span>
-                            <select className="input" value={form.granularity} onChange={(e) => update('granularity', e.target.value)}>
+                            <select
+                                className="input"
+                                value={form.granularity}
+                                onChange={(e) => update('granularity', e.target.value)}
+                            >
                                 {(['day', 'week', 'month', 'year'] as const).map((g) => (
                                     <option key={g} value={g}>
                                         {t(`granularity.${g}`)}
@@ -257,11 +288,21 @@ export default function Goals() {
                     <div className="form-grid two">
                         <label className="field">
                             <span>{t('goals.start')}</span>
-                            <input className="input" type="date" value={form.start} onChange={(e) => update('start', e.target.value)} />
+                            <input
+                                className="input"
+                                type="date"
+                                value={form.start}
+                                onChange={(e) => update('start', e.target.value)}
+                            />
                         </label>
                         <label className="field">
                             <span>{t('goals.end')}</span>
-                            <input className="input" type="date" value={form.end} onChange={(e) => update('end', e.target.value)} />
+                            <input
+                                className="input"
+                                type="date"
+                                value={form.end}
+                                onChange={(e) => update('end', e.target.value)}
+                            />
                         </label>
                     </div>
                     <label className="field">

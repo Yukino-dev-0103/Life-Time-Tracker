@@ -27,9 +27,19 @@ function parsePreview(content: string): LogPreview {
     for (const line of content.split(/\r?\n/)) {
         if (/^\s*\d{1,2}\s*[:：]\s*\d{1,2}/.test(line)) validLogs++;
         const classMatch = line.match(/\{([^}]+)\}/);
-        if (classMatch) classMatch[1].split(',').map((s) => s.trim()).filter(Boolean).forEach((c) => classes.add(c));
+        if (classMatch)
+            classMatch[1]
+                .split(',')
+                .map((s) => s.trim())
+                .filter(Boolean)
+                .forEach((c) => classes.add(c));
         const tagMatch = line.match(/\[([^\]]+)\]/);
-        if (tagMatch) tagMatch[1].split(',').map((s) => s.trim()).filter(Boolean).forEach((tag) => tags.add(tag));
+        if (tagMatch)
+            tagMatch[1]
+                .split(',')
+                .map((s) => s.trim())
+                .filter(Boolean)
+                .forEach((tag) => tags.add(tag));
         const projectMatch = line.match(/<([^>]+)>/);
         if (projectMatch) projects.add(projectMatch[1].trim());
     }
@@ -103,14 +113,24 @@ export default function LogEditor() {
                     <p className="muted">{date}</p>
                 </div>
                 <div className="header-actions">
-                    <input className="input date-input" type="date" value={date} onChange={(e) => changeDate(e.target.value)} />
+                    <input
+                        className="input date-input"
+                        type="date"
+                        value={date}
+                        onChange={(e) => changeDate(e.target.value)}
+                    />
                     <button type="button" className="btn" onClick={() => contentQuery.refetch()}>
                         <RefreshCw size={14} /> {t('editor.load')}
                     </button>
                     <button type="button" className="btn" onClick={insertTemplate}>
                         <Sparkles size={14} /> {t('editor.template')}
                     </button>
-                    <button type="button" className="btn btn-primary" disabled={saveMutation.isPending} onClick={() => saveMutation.mutate()}>
+                    <button
+                        type="button"
+                        className="btn btn-primary"
+                        disabled={saveMutation.isPending}
+                        onClick={() => saveMutation.mutate()}
+                    >
                         <Save size={14} /> {t('editor.save')}
                     </button>
                     <button type="button" className="btn" onClick={() => setImportOpen(true)}>
@@ -124,7 +144,11 @@ export default function LogEditor() {
                 </section>
             ) : contentQuery.isError ? (
                 <section className="panel">
-                    <ErrorState message={t('editor.loadFailed')} retryLabel={t('common.retry')} onRetry={() => contentQuery.refetch()} />
+                    <ErrorState
+                        message={t('editor.loadFailed')}
+                        retryLabel={t('common.retry')}
+                        onRetry={() => contentQuery.refetch()}
+                    />
                 </section>
             ) : (
                 <div className="editor-layout">
@@ -162,7 +186,12 @@ export default function LogEditor() {
                         <button type="button" className="btn" onClick={() => setImportOpen(false)}>
                             {t('common.cancel')}
                         </button>
-                        <button type="button" className="btn btn-primary" disabled={importMutation.isPending} onClick={() => importMutation.mutate()}>
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                            disabled={importMutation.isPending}
+                            onClick={() => importMutation.mutate()}
+                        >
                             {t('editor.import')}
                         </button>
                     </>

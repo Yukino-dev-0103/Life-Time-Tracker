@@ -5,13 +5,7 @@ import 'dayjs/locale/zh-cn';
 dayjs.extend(isoWeek);
 
 export type DateType =
-    | 'yesterday'
-    | 'today'
-    | 'weekly'
-    | 'last_three_day'
-    | 'last_seven_day'
-    | 'monthly'
-    | 'last_month';
+    'yesterday' | 'today' | 'weekly' | 'last_three_day' | 'last_seven_day' | 'monthly' | 'last_month';
 
 export const DATE_FORMAT = 'YYYY-MM-DD';
 
@@ -48,7 +42,10 @@ export function rangeToDate(type: DateType): { start: string; end: string } {
     const now = dayjs();
     switch (type) {
         case 'yesterday':
-            return { start: now.subtract(1, 'day').startOf('day').toISOString(), end: now.subtract(1, 'day').endOf('day').toISOString() };
+            return {
+                start: now.subtract(1, 'day').startOf('day').toISOString(),
+                end: now.subtract(1, 'day').endOf('day').toISOString()
+            };
         case 'today':
             return { start: now.startOf('day').toISOString(), end: now.endOf('day').toISOString() };
         case 'weekly':

@@ -44,12 +44,7 @@ import { LoadingState } from '../components/ui/StateViews';
 import { useT } from '../i18n/useT';
 import { useAppStore } from '../stores/appStore';
 import { fetchAppInfo, fetchClasses, fetchLogsAggregate, fetchSettings } from '../api/client';
-import {
-    closeWindow,
-    enterFullscreen,
-    leaveFullscreen,
-    registerGlobalShortcut
-} from '../platform/nw';
+import { closeWindow, enterFullscreen, leaveFullscreen, registerGlobalShortcut } from '../platform/nw';
 import { formatDuration } from '../utils/format';
 
 const navItems = [
@@ -173,10 +168,20 @@ function Shell() {
                         </button>
                     </div>
                     <div className="topbar-actions">
-                        <button type="button" className="icon-btn" title={`${t('search.title')} (${t('search.hint')})`} onClick={() => setSearchOpen(true)}>
+                        <button
+                            type="button"
+                            className="icon-btn"
+                            title={`${t('search.title')} (${t('search.hint')})`}
+                            onClick={() => setSearchOpen(true)}
+                        >
                             <Search size={15} />
                         </button>
-                        <button type="button" className="icon-btn" title={t('header.help')} onClick={() => setHelpOpen(true)}>
+                        <button
+                            type="button"
+                            className="icon-btn"
+                            title={t('header.help')}
+                            onClick={() => setHelpOpen(true)}
+                        >
                             <HelpCircle size={15} />
                         </button>
                         <LanguageSwitcher />
@@ -204,24 +209,27 @@ function Shell() {
                 </header>
                 <main className="content">
                     <Suspense fallback={<LoadingState label={t('common.loading')} />}>
-                    <Routes>
-                        <Route path="/" element={<Navigate to="/dashboard" replace />} />
-                        <Route path="/dashboard" element={<Dashboard />} />
-                        <Route path="/reports/*" element={<Reports />} />
-                        <Route path="/logs" element={<Logs />} />
-                        <Route path="/settings" element={<Settings />} />
-                        <Route path="/goals" element={<Goals />} />
-                        <Route path="/tasks" element={<Tasks />} />
-                        <Route path="/projects" element={<Projects />} />
-                        <Route path="/logEditor" element={<LogEditor />} />
-                        <Route path="/logEditor/:date" element={<LogEditor />} />
-                        <Route path="/affects" element={<Affects />} />
-                        <Route path="/calendar" element={<Calendar />} />
-                        <Route path="/routine" element={<Routine />} />
-                        <Route path="/lab" element={<Lab />} />
-                        <Route path="/logCheck" element={<LogCheck />} />
-                        <Route path="*" element={<Placeholder titleKey="notFound.title" route="not-found" notFound />} />
-                    </Routes>
+                        <Routes>
+                            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                            <Route path="/dashboard" element={<Dashboard />} />
+                            <Route path="/reports/*" element={<Reports />} />
+                            <Route path="/logs" element={<Logs />} />
+                            <Route path="/settings" element={<Settings />} />
+                            <Route path="/goals" element={<Goals />} />
+                            <Route path="/tasks" element={<Tasks />} />
+                            <Route path="/projects" element={<Projects />} />
+                            <Route path="/logEditor" element={<LogEditor />} />
+                            <Route path="/logEditor/:date" element={<LogEditor />} />
+                            <Route path="/affects" element={<Affects />} />
+                            <Route path="/calendar" element={<Calendar />} />
+                            <Route path="/routine" element={<Routine />} />
+                            <Route path="/lab" element={<Lab />} />
+                            <Route path="/logCheck" element={<LogCheck />} />
+                            <Route
+                                path="*"
+                                element={<Placeholder titleKey="notFound.title" route="not-found" notFound />}
+                            />
+                        </Routes>
                     </Suspense>
                 </main>
                 <footer className="statusbar">

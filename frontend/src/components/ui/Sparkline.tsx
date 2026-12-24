@@ -20,7 +20,14 @@ export default function Sparkline({ values, color = '#6366f1', width = 84, heigh
     });
     return (
         <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="sparkline" aria-hidden="true">
-            <polyline fill="none" stroke={color} strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" points={points.join(' ')} />
+            <polyline
+                fill="none"
+                stroke={color}
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+                points={points.join(' ')}
+            />
         </svg>
     );
 }

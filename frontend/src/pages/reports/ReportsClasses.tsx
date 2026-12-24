@@ -27,7 +27,13 @@ export default function ReportsClasses() {
             const results = await Promise.all(
                 classes.map(async (cls) => ({
                     cls,
-                    rows: await fetchLogsAggregate({ sum: true, group: 'date.day', classes: cls._id, start: startIso, end: endIso })
+                    rows: await fetchLogsAggregate({
+                        sum: true,
+                        group: 'date.day',
+                        classes: cls._id,
+                        start: startIso,
+                        end: endIso
+                    })
                 }))
             );
             return results;
@@ -36,7 +42,14 @@ export default function ReportsClasses() {
     });
 
     const pieOption = useMemo(
-        () => makePieOption((classQuery.data ?? []).map((r) => ({ name: bucketLabel(r._id, classMap), value: r.totalTime, color: classMap.get(String(r._id))?.color }))),
+        () =>
+            makePieOption(
+                (classQuery.data ?? []).map((r) => ({
+                    name: bucketLabel(r._id, classMap),
+                    value: r.totalTime,
+                    color: classMap.get(String(r._id))?.color
+                }))
+            ),
         [classQuery.data, classMap]
     );
 
@@ -62,10 +75,25 @@ export default function ReportsClasses() {
         });
         return {
             tooltip: { trigger: 'axis' },
-            legend: { top: 0, type: 'scroll', icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { fontSize: 11 } },
+            legend: {
+                top: 0,
+                type: 'scroll',
+                icon: 'circle',
+                itemWidth: 8,
+                itemHeight: 8,
+                textStyle: { fontSize: 11 }
+            },
             grid: { left: 38, right: 16, top: 36, bottom: 26 },
-            xAxis: { type: 'category', data: dates.map((d) => d.slice(5)), axisLabel: { fontSize: 10, color: '#94a3b8' } },
-            yAxis: { type: 'value', axisLabel: { fontSize: 10, color: '#94a3b8' }, splitLine: { lineStyle: { color: '#eef2f7' } } },
+            xAxis: {
+                type: 'category',
+                data: dates.map((d) => d.slice(5)),
+                axisLabel: { fontSize: 10, color: '#94a3b8' }
+            },
+            yAxis: {
+                type: 'value',
+                axisLabel: { fontSize: 10, color: '#94a3b8' },
+                splitLine: { lineStyle: { color: '#eef2f7' } }
+            },
             series
         };
     }, [trendQuery.data, start, end]);

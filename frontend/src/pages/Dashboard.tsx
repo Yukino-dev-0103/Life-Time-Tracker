@@ -2,7 +2,21 @@ import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import type { EChartsCoreOption } from 'echarts/core';
-import { ArrowDownRight, ArrowUpRight, BedDouble, Bike, BookOpen, Briefcase, CircleDot, Coffee, Film, Minus, Moon, Sun, Target } from 'lucide-react';
+import {
+    ArrowDownRight,
+    ArrowUpRight,
+    BedDouble,
+    Bike,
+    BookOpen,
+    Briefcase,
+    CircleDot,
+    Coffee,
+    Film,
+    Minus,
+    Moon,
+    Sun,
+    Target
+} from 'lucide-react';
 import {
     fetchGoals,
     fetchLogs,
@@ -21,13 +35,7 @@ import EChart from '../components/ui/EChart';
 import Sparkline from '../components/ui/Sparkline';
 import ProgressRing from '../components/ui/ProgressRing';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/StateViews';
-import {
-    formatDuration,
-    formatPercent,
-    granularityRange,
-    rangeToDate,
-    type DateType
-} from '../utils/format';
+import { formatDuration, formatPercent, granularityRange, rangeToDate, type DateType } from '../utils/format';
 
 const DATE_TABS: { key: DateType; labelKey: string }[] = [
     { key: 'yesterday', labelKey: 'dashboard.tab.yesterday' },
@@ -79,9 +87,21 @@ export default function Dashboard() {
                         <SleepPeriod />
                     </div>
                     <div className="dashboard-three-col">
-                        <CalendarHeatmap titleKey="dashboard.sportHeatmap" classes="SPR" emptyKey="dashboard.empty.noSport" />
-                        <CalendarHeatmap titleKey="dashboard.meditation" tags="meditation" emptyKey="dashboard.empty.noMeditate" />
-                        <CalendarHeatmap titleKey="dashboard.thinking" classes="TK" emptyKey="dashboard.empty.noThink" />
+                        <CalendarHeatmap
+                            titleKey="dashboard.sportHeatmap"
+                            classes="SPR"
+                            emptyKey="dashboard.empty.noSport"
+                        />
+                        <CalendarHeatmap
+                            titleKey="dashboard.meditation"
+                            tags="meditation"
+                            emptyKey="dashboard.empty.noMeditate"
+                        />
+                        <CalendarHeatmap
+                            titleKey="dashboard.thinking"
+                            classes="TK"
+                            emptyKey="dashboard.empty.noThink"
+                        />
                     </div>
                 </div>
                 <aside className="dashboard-aside">
@@ -186,7 +206,13 @@ function ClassBoardItem({
             <div className="class-board-name">{name}</div>
             <Sparkline values={values} color="#6366f1" />
             <div className={`class-board-delta ${deltaClass}`}>
-                {delta > 0 ? <ArrowUpRight size={12} /> : delta < 0 ? <ArrowDownRight size={12} /> : <Minus size={12} />}
+                {delta > 0 ? (
+                    <ArrowUpRight size={12} />
+                ) : delta < 0 ? (
+                    <ArrowDownRight size={12} />
+                ) : (
+                    <Minus size={12} />
+                )}
                 {previous > 0 ? formatPercent(Math.abs(delta)) : '0.0%'}
             </div>
         </div>
@@ -254,7 +280,11 @@ function RecentActivity() {
                     >
                         {t('dashboard.doing')}
                     </button>
-                    <button type="button" className={status === 'done' ? 'active' : ''} onClick={() => setStatus('done')}>
+                    <button
+                        type="button"
+                        className={status === 'done' ? 'active' : ''}
+                        onClick={() => setStatus('done')}
+                    >
                         {t('dashboard.done')}
                     </button>
                 </div>
@@ -290,8 +320,16 @@ function TaskRow({ task }: { task: Task }) {
             <div className="task-row-main">
                 <div className="task-row-title">{task.name}</div>
                 <div className="task-row-meta">
-                    {task.tags?.length ? task.tags.map((tag) => <span className="chip" key={tag}>{tag}</span>) : null}
-                    {task.createTime ? <span className="muted">{dayjs(task.createTime).format('YYYY-MM-DD')}</span> : null}
+                    {task.tags?.length
+                        ? task.tags.map((tag) => (
+                              <span className="chip" key={tag}>
+                                  {tag}
+                              </span>
+                          ))
+                        : null}
+                    {task.createTime ? (
+                        <span className="muted">{dayjs(task.createTime).format('YYYY-MM-DD')}</span>
+                    ) : null}
                     <span className="muted">
                         {t('dashboard.spent', { time: formatDuration(totalTime) })} · {active}
                     </span>
@@ -323,7 +361,11 @@ function YesterdayGoals() {
             {goalsQuery.isLoading ? (
                 <LoadingState label={t('common.loading')} />
             ) : goalsQuery.isError ? (
-                <ErrorState message={t('common.error')} retryLabel={t('common.retry')} onRetry={() => goalsQuery.refetch()} />
+                <ErrorState
+                    message={t('common.error')}
+                    retryLabel={t('common.retry')}
+                    onRetry={() => goalsQuery.refetch()}
+                />
             ) : !goalsQuery.data?.length ? (
                 <EmptyState>{t('dashboard.noGoals')}</EmptyState>
             ) : (
@@ -408,7 +450,14 @@ function ClassDistribution() {
         });
         return {
             tooltip: { trigger: 'item', formatter: '{b}: {c} min ({d}%)' },
-            legend: { type: 'scroll', bottom: 0, icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { fontSize: 11 } },
+            legend: {
+                type: 'scroll',
+                bottom: 0,
+                icon: 'circle',
+                itemWidth: 8,
+                itemHeight: 8,
+                textStyle: { fontSize: 11 }
+            },
             series: [
                 {
                     type: 'pie',
@@ -431,7 +480,11 @@ function ClassDistribution() {
             {query.isLoading ? (
                 <LoadingState label={t('common.loading')} />
             ) : query.isError ? (
-                <ErrorState message={t('common.error')} retryLabel={t('common.retry')} onRetry={() => query.refetch()} />
+                <ErrorState
+                    message={t('common.error')}
+                    retryLabel={t('common.retry')}
+                    onRetry={() => query.refetch()}
+                />
             ) : rows.length === 0 ? (
                 <EmptyState>{t('common.noData')}</EmptyState>
             ) : (
@@ -475,7 +528,9 @@ function CalendarHeatmap({
         const data = rows.map((row) => [String(row._id), row.totalTime]);
         const max = Math.max(1, ...rows.map((r) => r.totalTime || 0));
         return {
-            tooltip: { formatter: (p: { value?: [string, number] }) => (p.value ? `${p.value[0]}: ${p.value[1]} min` : '') },
+            tooltip: {
+                formatter: (p: { value?: [string, number] }) => (p.value ? `${p.value[0]}: ${p.value[1]} min` : '')
+            },
             visualMap: {
                 min: 0,
                 max,
@@ -517,7 +572,11 @@ function CalendarHeatmap({
             {query.isLoading ? (
                 <LoadingState label={t('common.loading')} />
             ) : query.isError ? (
-                <ErrorState message={t('common.error')} retryLabel={t('common.retry')} onRetry={() => query.refetch()} />
+                <ErrorState
+                    message={t('common.error')}
+                    retryLabel={t('common.retry')}
+                    onRetry={() => query.refetch()}
+                />
             ) : rows.length === 0 ? (
                 <EmptyState>{t(emptyKey)}</EmptyState>
             ) : (
@@ -546,7 +605,13 @@ function MonthCountdown() {
                 <h2>{t('dashboard.monthCountdown')}</h2>
             </div>
             <div className="countdown">
-                <ProgressRing percent={percent} size={72} stroke={7} color="#6366f1" label={`${Math.floor(livedMonths / 12)}y`} />
+                <ProgressRing
+                    percent={percent}
+                    size={72}
+                    stroke={7}
+                    color="#6366f1"
+                    label={`${Math.floor(livedMonths / 12)}y`}
+                />
                 <div className="countdown-body">
                     <div className="countdown-text">
                         {t('dashboard.monthCountdownText', {
@@ -584,7 +649,11 @@ function SleepPeriod() {
             grid: { left: 35, right: 12, top: 16, bottom: 24 },
             tooltip: { trigger: 'axis' },
             xAxis: { type: 'category', data: data.map((d) => d[0]), axisLabel: { fontSize: 10, color: '#94a3b8' } },
-            yAxis: { type: 'value', axisLabel: { fontSize: 10, color: '#94a3b8' }, splitLine: { lineStyle: { color: '#eef2f7' } } },
+            yAxis: {
+                type: 'value',
+                axisLabel: { fontSize: 10, color: '#94a3b8' },
+                splitLine: { lineStyle: { color: '#eef2f7' } }
+            },
             series: [
                 {
                     type: 'bar',
@@ -604,7 +673,11 @@ function SleepPeriod() {
             {query.isLoading ? (
                 <LoadingState label={t('common.loading')} />
             ) : query.isError ? (
-                <ErrorState message={t('common.error')} retryLabel={t('common.retry')} onRetry={() => query.refetch()} />
+                <ErrorState
+                    message={t('common.error')}
+                    retryLabel={t('common.retry')}
+                    onRetry={() => query.refetch()}
+                />
             ) : rows.length === 0 ? (
                 <EmptyState>{t('dashboard.sleepEmpty')}</EmptyState>
             ) : (
@@ -634,13 +707,26 @@ function ActivityTimeline() {
             {query.isLoading ? (
                 <LoadingState label={t('common.loading')} />
             ) : query.isError ? (
-                <ErrorState message={t('common.error')} retryLabel={t('common.retry')} onRetry={() => query.refetch()} />
+                <ErrorState
+                    message={t('common.error')}
+                    retryLabel={t('common.retry')}
+                    onRetry={() => query.refetch()}
+                />
             ) : logs.length === 0 ? (
                 <EmptyState>{t('dashboard.logEmpty')}</EmptyState>
             ) : (
                 <div className="timeline">
                     {logs.map((log, index) => (
-                        <TimelineItem key={log._id} log={log} classMap={classMap} showDate={index === 0 || dayjs(log.start).format('YYYY-MM-DD') !== dayjs(logs[index - 1].start).format('YYYY-MM-DD')} />
+                        <TimelineItem
+                            key={log._id}
+                            log={log}
+                            classMap={classMap}
+                            showDate={
+                                index === 0 ||
+                                dayjs(log.start).format('YYYY-MM-DD') !==
+                                    dayjs(logs[index - 1].start).format('YYYY-MM-DD')
+                            }
+                        />
                     ))}
                 </div>
             )}
@@ -704,12 +790,18 @@ function TimelineItem({
             <div className="timeline-card">
                 <div className="timeline-card-head">
                     <span className="timeline-title">
-                        {[project?.name, version?.name, task?.name].filter(Boolean).join(' · ') || primaryClass?.name || log.origin}
+                        {[project?.name, version?.name, task?.name].filter(Boolean).join(' · ') ||
+                            primaryClass?.name ||
+                            log.origin}
                     </span>
                     {log.classes?.map((clsId) => {
                         const cls = classMap.get(clsId);
                         return (
-                            <span key={clsId} className="badge" style={{ background: `${cls?.color || color}1a`, color: cls?.color || color }}>
+                            <span
+                                key={clsId}
+                                className="badge"
+                                style={{ background: `${cls?.color || color}1a`, color: cls?.color || color }}
+                            >
                                 {cls?.name || clsId}
                             </span>
                         );
@@ -719,7 +811,9 @@ function TimelineItem({
                 {log.tags?.length ? (
                     <div className="timeline-tags">
                         {log.tags.map((tag) => (
-                            <span key={tag} className="chip chip-soft">{tag}</span>
+                            <span key={tag} className="chip chip-soft">
+                                {tag}
+                            </span>
                         ))}
                     </div>
                 ) : null}

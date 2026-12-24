@@ -59,7 +59,10 @@ export default function Lab() {
     const t = useT();
     const [tab, setTab] = useState<LabTab>('pie');
     const classes = useAppStore((s) => s.classes);
-    const classifyQuery = useQuery({ queryKey: ['classify-logs'], queryFn: () => fetchClassifyLogs() as unknown as Promise<ClassifyProject[]> });
+    const classifyQuery = useQuery({
+        queryKey: ['classify-logs'],
+        queryFn: () => fetchClassifyLogs() as unknown as Promise<ClassifyProject[]>
+    });
     const classSumQuery = useQuery({
         queryKey: ['logs-class-distribution'],
         queryFn: () => fetchLogsAggregate({ sum: true, group: 'classes' })
@@ -70,7 +73,14 @@ export default function Lab() {
         const projects = classifyQuery.data ?? [];
         return {
             tooltip: { trigger: 'item', formatter: '{b}: {c} min ({d}%)' },
-            legend: { type: 'scroll', bottom: 0, icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { fontSize: 11 } },
+            legend: {
+                type: 'scroll',
+                bottom: 0,
+                icon: 'circle',
+                itemWidth: 8,
+                itemHeight: 8,
+                textStyle: { fontSize: 11 }
+            },
             series: [
                 {
                     type: 'pie',
@@ -92,7 +102,14 @@ export default function Lab() {
         const rows = classSumQuery.data ?? [];
         return {
             tooltip: { trigger: 'item', formatter: '{b}: {c} min ({d}%)' },
-            legend: { type: 'scroll', bottom: 0, icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { fontSize: 11 } },
+            legend: {
+                type: 'scroll',
+                bottom: 0,
+                icon: 'circle',
+                itemWidth: 8,
+                itemHeight: 8,
+                textStyle: { fontSize: 11 }
+            },
             series: [
                 {
                     type: 'pie',
@@ -166,7 +183,12 @@ export default function Lab() {
             <section className="panel">
                 <div className="tabs">
                     {tabs.map((item) => (
-                        <button key={item.key} type="button" className={'tab-btn' + (tab === item.key ? ' active' : '')} onClick={() => setTab(item.key)}>
+                        <button
+                            key={item.key}
+                            type="button"
+                            className={'tab-btn' + (tab === item.key ? ' active' : '')}
+                            onClick={() => setTab(item.key)}
+                        >
                             {t(item.labelKey)}
                         </button>
                     ))}

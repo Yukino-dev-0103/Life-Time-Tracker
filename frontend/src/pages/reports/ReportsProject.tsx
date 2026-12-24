@@ -18,7 +18,11 @@ export default function ReportsProject() {
         queryFn: () => fetchLogsAggregate({ sum: true, group: 'project', start: startIso, end: endIso })
     });
     const rows = useMemo(
-        () => (query.data ?? []).filter((r) => r._id !== null && r._id !== undefined).map((r) => ({ name: bucketLabel(r._id), value: r.totalTime })).sort((a, b) => b.value - a.value),
+        () =>
+            (query.data ?? [])
+                .filter((r) => r._id !== null && r._id !== undefined)
+                .map((r) => ({ name: bucketLabel(r._id), value: r.totalTime }))
+                .sort((a, b) => b.value - a.value),
         [query.data]
     );
     const barOption = useMemo(() => makeBarOption(rows.slice(0, 15), true), [rows]);
@@ -30,10 +34,22 @@ export default function ReportsProject() {
                 <RangeControls start={start} end={end} onStart={setStart} onEnd={setEnd} />
             </div>
             <div className="report-grid two">
-                <ReportPanel title={t('reports.topProjects')} loading={query.isLoading} error={query.error} empty={!rows.length} onRetry={() => query.refetch()}>
+                <ReportPanel
+                    title={t('reports.topProjects')}
+                    loading={query.isLoading}
+                    error={query.error}
+                    empty={!rows.length}
+                    onRetry={() => query.refetch()}
+                >
                     <EChart option={barOption} height={320} />
                 </ReportPanel>
-                <ReportPanel title={t('reports.projectTime')} loading={query.isLoading} error={query.error} empty={!rows.length} onRetry={() => query.refetch()}>
+                <ReportPanel
+                    title={t('reports.projectTime')}
+                    loading={query.isLoading}
+                    error={query.error}
+                    empty={!rows.length}
+                    onRetry={() => query.refetch()}
+                >
                     <EChart option={pieOption} height={320} />
                 </ReportPanel>
             </div>

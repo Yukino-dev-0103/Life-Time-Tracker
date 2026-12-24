@@ -36,7 +36,11 @@ export default function Reports() {
                 <aside className="panel reports-sidebar">
                     <nav className="reports-nav">
                         {reportNav.map((item) => (
-                            <NavLink key={item.key} to={`/reports/${item.key}`} className={'reports-nav-item' + (active === item.key ? ' active' : '')}>
+                            <NavLink
+                                key={item.key}
+                                to={`/reports/${item.key}`}
+                                className={'reports-nav-item' + (active === item.key ? ' active' : '')}
+                            >
                                 {t(item.labelKey)}
                             </NavLink>
                         ))}

@@ -83,23 +83,44 @@ export default function Settings() {
             </div>
             <section className="panel">
                 <div className="tabs">
-                    <button type="button" className={'tab-btn' + (tab === 'app' ? ' active' : '')} onClick={() => setTab('app')}>
+                    <button
+                        type="button"
+                        className={'tab-btn' + (tab === 'app' ? ' active' : '')}
+                        onClick={() => setTab('app')}
+                    >
                         {t('settings.tab.app')}
                     </button>
-                    <button type="button" className={'tab-btn' + (tab === 'energy' ? ' active' : '')} onClick={() => setTab('energy')}>
+                    <button
+                        type="button"
+                        className={'tab-btn' + (tab === 'energy' ? ' active' : '')}
+                        onClick={() => setTab('energy')}
+                    >
                         {t('settings.tab.energy')}
                     </button>
-                    <button type="button" className={'tab-btn' + (tab === 'classes' ? ' active' : '')} onClick={() => setTab('classes')}>
+                    <button
+                        type="button"
+                        className={'tab-btn' + (tab === 'classes' ? ' active' : '')}
+                        onClick={() => setTab('classes')}
+                    >
                         {t('settings.tab.classes')}
                     </button>
                 </div>
                 <div className="settings-body">
                     {tab === 'classes' ? (
-                        <ClassesSettings classes={classesQuery.data ?? []} loading={classesQuery.isLoading} error={classesQuery.error} onRetry={() => classesQuery.refetch()} />
+                        <ClassesSettings
+                            classes={classesQuery.data ?? []}
+                            loading={classesQuery.isLoading}
+                            error={classesQuery.error}
+                            onRetry={() => classesQuery.refetch()}
+                        />
                     ) : settingsQuery.isLoading || !form ? (
                         <LoadingState label={t('common.loading')} />
                     ) : settingsQuery.isError ? (
-                        <ErrorState message={t('common.error')} retryLabel={t('common.retry')} onRetry={() => settingsQuery.refetch()} />
+                        <ErrorState
+                            message={t('common.error')}
+                            retryLabel={t('common.retry')}
+                            onRetry={() => settingsQuery.refetch()}
+                        />
                     ) : tab === 'app' ? (
                         <ApplicationSettings form={form} updateField={updateField} />
                     ) : (
@@ -108,7 +129,12 @@ export default function Settings() {
                 </div>
                 {tab !== 'classes' && form ? (
                     <div className="form-actions">
-                        <button type="button" className="btn btn-primary" disabled={saveMutation.isPending} onClick={() => saveMutation.mutate(form)}>
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                            disabled={saveMutation.isPending}
+                            onClick={() => saveMutation.mutate(form)}
+                        >
                             <Save size={14} />
                             {saveMutation.isPending ? t('settings.saving') : t('settings.save')}
                         </button>
@@ -133,26 +159,51 @@ function ApplicationSettings({
             <div className="form-grid">
                 <label className="field">
                     <span>{t('settings.name')}</span>
-                    <input className="input" value={form.name} placeholder={t('settings.namePlaceholder')} onChange={(e) => updateField('name', e.target.value)} />
+                    <input
+                        className="input"
+                        value={form.name}
+                        placeholder={t('settings.namePlaceholder')}
+                        onChange={(e) => updateField('name', e.target.value)}
+                    />
                 </label>
                 <label className="field">
                     <span>{t('settings.birthday')}</span>
-                    <input className="input" value={form.birthday} placeholder={t('settings.birthdayPlaceholder')} onChange={(e) => updateField('birthday', e.target.value)} />
+                    <input
+                        className="input"
+                        value={form.birthday}
+                        placeholder={t('settings.birthdayPlaceholder')}
+                        onChange={(e) => updateField('birthday', e.target.value)}
+                    />
                     <span className="field-help">{t('settings.birthdayHelp')}</span>
                 </label>
                 <label className="field">
                     <span>{t('settings.startDate')}</span>
-                    <input className="input" value={form.startDate} placeholder={t('settings.birthdayPlaceholder')} onChange={(e) => updateField('startDate', e.target.value)} />
+                    <input
+                        className="input"
+                        value={form.startDate}
+                        placeholder={t('settings.birthdayPlaceholder')}
+                        onChange={(e) => updateField('startDate', e.target.value)}
+                    />
                     <span className="field-help">{t('settings.startDateHelp')}</span>
                 </label>
                 <label className="field">
                     <span>{t('settings.logDir')}</span>
-                    <input className="input" value={form.logDir} placeholder={t('settings.logDirPlaceholder')} onChange={(e) => updateField('logDir', e.target.value)} />
+                    <input
+                        className="input"
+                        value={form.logDir}
+                        placeholder={t('settings.logDirPlaceholder')}
+                        onChange={(e) => updateField('logDir', e.target.value)}
+                    />
                     <span className="field-help">{t('settings.logDirHelp')}</span>
                 </label>
                 <label className="field">
                     <span>{t('settings.serverPort')}</span>
-                    <input className="input" type="number" value={form.serverPort} onChange={(e) => updateField('serverPort', Number(e.target.value))} />
+                    <input
+                        className="input"
+                        type="number"
+                        value={form.serverPort}
+                        onChange={(e) => updateField('serverPort', Number(e.target.value))}
+                    />
                     <span className="field-help">{t('settings.serverPortHelp')}</span>
                 </label>
             </div>
@@ -174,18 +225,36 @@ function EnergySettings({
             <div className="form-grid">
                 <label className="field">
                     <span>{t('settings.energy')}</span>
-                    <input className="input" type="number" value={form.energy} onChange={(e) => updateField('energy', Number(e.target.value))} />
+                    <input
+                        className="input"
+                        type="number"
+                        value={form.energy}
+                        onChange={(e) => updateField('energy', Number(e.target.value))}
+                    />
                     <div className="progress-track energy-track">
-                        <div className="progress-fill" style={{ width: `${Math.max(0, Math.min(100, form.energy))}%` }} />
+                        <div
+                            className="progress-fill"
+                            style={{ width: `${Math.max(0, Math.min(100, form.energy))}%` }}
+                        />
                     </div>
                 </label>
                 <label className="field">
                     <span>{t('settings.sleepValue')}</span>
-                    <input className="input" type="number" value={form.sleepValue} onChange={(e) => updateField('sleepValue', Number(e.target.value))} />
+                    <input
+                        className="input"
+                        type="number"
+                        value={form.sleepValue}
+                        onChange={(e) => updateField('sleepValue', Number(e.target.value))}
+                    />
                 </label>
                 <label className="field">
                     <span>{t('settings.normalCost')}</span>
-                    <input className="input" type="number" value={form.normalCost} onChange={(e) => updateField('normalCost', Number(e.target.value))} />
+                    <input
+                        className="input"
+                        type="number"
+                        value={form.normalCost}
+                        onChange={(e) => updateField('normalCost', Number(e.target.value))}
+                    />
                 </label>
             </div>
         </div>
@@ -213,7 +282,11 @@ function ClassesSettings({
     const updateMutation = useMutation({
         mutationFn: (cls: LogClass) => {
             const patch = editing[cls._id] ?? {};
-            return updateClass(cls._id, { _id: cls._id, name: patch.name ?? cls.name, color: patch.color ?? cls.color });
+            return updateClass(cls._id, {
+                _id: cls._id,
+                name: patch.name ?? cls.name,
+                color: patch.color ?? cls.color
+            });
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['classes'] });
@@ -253,19 +326,38 @@ function ClassesSettings({
                             <input
                                 className="input"
                                 value={name}
-                                onChange={(e) => setEditing((prev) => ({ ...prev, [cls._id]: { ...prev[cls._id], name: e.target.value } }))}
+                                onChange={(e) =>
+                                    setEditing((prev) => ({
+                                        ...prev,
+                                        [cls._id]: { ...prev[cls._id], name: e.target.value }
+                                    }))
+                                }
                             />
                             <input
                                 type="color"
                                 className="color-input"
                                 value={color}
-                                onChange={(e) => setEditing((prev) => ({ ...prev, [cls._id]: { ...prev[cls._id], color: e.target.value } }))}
+                                onChange={(e) =>
+                                    setEditing((prev) => ({
+                                        ...prev,
+                                        [cls._id]: { ...prev[cls._id], color: e.target.value }
+                                    }))
+                                }
                             />
                             <span className="muted mono">{color}</span>
-                            <button type="button" className="btn btn-sm btn-ghost" disabled={!changed || updateMutation.isPending} onClick={() => updateMutation.mutate(cls)}>
+                            <button
+                                type="button"
+                                className="btn btn-sm btn-ghost"
+                                disabled={!changed || updateMutation.isPending}
+                                onClick={() => updateMutation.mutate(cls)}
+                            >
                                 <Check size={13} /> {t('common.save')}
                             </button>
-                            <button type="button" className="btn btn-sm btn-danger-ghost" onClick={() => setDeleting(cls)}>
+                            <button
+                                type="button"
+                                className="btn btn-sm btn-danger-ghost"
+                                onClick={() => setDeleting(cls)}
+                            >
                                 <Trash2 size={13} /> {t('common.delete')}
                             </button>
                         </div>

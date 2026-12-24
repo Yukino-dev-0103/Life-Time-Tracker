@@ -39,7 +39,14 @@ export default function ReportsWeekly() {
         return makeBarOption(labels.map((name, i) => ({ name, value: values[i] })));
     }, [dailyRows, start]);
     const classOption = useMemo(
-        () => makePieOption((classQuery.data ?? []).map((r) => ({ name: bucketLabel(r._id, classMap), value: r.totalTime, color: classMap.get(String(r._id))?.color }))),
+        () =>
+            makePieOption(
+                (classQuery.data ?? []).map((r) => ({
+                    name: bucketLabel(r._id, classMap),
+                    value: r.totalTime,
+                    color: classMap.get(String(r._id))?.color
+                }))
+            ),
         [classQuery.data, classMap]
     );
 
@@ -47,17 +54,34 @@ export default function ReportsWeekly() {
         <div className="reports-content">
             <div className="reports-toolbar">
                 <div className="header-actions">
-                    <input className="input date-input" type="date" value={anchor} onChange={(e) => setAnchor(e.target.value)} />
+                    <input
+                        className="input date-input"
+                        type="date"
+                        value={anchor}
+                        onChange={(e) => setAnchor(e.target.value)}
+                    />
                     <span className="muted">
                         {start.format('YYYY-MM-DD')} ~ {end.format('YYYY-MM-DD')}
                     </span>
                 </div>
             </div>
             <div className="report-grid two">
-                <ReportPanel title={t('reports.dailyTotal')} loading={dailyQuery.isLoading} error={dailyQuery.error} empty={!dailyRows.length} onRetry={() => dailyQuery.refetch()}>
+                <ReportPanel
+                    title={t('reports.dailyTotal')}
+                    loading={dailyQuery.isLoading}
+                    error={dailyQuery.error}
+                    empty={!dailyRows.length}
+                    onRetry={() => dailyQuery.refetch()}
+                >
                     <EChart option={dailyOption} height={280} />
                 </ReportPanel>
-                <ReportPanel title={t('reports.classTime')} loading={classQuery.isLoading} error={classQuery.error} empty={!classQuery.data?.length} onRetry={() => classQuery.refetch()}>
+                <ReportPanel
+                    title={t('reports.classTime')}
+                    loading={classQuery.isLoading}
+                    error={classQuery.error}
+                    empty={!classQuery.data?.length}
+                    onRetry={() => classQuery.refetch()}
+                >
                     <EChart option={classOption} height={280} />
                 </ReportPanel>
             </div>

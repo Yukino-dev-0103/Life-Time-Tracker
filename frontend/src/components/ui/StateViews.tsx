@@ -9,7 +9,15 @@ export function LoadingState({ label = '...' }: { label?: string }) {
     );
 }
 
-export function ErrorState({ message, onRetry, retryLabel = 'Retry' }: { message?: string; onRetry?: () => void; retryLabel?: string }) {
+export function ErrorState({
+    message,
+    onRetry,
+    retryLabel = 'Retry'
+}: {
+    message?: string;
+    onRetry?: () => void;
+    retryLabel?: string;
+}) {
     return (
         <div className="state-view state-error">
             <span>{message ?? 'Request failed'}</span>

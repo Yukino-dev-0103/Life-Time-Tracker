@@ -77,7 +77,12 @@ export default function Calendar() {
                     </p>
                 </div>
                 <div className="header-actions">
-                    <button type="button" className="icon-btn" title={t('calendar.prev')} onClick={() => setMonth((m) => m.subtract(1, 'month').startOf('month'))}>
+                    <button
+                        type="button"
+                        className="icon-btn"
+                        title={t('calendar.prev')}
+                        onClick={() => setMonth((m) => m.subtract(1, 'month').startOf('month'))}
+                    >
                         <ChevronLeft size={16} />
                     </button>
                     <input
@@ -86,7 +91,12 @@ export default function Calendar() {
                         value={month.format('YYYY-MM')}
                         onChange={(e) => e.target.value && setMonth(dayjs(`${e.target.value}-01`).startOf('month'))}
                     />
-                    <button type="button" className="icon-btn" title={t('calendar.next')} onClick={() => setMonth((m) => m.add(1, 'month').startOf('month'))}>
+                    <button
+                        type="button"
+                        className="icon-btn"
+                        title={t('calendar.next')}
+                        onClick={() => setMonth((m) => m.add(1, 'month').startOf('month'))}
+                    >
                         <ChevronRight size={16} />
                     </button>
                     <button type="button" className="btn" onClick={() => setMonth(dayjs().startOf('month'))}>
@@ -98,7 +108,11 @@ export default function Calendar() {
                 {logsQuery.isLoading ? (
                     <LoadingState label={t('common.loading')} />
                 ) : logsQuery.isError ? (
-                    <ErrorState message={t('common.error')} retryLabel={t('common.retry')} onRetry={() => logsQuery.refetch()} />
+                    <ErrorState
+                        message={t('common.error')}
+                        retryLabel={t('common.retry')}
+                        onRetry={() => logsQuery.refetch()}
+                    />
                 ) : (
                     <>
                         <div className="calendar-weekdays">
@@ -110,30 +124,43 @@ export default function Calendar() {
                         </div>
                         <div className="calendar-grid">
                             {cells.map((day, index) => {
-                                if (!day) return <div key={`empty-${index}`} className="calendar-cell calendar-cell-empty" />;
+                                if (!day)
+                                    return <div key={`empty-${index}`} className="calendar-cell calendar-cell-empty" />;
                                 const key = day.format('YYYY-MM-DD');
                                 const summary = summaries.get(key);
                                 return (
                                     <button
                                         type="button"
                                         key={key}
-                                        className={'calendar-cell' + (key === today ? ' calendar-cell-today' : '') + (summary ? ' has-logs' : '')}
+                                        className={
+                                            'calendar-cell' +
+                                            (key === today ? ' calendar-cell-today' : '') +
+                                            (summary ? ' has-logs' : '')
+                                        }
                                         onClick={() => navigate(`/logEditor/${key}`)}
                                     >
                                         <span className="calendar-day">{day.date()}</span>
                                         {summary ? (
                                             <>
-                                                <span className="calendar-duration">{formatDuration(summary.totalTime)}</span>
+                                                <span className="calendar-duration">
+                                                    {formatDuration(summary.totalTime)}
+                                                </span>
                                                 <span className="calendar-dots">
                                                     {summary.classes.slice(0, 4).map((clsId) => (
                                                         <span
                                                             key={clsId}
                                                             className="calendar-dot"
-                                                            style={{ background: classMap.get(clsId)?.color || '#6366f1' }}
+                                                            style={{
+                                                                background: classMap.get(clsId)?.color || '#6366f1'
+                                                            }}
                                                             title={classMap.get(clsId)?.name || clsId}
                                                         />
                                                     ))}
-                                                    {summary.classes.length > 4 ? <span className="calendar-more">+{summary.classes.length - 4}</span> : null}
+                                                    {summary.classes.length > 4 ? (
+                                                        <span className="calendar-more">
+                                                            +{summary.classes.length - 4}
+                                                        </span>
+                                                    ) : null}
                                                 </span>
                                             </>
                                         ) : null}
@@ -141,7 +168,9 @@ export default function Calendar() {
                                 );
                             })}
                         </div>
-                        {summaries.size === 0 ? <div className="calendar-empty muted">{t('calendar.empty')}</div> : null}
+                        {summaries.size === 0 ? (
+                            <div className="calendar-empty muted">{t('calendar.empty')}</div>
+                        ) : null}
                     </>
                 )}
             </section>

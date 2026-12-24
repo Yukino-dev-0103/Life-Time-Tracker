@@ -37,7 +37,6 @@ export default function AceEditor({ value, onChange, height = 520 }: AceEditorPr
             editor.destroy();
             editorRef.current = null;
         };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     useEffect(() => {

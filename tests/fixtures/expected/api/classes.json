@@ -4,38 +4,38 @@
   "body": [
     {
       "_id": "WK",
-      "name": "WK",
-      "color": "#e20daa",
+      "name": "Work",
+      "color": "#10b981",
       "__v": 0
     },
     {
       "_id": "STU",
       "name": "STU",
-      "color": "#075275",
+      "color": "#f59e0b",
       "__v": 0
     },
     {
       "_id": "SPR",
       "name": "SPR",
-      "color": "#00605f",
+      "color": "#6366f1",
       "__v": 0
     },
     {
       "_id": "NT",
       "name": "NT",
-      "color": "#0a8a91",
+      "color": "#0ea5e9",
       "__v": 0
     },
     {
       "_id": "ENT",
       "name": "ENT",
-      "color": "#013c89",
+      "color": "#ec4899",
       "__v": 0
     },
     {
       "_id": "BRK",
       "name": "BRK",
-      "color": "#c410e8",
+      "color": "#8b5cf6",
       "__v": 0
     }
   ]
