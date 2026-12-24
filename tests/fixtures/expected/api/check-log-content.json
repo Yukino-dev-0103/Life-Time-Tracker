@@ -1,0 +1,5 @@
+{
+  "endpoint": "/checkLogContent?start=2015-08-01&end=2015-08-01",
+  "status": 200,
+  "body": []
+}

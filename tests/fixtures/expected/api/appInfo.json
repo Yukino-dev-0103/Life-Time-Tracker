@@ -1,0 +1,9 @@
+{
+  "endpoint": "/appInfo",
+  "status": 200,
+  "body": {
+    "projectCount": 5,
+    "taskCount": 6,
+    "logCount": 12
+  }
+}

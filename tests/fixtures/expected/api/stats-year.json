@@ -1,0 +1,1553 @@
+{
+  "endpoint": "/stats?start=2015-01-01&end=2015-12-31",
+  "status": 200,
+  "body": {
+    "days": [
+      {
+        "scanResult": {
+          "sportLogs": [
+            {
+              "type": [],
+              "end": "2015-08-01 17:18",
+              "start": "2015-08-01 17:04",
+              "time": 14
+            }
+          ],
+          "count": 1,
+          "time": 14,
+          "date": "2015-08-01",
+          "logs": [
+            {
+              "end": "2015-08-01 07:30",
+              "type": 1,
+              "len": 0,
+              "start": "2015-08-01 07:30",
+              "origin": "7:30 `wake`",
+              "index": 0,
+              "estimatedTime": null,
+              "signs": [
+                "wake",
+                "wake"
+              ],
+              "peoples": [],
+              "version": null,
+              "subTask": null,
+              "task": null,
+              "projects": [],
+              "tags": null,
+              "classes": [],
+              "content": " "
+            },
+            {
+              "time": 21,
+              "type": 0,
+              "len": 21,
+              "end": "2015-08-01 09:06",
+              "start": "2015-08-01 08:45",
+              "origin": "8:45~9:06 {NT}[修身]",
+              "index": 1,
+              "estimatedTime": null,
+              "signs": [],
+              "peoples": [],
+              "version": null,
+              "subTask": null,
+              "task": null,
+              "projects": [],
+              "tags": [
+                "修身"
+              ],
+              "classes": [
+                "NT"
+              ],
+              "content": "  "
+            },
+            {
+              "time": 21,
+              "type": 0,
+              "len": 21,
+              "end": "2015-08-01 09:27",
+              "start": "2015-08-01 09:06",
+              "origin": "9:06~9:27 {NT}[交通]",
+              "index": 2,
+              "estimatedTime": null,
+              "signs": [],
+              "peoples": [],
+              "version": null,
+              "subTask": null,
+              "task": null,
+              "projects": [],
+              "tags": [
+                "交通"
+              ],
+              "classes": [
+                "NT"
+              ],
+              "content": "  "
+            },
+            {
+              "time": 39,
+              "project": {
+                "name": "SuperAI",
+                "attributes": {},
+                "origin": "SuperAI",
+                "createdTime": "2015-08-01T02:01:00.000Z",
+                "lastActiveTime": "2015-08-01T02:40:00.000Z",
+                "tags": [
+                  "文档"
+                ],
+                "classes": [
+                  "WK"
+                ],
+                "frequence": 1
+              },
+              "type": 0,
+              "len": 39,
+              "end": "2015-08-01 10:40",
+              "start": "2015-08-01 10:01",
+              "origin": "10:01~10:40 {WK}[文档]<SuperAI>(编写API文档:pg=30 link=\"http://example.com/doc\") 编写接口文档的注释",
+              "index": 3,
+              "estimatedTime": null,
+              "signs": [],
+              "peoples": [],
+              "version": null,
+              "subTask": null,
+              "task": {
+                "name": "编写API文档",
+                "attributes": {
+                  "link": "http://example.com/doc"
+                },
+                "progress": 30,
+                "projectId": "6b2ce969120fc7642c5db6ad",
+                "versionId": "6b2ce969120fc7642c5db6ae",
+                "createTime": "2015-08-01 10:01",
+                "lastActiveTime": "2015-08-01 10:40",
+                "parent": null,
+                "tags": [
+                  "文档"
+                ]
+              },
+              "projects": [
+                {
+                  "name": "SuperAI",
+                  "attributes": {},
+                  "origin": "SuperAI",
+                  "createdTime": "2015-08-01T02:01:00.000Z",
+                  "lastActiveTime": "2015-08-01T02:40:00.000Z",
+                  "tags": [
+                    "文档"
+                  ],
+                  "classes": [
+                    "WK"
+                  ],
+                  "frequence": 1
+                }
+              ],
+              "tags": [
+                "文档"
+              ],
+              "classes": [
+                "WK"
+              ],
+              "content": "   编写接口文档的注释"
+            },
+            {
+              "time": 46,
+              "project": {
+                "name": "Circle",
+                "attributes": {},
+                "origin": "Circle",
+                "createdTime": "2015-08-01T02:40:00.000Z",
+                "lastActiveTime": "2015-08-01T03:26:00.000Z",
+                "tags": [
+                  "问题排查"
+                ],
+                "classes": [
+                  "WK"
+                ],
+                "frequence": 1
+              },
+              "type": 0,
+              "len": 46,
+              "end": "2015-08-01 11:26",
+              "start": "2015-08-01 10:40",
+              "origin": "10:40~11:26 {WK}[问题排查]<Circle>$0.1.0$(排查无法上传文档的问题)#子任务A# `off` 可能是Content-type问题",
+              "index": 4,
+              "estimatedTime": null,
+              "signs": [
+                "off"
+              ],
+              "peoples": [],
+              "version": {
+                "name": "0.1.0",
+                "attributes": {},
+                "lastActiveTime": "2015-08-01 11:26",
+                "createTime": "2015-08-01 10:40",
+                "projectId": "6b2ce969120fc7642c5db6b2"
+              },
+              "subTask": {
+                "name": "子任务A",
+                "attributes": {},
+                "progress": 100,
+                "completeTime": "2015-08-01T03:26:00.000Z",
+                "projectId": "6b2ce969120fc7642c5db6b2",
+                "versionId": "6b2ce969120fc7642c5db6b3",
+                "createTime": "2015-08-01 10:40",
+                "lastActiveTime": "2015-08-01 11:26",
+                "parent": "6b2ce969120fc7642c5db6b4",
+                "tags": [
+                  "问题排查"
+                ]
+              },
+              "task": {
+                "name": "排查无法上传文档的问题",
+                "attributes": {},
+                "projectId": "6b2ce969120fc7642c5db6b2",
+                "versionId": "6b2ce969120fc7642c5db6b3",
+                "createTime": "2015-08-01 10:40",
+                "lastActiveTime": "2015-08-01 11:26",
+                "parent": null,
+                "tags": [
+                  "问题排查"
+                ]
+              },
+              "projects": [
+                {
+                  "name": "Circle",
+                  "attributes": {},
+                  "origin": "Circle",
+                  "createdTime": "2015-08-01T02:40:00.000Z",
+                  "lastActiveTime": "2015-08-01T03:26:00.000Z",
+                  "tags": [
+                    "问题排查"
+                  ],
+                  "classes": [
+                    "WK"
+                  ],
+                  "frequence": 1
+                }
+              ],
+              "tags": [
+                "问题排查"
+              ],
+              "classes": [
+                "WK"
+              ],
+              "content": "    可能是Content-type问题"
+            },
+            {
+              "time": 10,
+              "project": {
+                "name": "每天一个TED",
+                "attributes": {},
+                "origin": "每天一个TED",
+                "createdTime": "2015-08-01T04:47:00.000Z",
+                "lastActiveTime": "2015-08-01T04:57:00.000Z",
+                "tags": [
+                  "生物"
+                ],
+                "classes": [
+                  "STU"
+                ],
+                "frequence": 1
+              },
+              "type": 0,
+              "len": 10,
+              "end": "2015-08-01 12:57",
+              "start": "2015-08-01 12:47",
+              "origin": "12:47~12:57 {STU}[生物]<每天一个TED>(走进蜜蜂生命中的最初21天)",
+              "index": 5,
+              "estimatedTime": null,
+              "signs": [],
+              "peoples": [],
+              "version": null,
+              "subTask": null,
+              "task": {
+                "name": "走进蜜蜂生命中的最初21天",
+                "attributes": {},
+                "progress": 100,
+                "completeTime": "2015-08-01T04:57:00.000Z",
+                "projectId": "6b2ce969120fc7642c5db6b8",
+                "versionId": "6b2ce969120fc7642c5db6b9",
+                "createTime": "2015-08-01 12:47",
+                "lastActiveTime": "2015-08-01 12:57",
+                "parent": null,
+                "tags": [
+                  "生物"
+                ]
+              },
+              "projects": [
+                {
+                  "name": "每天一个TED",
+                  "attributes": {},
+                  "origin": "每天一个TED",
+                  "createdTime": "2015-08-01T04:47:00.000Z",
+                  "lastActiveTime": "2015-08-01T04:57:00.000Z",
+                  "tags": [
+                    "生物"
+                  ],
+                  "classes": [
+                    "STU"
+                  ],
+                  "frequence": 1
+                }
+              ],
+              "tags": [
+                "生物"
+              ],
+              "classes": [
+                "STU"
+              ],
+              "content": "  "
+            },
+            {
+              "time": 22,
+              "type": 0,
+              "len": 22,
+              "end": "2015-08-01 13:39",
+              "start": "2015-08-01 13:17",
+              "origin": "13:17~13:39 {BRK}[午休] !(30)",
+              "index": 6,
+              "estimatedTime": 30,
+              "signs": [],
+              "peoples": [],
+              "version": null,
+              "subTask": null,
+              "task": null,
+              "projects": [],
+              "tags": [
+                "午休"
+              ],
+              "classes": [
+                "BRK"
+              ],
+              "content": "   "
+            },
+            {
+              "time": 5,
+              "project": {
+                "name": "life-time-tracker",
+                "attributes": {},
+                "origin": "life-time-tracker",
+                "createdTime": "2015-08-01T06:33:00.000Z",
+                "lastActiveTime": "2015-08-01T06:38:00.000Z",
+                "tags": [
+                  "编程",
+                  "优化"
+                ],
+                "classes": [
+                  "WK"
+                ],
+                "frequence": 1
+              },
+              "type": 0,
+              "len": 5,
+              "end": "2015-08-01 14:38",
+              "start": "2015-08-01 14:33",
+              "origin": "14:33~14:38 {WK}[编程,优化]<life-time-tracker>$0.1.11$(未完成高亮优化:pg=50) 当修改的时候一并进行移动",
+              "index": 7,
+              "estimatedTime": null,
+              "signs": [],
+              "peoples": [],
+              "version": {
+                "name": "0.1.11",
+                "attributes": {},
+                "lastActiveTime": "2015-08-01 14:38",
+                "createTime": "2015-08-01 14:33",
+                "projectId": "6b2ce969120fc7642c5db6c0"
+              },
+              "subTask": null,
+              "task": {
+                "name": "未完成高亮优化",
+                "attributes": {},
+                "progress": 50,
+                "projectId": "6b2ce969120fc7642c5db6c0",
+                "versionId": "6b2ce969120fc7642c5db6c1",
+                "createTime": "2015-08-01 14:33",
+                "lastActiveTime": "2015-08-01 14:38",
+                "parent": null,
+                "tags": [
+                  "编程",
+                  "优化"
+                ]
+              },
+              "projects": [
+                {
+                  "name": "life-time-tracker",
+                  "attributes": {},
+                  "origin": "life-time-tracker",
+                  "createdTime": "2015-08-01T06:33:00.000Z",
+                  "lastActiveTime": "2015-08-01T06:38:00.000Z",
+                  "tags": [
+                    "编程",
+                    "优化"
+                  ],
+                  "classes": [
+                    "WK"
+                  ],
+                  "frequence": 1
+                }
+              ],
+              "tags": [
+                "编程",
+                "优化"
+              ],
+              "classes": [
+                "WK"
+              ],
+              "content": "   当修改的时候一并进行移动"
+            },
+            {
+              "time": 14,
+              "type": 0,
+              "len": 14,
+              "end": "2015-08-01 17:18",
+              "start": "2015-08-01 17:04",
+              "origin": "17:04~17:18 {SPR}[散步] 和@(Alice)聊天",
+              "index": 8,
+              "estimatedTime": null,
+              "signs": [],
+              "peoples": [
+                "Alice"
+              ],
+              "version": null,
+              "subTask": null,
+              "task": null,
+              "projects": [],
+              "tags": [
+                "散步"
+              ],
+              "classes": [
+                "SPR"
+              ],
+              "content": "   和@(Alice)聊天"
+            },
+            {
+              "time": 53,
+              "type": 0,
+              "len": 53,
+              "end": "2015-08-02 00:28",
+              "start": "2015-08-01 23:35",
+              "origin": "23:35~00:28 {BRK}[听音乐]",
+              "index": 9,
+              "estimatedTime": null,
+              "signs": [],
+              "peoples": [],
+              "version": null,
+              "subTask": null,
+              "task": null,
+              "projects": [],
+              "tags": [
+                "听音乐"
+              ],
+              "classes": [
+                "BRK"
+              ],
+              "content": "  "
+            },
+            {
+              "time": 50,
+              "project": {
+                "name": "冰血暴",
+                "attributes": {},
+                "origin": "冰血暴",
+                "createdTime": "2015-08-01T16:40:00.000Z",
+                "lastActiveTime": "2015-08-01T17:30:00.000Z",
+                "tags": [
+                  "tv",
+                  "美剧"
+                ],
+                "classes": [
+                  "ENT"
+                ],
+                "frequence": 1
+              },
+              "type": 0,
+              "len": 50,
+              "end": "2015-08-02 01:30",
+              "start": "2015-08-02 00:40",
+              "origin": "00:40~1:30 {ENT}[tv,美剧]<冰血暴>$第一季$(1) 看剧",
+              "index": 10,
+              "estimatedTime": null,
+              "signs": [],
+              "peoples": [],
+              "version": {
+                "name": "第一季",
+                "attributes": {},
+                "lastActiveTime": "2015-08-02 01:30",
+                "createTime": "2015-08-02 00:40",
+                "projectId": "6b2ce969120fc7642c5db6ca"
+              },
+              "subTask": null,
+              "task": {
+                "name": "1",
+                "attributes": {},
+                "progress": 100,
+                "completeTime": "2015-08-01T17:30:00.000Z",
+                "projectId": "6b2ce969120fc7642c5db6ca",
+                "versionId": "6b2ce969120fc7642c5db6cb",
+                "createTime": "2015-08-02 00:40",
+                "lastActiveTime": "2015-08-02 01:30",
+                "parent": null,
+                "tags": [
+                  "tv",
+                  "美剧"
+                ]
+              },
+              "projects": [
+                {
+                  "name": "冰血暴",
+                  "attributes": {},
+                  "origin": "冰血暴",
+                  "createdTime": "2015-08-01T16:40:00.000Z",
+                  "lastActiveTime": "2015-08-01T17:30:00.000Z",
+                  "tags": [
+                    "tv",
+                    "美剧"
+                  ],
+                  "classes": [
+                    "ENT"
+                  ],
+                  "frequence": 1
+                }
+              ],
+              "tags": [
+                "tv",
+                "美剧"
+              ],
+              "classes": [
+                "ENT"
+              ],
+              "content": "   看剧"
+            },
+            {
+              "end": "2015-08-02 01:30",
+              "type": 2,
+              "len": 0,
+              "start": "2015-08-02 01:30",
+              "origin": "1:30 `sleep`",
+              "index": 11,
+              "estimatedTime": null,
+              "signs": [
+                "sleep",
+                "sleep"
+              ],
+              "peoples": [],
+              "version": null,
+              "subTask": null,
+              "task": null,
+              "projects": [],
+              "tags": null,
+              "classes": [],
+              "content": " "
+            }
+          ]
+        },
+        "categoryPerspective": {
+          "categoryTime": {
+            "third": 21,
+            "second": 103,
+            "first": 29
+          },
+          "total": 281
+        },
+        "sitPerspective": {
+          "sitTime": 246,
+          "standTime": 35
+        },
+        "sportPerspective": {
+          "sportTypeTime": [],
+          "time": 14,
+          "count": 1
+        },
+        "projectTime": [
+          {
+            "count": 39,
+            "label": "SuperAI"
+          },
+          {
+            "count": 46,
+            "label": "Circle"
+          },
+          {
+            "count": 10,
+            "label": "每天一个TED"
+          },
+          {
+            "count": 5,
+            "label": "life-time-tracker"
+          },
+          {
+            "count": 50,
+            "label": "冰血暴"
+          }
+        ],
+        "tagTime": [
+          {
+            "count": 21,
+            "label": "修身"
+          },
+          {
+            "count": 21,
+            "label": "交通"
+          },
+          {
+            "count": 39,
+            "label": "文档"
+          },
+          {
+            "count": 46,
+            "label": "问题排查"
+          },
+          {
+            "count": 10,
+            "label": "生物"
+          },
+          {
+            "count": 22,
+            "label": "午休"
+          },
+          {
+            "count": 5,
+            "label": "编程"
+          },
+          {
+            "count": 5,
+            "label": "优化"
+          },
+          {
+            "count": 14,
+            "label": "散步"
+          },
+          {
+            "count": 53,
+            "label": "听音乐"
+          },
+          {
+            "count": 50,
+            "label": "tv"
+          },
+          {
+            "count": 50,
+            "label": "美剧"
+          }
+        ],
+        "classTime": [
+          {
+            "count": 90,
+            "id": "WK",
+            "label": "WK"
+          },
+          {
+            "count": 42,
+            "id": "NT",
+            "label": "NT"
+          },
+          {
+            "count": 75,
+            "id": "BRK",
+            "label": "BRK"
+          },
+          {
+            "count": 10,
+            "id": "STU",
+            "label": "STU"
+          },
+          {
+            "count": 14,
+            "id": "SPR",
+            "label": "SPR"
+          },
+          {
+            "count": 50,
+            "id": "ENT",
+            "label": "ENT"
+          }
+        ],
+        "sleepTime": -1,
+        "unTrackedTime": 799,
+        "activeTime": 1080,
+        "sleepMoment": "2015-08-02 01:30",
+        "wakeMoment": "2015-08-01 07:30",
+        "trackedTime": 281,
+        "offDutyMoment": "2015-08-01 10:40",
+        "projects": [
+          {
+            "name": "SuperAI",
+            "attributes": {},
+            "origin": "SuperAI",
+            "createdTime": "2015-08-01T02:01:00.000Z",
+            "lastActiveTime": "2015-08-01T02:40:00.000Z",
+            "tags": [
+              "文档"
+            ],
+            "classes": [
+              "WK"
+            ],
+            "frequence": 1
+          },
+          {
+            "name": "Circle",
+            "attributes": {},
+            "origin": "Circle",
+            "createdTime": "2015-08-01T02:40:00.000Z",
+            "lastActiveTime": "2015-08-01T03:26:00.000Z",
+            "tags": [
+              "问题排查"
+            ],
+            "classes": [
+              "WK"
+            ],
+            "frequence": 1
+          },
+          {
+            "name": "每天一个TED",
+            "attributes": {},
+            "origin": "每天一个TED",
+            "createdTime": "2015-08-01T04:47:00.000Z",
+            "lastActiveTime": "2015-08-01T04:57:00.000Z",
+            "tags": [
+              "生物"
+            ],
+            "classes": [
+              "STU"
+            ],
+            "frequence": 1
+          },
+          {
+            "name": "life-time-tracker",
+            "attributes": {},
+            "origin": "life-time-tracker",
+            "createdTime": "2015-08-01T06:33:00.000Z",
+            "lastActiveTime": "2015-08-01T06:38:00.000Z",
+            "tags": [
+              "编程",
+              "优化"
+            ],
+            "classes": [
+              "WK"
+            ],
+            "frequence": 1
+          },
+          {
+            "name": "冰血暴",
+            "attributes": {},
+            "origin": "冰血暴",
+            "createdTime": "2015-08-01T16:40:00.000Z",
+            "lastActiveTime": "2015-08-01T17:30:00.000Z",
+            "tags": [
+              "tv",
+              "美剧"
+            ],
+            "classes": [
+              "ENT"
+            ],
+            "frequence": 1
+          }
+        ],
+        "tags": [
+          {
+            "frequence": 1,
+            "time": 21,
+            "name": "修身"
+          },
+          {
+            "frequence": 1,
+            "time": 21,
+            "name": "交通"
+          },
+          {
+            "frequence": 1,
+            "time": 39,
+            "name": "文档"
+          },
+          {
+            "frequence": 1,
+            "time": 46,
+            "name": "问题排查"
+          },
+          {
+            "frequence": 1,
+            "time": 10,
+            "name": "生物"
+          },
+          {
+            "frequence": 1,
+            "time": 22,
+            "name": "午休"
+          },
+          {
+            "frequence": 1,
+            "time": 5,
+            "name": "编程"
+          },
+          {
+            "frequence": 1,
+            "time": 5,
+            "name": "优化"
+          },
+          {
+            "frequence": 1,
+            "time": 14,
+            "name": "散步"
+          },
+          {
+            "frequence": 1,
+            "time": 53,
+            "name": "听音乐"
+          },
+          {
+            "frequence": 1,
+            "time": 50,
+            "name": "tv"
+          },
+          {
+            "frequence": 1,
+            "time": 50,
+            "name": "美剧"
+          }
+        ],
+        "classes": [
+          {
+            "frequence": 3,
+            "time": 90,
+            "name": "WK",
+            "id": "WK"
+          },
+          {
+            "frequence": 2,
+            "time": 42,
+            "name": "NT",
+            "id": "NT"
+          },
+          {
+            "frequence": 2,
+            "time": 75,
+            "name": "BRK",
+            "id": "BRK"
+          },
+          {
+            "frequence": 1,
+            "time": 10,
+            "name": "STU",
+            "id": "STU"
+          },
+          {
+            "frequence": 1,
+            "time": 14,
+            "name": "SPR",
+            "id": "SPR"
+          },
+          {
+            "frequence": 1,
+            "time": 50,
+            "name": "ENT",
+            "id": "ENT"
+          }
+        ],
+        "logs": [
+          {
+            "end": "2015-08-01 07:30",
+            "type": 1,
+            "len": 0,
+            "start": "2015-08-01 07:30",
+            "origin": "7:30 `wake`",
+            "index": 0,
+            "estimatedTime": null,
+            "signs": [
+              "wake",
+              "wake"
+            ],
+            "peoples": [],
+            "version": null,
+            "subTask": null,
+            "task": null,
+            "projects": [],
+            "tags": null,
+            "classes": [],
+            "content": " "
+          },
+          {
+            "time": 21,
+            "type": 0,
+            "len": 21,
+            "end": "2015-08-01 09:06",
+            "start": "2015-08-01 08:45",
+            "origin": "8:45~9:06 {NT}[修身]",
+            "index": 1,
+            "estimatedTime": null,
+            "signs": [],
+            "peoples": [],
+            "version": null,
+            "subTask": null,
+            "task": null,
+            "projects": [],
+            "tags": [
+              "修身"
+            ],
+            "classes": [
+              "NT"
+            ],
+            "content": "  "
+          },
+          {
+            "time": 21,
+            "type": 0,
+            "len": 21,
+            "end": "2015-08-01 09:27",
+            "start": "2015-08-01 09:06",
+            "origin": "9:06~9:27 {NT}[交通]",
+            "index": 2,
+            "estimatedTime": null,
+            "signs": [],
+            "peoples": [],
+            "version": null,
+            "subTask": null,
+            "task": null,
+            "projects": [],
+            "tags": [
+              "交通"
+            ],
+            "classes": [
+              "NT"
+            ],
+            "content": "  "
+          },
+          {
+            "time": 39,
+            "project": {
+              "name": "SuperAI",
+              "attributes": {},
+              "origin": "SuperAI",
+              "createdTime": "2015-08-01T02:01:00.000Z",
+              "lastActiveTime": "2015-08-01T02:40:00.000Z",
+              "tags": [
+                "文档"
+              ],
+              "classes": [
+                "WK"
+              ],
+              "frequence": 1
+            },
+            "type": 0,
+            "len": 39,
+            "end": "2015-08-01 10:40",
+            "start": "2015-08-01 10:01",
+            "origin": "10:01~10:40 {WK}[文档]<SuperAI>(编写API文档:pg=30 link=\"http://example.com/doc\") 编写接口文档的注释",
+            "index": 3,
+            "estimatedTime": null,
+            "signs": [],
+            "peoples": [],
+            "version": null,
+            "subTask": null,
+            "task": {
+              "name": "编写API文档",
+              "attributes": {
+                "link": "http://example.com/doc"
+              },
+              "progress": 30,
+              "projectId": "6b2ce969120fc7642c5db6ad",
+              "versionId": "6b2ce969120fc7642c5db6ae",
+              "createTime": "2015-08-01 10:01",
+              "lastActiveTime": "2015-08-01 10:40",
+              "parent": null,
+              "tags": [
+                "文档"
+              ]
+            },
+            "projects": [
+              {
+                "name": "SuperAI",
+                "attributes": {},
+                "origin": "SuperAI",
+                "createdTime": "2015-08-01T02:01:00.000Z",
+                "lastActiveTime": "2015-08-01T02:40:00.000Z",
+                "tags": [
+                  "文档"
+                ],
+                "classes": [
+                  "WK"
+                ],
+                "frequence": 1
+              }
+            ],
+            "tags": [
+              "文档"
+            ],
+            "classes": [
+              "WK"
+            ],
+            "content": "   编写接口文档的注释"
+          },
+          {
+            "time": 46,
+            "project": {
+              "name": "Circle",
+              "attributes": {},
+              "origin": "Circle",
+              "createdTime": "2015-08-01T02:40:00.000Z",
+              "lastActiveTime": "2015-08-01T03:26:00.000Z",
+              "tags": [
+                "问题排查"
+              ],
+              "classes": [
+                "WK"
+              ],
+              "frequence": 1
+            },
+            "type": 0,
+            "len": 46,
+            "end": "2015-08-01 11:26",
+            "start": "2015-08-01 10:40",
+            "origin": "10:40~11:26 {WK}[问题排查]<Circle>$0.1.0$(排查无法上传文档的问题)#子任务A# `off` 可能是Content-type问题",
+            "index": 4,
+            "estimatedTime": null,
+            "signs": [
+              "off"
+            ],
+            "peoples": [],
+            "version": {
+              "name": "0.1.0",
+              "attributes": {},
+              "lastActiveTime": "2015-08-01 11:26",
+              "createTime": "2015-08-01 10:40",
+              "projectId": "6b2ce969120fc7642c5db6b2"
+            },
+            "subTask": {
+              "name": "子任务A",
+              "attributes": {},
+              "progress": 100,
+              "completeTime": "2015-08-01T03:26:00.000Z",
+              "projectId": "6b2ce969120fc7642c5db6b2",
+              "versionId": "6b2ce969120fc7642c5db6b3",
+              "createTime": "2015-08-01 10:40",
+              "lastActiveTime": "2015-08-01 11:26",
+              "parent": "6b2ce969120fc7642c5db6b4",
+              "tags": [
+                "问题排查"
+              ]
+            },
+            "task": {
+              "name": "排查无法上传文档的问题",
+              "attributes": {},
+              "projectId": "6b2ce969120fc7642c5db6b2",
+              "versionId": "6b2ce969120fc7642c5db6b3",
+              "createTime": "2015-08-01 10:40",
+              "lastActiveTime": "2015-08-01 11:26",
+              "parent": null,
+              "tags": [
+                "问题排查"
+              ]
+            },
+            "projects": [
+              {
+                "name": "Circle",
+                "attributes": {},
+                "origin": "Circle",
+                "createdTime": "2015-08-01T02:40:00.000Z",
+                "lastActiveTime": "2015-08-01T03:26:00.000Z",
+                "tags": [
+                  "问题排查"
+                ],
+                "classes": [
+                  "WK"
+                ],
+                "frequence": 1
+              }
+            ],
+            "tags": [
+              "问题排查"
+            ],
+            "classes": [
+              "WK"
+            ],
+            "content": "    可能是Content-type问题"
+          },
+          {
+            "time": 10,
+            "project": {
+              "name": "每天一个TED",
+              "attributes": {},
+              "origin": "每天一个TED",
+              "createdTime": "2015-08-01T04:47:00.000Z",
+              "lastActiveTime": "2015-08-01T04:57:00.000Z",
+              "tags": [
+                "生物"
+              ],
+              "classes": [
+                "STU"
+              ],
+              "frequence": 1
+            },
+            "type": 0,
+            "len": 10,
+            "end": "2015-08-01 12:57",
+            "start": "2015-08-01 12:47",
+            "origin": "12:47~12:57 {STU}[生物]<每天一个TED>(走进蜜蜂生命中的最初21天)",
+            "index": 5,
+            "estimatedTime": null,
+            "signs": [],
+            "peoples": [],
+            "version": null,
+            "subTask": null,
+            "task": {
+              "name": "走进蜜蜂生命中的最初21天",
+              "attributes": {},
+              "progress": 100,
+              "completeTime": "2015-08-01T04:57:00.000Z",
+              "projectId": "6b2ce969120fc7642c5db6b8",
+              "versionId": "6b2ce969120fc7642c5db6b9",
+              "createTime": "2015-08-01 12:47",
+              "lastActiveTime": "2015-08-01 12:57",
+              "parent": null,
+              "tags": [
+                "生物"
+              ]
+            },
+            "projects": [
+              {
+                "name": "每天一个TED",
+                "attributes": {},
+                "origin": "每天一个TED",
+                "createdTime": "2015-08-01T04:47:00.000Z",
+                "lastActiveTime": "2015-08-01T04:57:00.000Z",
+                "tags": [
+                  "生物"
+                ],
+                "classes": [
+                  "STU"
+                ],
+                "frequence": 1
+              }
+            ],
+            "tags": [
+              "生物"
+            ],
+            "classes": [
+              "STU"
+            ],
+            "content": "  "
+          },
+          {
+            "time": 22,
+            "type": 0,
+            "len": 22,
+            "end": "2015-08-01 13:39",
+            "start": "2015-08-01 13:17",
+            "origin": "13:17~13:39 {BRK}[午休] !(30)",
+            "index": 6,
+            "estimatedTime": 30,
+            "signs": [],
+            "peoples": [],
+            "version": null,
+            "subTask": null,
+            "task": null,
+            "projects": [],
+            "tags": [
+              "午休"
+            ],
+            "classes": [
+              "BRK"
+            ],
+            "content": "   "
+          },
+          {
+            "time": 5,
+            "project": {
+              "name": "life-time-tracker",
+              "attributes": {},
+              "origin": "life-time-tracker",
+              "createdTime": "2015-08-01T06:33:00.000Z",
+              "lastActiveTime": "2015-08-01T06:38:00.000Z",
+              "tags": [
+                "编程",
+                "优化"
+              ],
+              "classes": [
+                "WK"
+              ],
+              "frequence": 1
+            },
+            "type": 0,
+            "len": 5,
+            "end": "2015-08-01 14:38",
+            "start": "2015-08-01 14:33",
+            "origin": "14:33~14:38 {WK}[编程,优化]<life-time-tracker>$0.1.11$(未完成高亮优化:pg=50) 当修改的时候一并进行移动",
+            "index": 7,
+            "estimatedTime": null,
+            "signs": [],
+            "peoples": [],
+            "version": {
+              "name": "0.1.11",
+              "attributes": {},
+              "lastActiveTime": "2015-08-01 14:38",
+              "createTime": "2015-08-01 14:33",
+              "projectId": "6b2ce969120fc7642c5db6c0"
+            },
+            "subTask": null,
+            "task": {
+              "name": "未完成高亮优化",
+              "attributes": {},
+              "progress": 50,
+              "projectId": "6b2ce969120fc7642c5db6c0",
+              "versionId": "6b2ce969120fc7642c5db6c1",
+              "createTime": "2015-08-01 14:33",
+              "lastActiveTime": "2015-08-01 14:38",
+              "parent": null,
+              "tags": [
+                "编程",
+                "优化"
+              ]
+            },
+            "projects": [
+              {
+                "name": "life-time-tracker",
+                "attributes": {},
+                "origin": "life-time-tracker",
+                "createdTime": "2015-08-01T06:33:00.000Z",
+                "lastActiveTime": "2015-08-01T06:38:00.000Z",
+                "tags": [
+                  "编程",
+                  "优化"
+                ],
+                "classes": [
+                  "WK"
+                ],
+                "frequence": 1
+              }
+            ],
+            "tags": [
+              "编程",
+              "优化"
+            ],
+            "classes": [
+              "WK"
+            ],
+            "content": "   当修改的时候一并进行移动"
+          },
+          {
+            "time": 14,
+            "type": 0,
+            "len": 14,
+            "end": "2015-08-01 17:18",
+            "start": "2015-08-01 17:04",
+            "origin": "17:04~17:18 {SPR}[散步] 和@(Alice)聊天",
+            "index": 8,
+            "estimatedTime": null,
+            "signs": [],
+            "peoples": [
+              "Alice"
+            ],
+            "version": null,
+            "subTask": null,
+            "task": null,
+            "projects": [],
+            "tags": [
+              "散步"
+            ],
+            "classes": [
+              "SPR"
+            ],
+            "content": "   和@(Alice)聊天"
+          },
+          {
+            "time": 53,
+            "type": 0,
+            "len": 53,
+            "end": "2015-08-02 00:28",
+            "start": "2015-08-01 23:35",
+            "origin": "23:35~00:28 {BRK}[听音乐]",
+            "index": 9,
+            "estimatedTime": null,
+            "signs": [],
+            "peoples": [],
+            "version": null,
+            "subTask": null,
+            "task": null,
+            "projects": [],
+            "tags": [
+              "听音乐"
+            ],
+            "classes": [
+              "BRK"
+            ],
+            "content": "  "
+          },
+          {
+            "time": 50,
+            "project": {
+              "name": "冰血暴",
+              "attributes": {},
+              "origin": "冰血暴",
+              "createdTime": "2015-08-01T16:40:00.000Z",
+              "lastActiveTime": "2015-08-01T17:30:00.000Z",
+              "tags": [
+                "tv",
+                "美剧"
+              ],
+              "classes": [
+                "ENT"
+              ],
+              "frequence": 1
+            },
+            "type": 0,
+            "len": 50,
+            "end": "2015-08-02 01:30",
+            "start": "2015-08-02 00:40",
+            "origin": "00:40~1:30 {ENT}[tv,美剧]<冰血暴>$第一季$(1) 看剧",
+            "index": 10,
+            "estimatedTime": null,
+            "signs": [],
+            "peoples": [],
+            "version": {
+              "name": "第一季",
+              "attributes": {},
+              "lastActiveTime": "2015-08-02 01:30",
+              "createTime": "2015-08-02 00:40",
+              "projectId": "6b2ce969120fc7642c5db6ca"
+            },
+            "subTask": null,
+            "task": {
+              "name": "1",
+              "attributes": {},
+              "progress": 100,
+              "completeTime": "2015-08-01T17:30:00.000Z",
+              "projectId": "6b2ce969120fc7642c5db6ca",
+              "versionId": "6b2ce969120fc7642c5db6cb",
+              "createTime": "2015-08-02 00:40",
+              "lastActiveTime": "2015-08-02 01:30",
+              "parent": null,
+              "tags": [
+                "tv",
+                "美剧"
+              ]
+            },
+            "projects": [
+              {
+                "name": "冰血暴",
+                "attributes": {},
+                "origin": "冰血暴",
+                "createdTime": "2015-08-01T16:40:00.000Z",
+                "lastActiveTime": "2015-08-01T17:30:00.000Z",
+                "tags": [
+                  "tv",
+                  "美剧"
+                ],
+                "classes": [
+                  "ENT"
+                ],
+                "frequence": 1
+              }
+            ],
+            "tags": [
+              "tv",
+              "美剧"
+            ],
+            "classes": [
+              "ENT"
+            ],
+            "content": "   看剧"
+          },
+          {
+            "end": "2015-08-02 01:30",
+            "type": 2,
+            "len": 0,
+            "start": "2015-08-02 01:30",
+            "origin": "1:30 `sleep`",
+            "index": 11,
+            "estimatedTime": null,
+            "signs": [
+              "sleep",
+              "sleep"
+            ],
+            "peoples": [],
+            "version": null,
+            "subTask": null,
+            "task": null,
+            "projects": [],
+            "tags": null,
+            "classes": [],
+            "content": " "
+          }
+        ],
+        "date": "2015-08-01"
+      }
+    ],
+    "unTrackedTimes": [
+      {
+        "label": "2015-08-01",
+        "count": 799
+      }
+    ],
+    "sleepPeriodArr": [
+      {
+        "date": "2015-08-01",
+        "sleepMoment": "2015-08-01T17:30:00.000Z",
+        "wakeMoment": "2015-07-31T23:30:00.000Z",
+        "sleepTime": -1
+      }
+    ],
+    "meanSleepTime": null,
+    "classTime": [
+      {
+        "count": 90,
+        "id": "WK",
+        "label": "WK"
+      },
+      {
+        "count": 75,
+        "id": "BRK",
+        "label": "BRK"
+      },
+      {
+        "count": 50,
+        "id": "ENT",
+        "label": "ENT"
+      },
+      {
+        "count": 42,
+        "id": "NT",
+        "label": "NT"
+      },
+      {
+        "count": 14,
+        "id": "SPR",
+        "label": "SPR"
+      },
+      {
+        "count": 10,
+        "id": "STU",
+        "label": "STU"
+      }
+    ],
+    "tagTime": [
+      {
+        "count": 53,
+        "label": "听音乐"
+      },
+      {
+        "count": 50,
+        "label": "tv"
+      },
+      {
+        "count": 50,
+        "label": "美剧"
+      },
+      {
+        "count": 46,
+        "label": "问题排查"
+      },
+      {
+        "count": 39,
+        "label": "文档"
+      },
+      {
+        "count": 22,
+        "label": "午休"
+      },
+      {
+        "count": 21,
+        "label": "修身"
+      },
+      {
+        "count": 21,
+        "label": "交通"
+      },
+      {
+        "count": 14,
+        "label": "散步"
+      },
+      {
+        "count": 10,
+        "label": "生物"
+      },
+      {
+        "count": 5,
+        "label": "编程"
+      },
+      {
+        "count": 5,
+        "label": "优化"
+      }
+    ],
+    "projectTime": [
+      {
+        "count": 50,
+        "label": "冰血暴"
+      },
+      {
+        "count": 46,
+        "label": "Circle"
+      },
+      {
+        "count": 39,
+        "label": "SuperAI"
+      },
+      {
+        "count": 10,
+        "label": "每天一个TED"
+      },
+      {
+        "count": 5,
+        "label": "life-time-tracker"
+      }
+    ],
+    "sleepTime": -1,
+    "trackedTime": 281,
+    "activeTime": 1080,
+    "unTrackedTime": 799,
+    "meanNormalThingTime": 0,
+    "meanWorkTime": 0,
+    "meanSportTime": 0,
+    "meanBreakTime": 0,
+    "meanThinkTime": 0,
+    "meanStudyTime": 0,
+    "sportPerspective": {
+      "time": 14,
+      "count": 1,
+      "sportTypeTime": []
+    },
+    "sitPerspective": {
+      "standTime": 35,
+      "sitTime": 246
+    },
+    "categoryPerspective": {
+      "categoryTime": {
+        "third": 21,
+        "second": 103,
+        "first": 29
+      },
+      "total": 281
+    },
+    "meanPerspective": {
+      "classes": {
+        "WK": 90,
+        "BRK": 75,
+        "ENT": 50,
+        "NT": 42,
+        "SPR": 14,
+        "STU": 10
+      },
+      "projects": {
+        "冰血暴": 50,
+        "Circle": 46,
+        "SuperAI": 39,
+        "每天一个TED": 10,
+        "life-time-tracker": 5
+      },
+      "tags": {
+        "听音乐": 53,
+        "tv": 50,
+        "美剧": 50,
+        "问题排查": 46,
+        "文档": 39,
+        "午休": 22,
+        "修身": 21,
+        "交通": 21,
+        "散步": 14,
+        "生物": 10,
+        "编程": 5,
+        "优化": 5
+      }
+    }
+  }
+}

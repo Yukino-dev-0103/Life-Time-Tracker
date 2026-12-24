@@ -226,7 +226,7 @@ gulp.task('sync', function() {
         images = './images/**/*',
         fonts = './fonts/**/*',
         libs = './libs/**/*',
-        lttNw = './node_modules/ltt-nw/**/*',
+        lttNw = './packages/ltt-nw/**/*',
         js = './nw/**/*.js';
 
     gulp.src(libs).pipe(gulp.dest([buildDir, 'libs/'].join('/')));
@@ -260,14 +260,14 @@ gulp.task('sync', function() {
 
 
 gulp.task('nw', function () {
-    var trackerPackage = require('./node_modules/tracker/package.json');
+    var trackerPackage = require('./packages/tracker/package.json');
     var dependencies = Object.keys(trackerPackage.dependencies).map(function (moduleName) {
-      return './node_modules/' + moduleName + '/**/*';
+      return './packages/tracker/node_modules/' + moduleName + '/**/*';
     }).concat([
       './node_modules/jquery/**/*',
-      './node_modules/tracker/**/*',
-      './node_modules/ltt-sdk/**/*',
-      './node_modules/ltt-nw/**/*',
+      './packages/tracker/**/*',
+      './packages/ltt-sdk/**/*',
+      './packages/ltt-nw/**/*',
       '!./node_modules/tracker/node_modules/**/**',
     ]);
     var files = [

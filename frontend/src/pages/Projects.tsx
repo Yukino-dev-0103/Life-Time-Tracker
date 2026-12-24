@@ -1,0 +1,316 @@
+import { useMemo, useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import dayjs from 'dayjs';
+import { Clock3, FolderKanban, ListTodo, Search, Trash2 } from 'lucide-react';
+import { deleteProject, deleteTask, deleteVersion, fetchProjects, type Project } from '../api/client';
+import { useAppStore } from '../stores/appStore';
+import { useToastStore } from '../stores/toastStore';
+import { useT } from '../i18n/useT';
+import Modal from '../components/ui/Modal';
+import { EmptyState, ErrorState, LoadingState } from '../components/ui/StateViews';
+import { formatDuration } from '../utils/format';
+
+export default function Projects() {
+    const t = useT();
+    const queryClient = useQueryClient();
+    const pushToast = useToastStore((s) => s.pushToast);
+    const classes = useAppStore((s) => s.classes);
+    const [keyword, setKeyword] = useState('');
+    const [selected, setSelected] = useState<Project | null>(null);
+    const [deleting, setDeleting] = useState<Project | null>(null);
+    const classMap = useMemo(() => new Map(classes.map((c) => [c._id, c])), [classes]);
+
+    const projectsQuery = useQuery({
+        queryKey: ['projects'],
+        queryFn: () => fetchProjects()
+    });
+    const deleteMutation = useMutation({
+        mutationFn: (id: string) => deleteProject(id),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['projects'] });
+            queryClient.invalidateQueries({ queryKey: ['projects-lite'] });
+            queryClient.invalidateQueries({ queryKey: ['appInfo'] });
+            queryClient.invalidateQueries({ queryKey: ['tasks-page'] });
+            setDeleting(null);
+            setSelected(null);
+            pushToast(t('projects.deleted'), 'success');
+        },
+        onError: () => pushToast(t('projects.deleteFailed'), 'error')
+    });
+
+    const projects = useMemo(() => {
+        const list = projectsQuery.data ?? [];
+        const q = keyword.trim().toLowerCase();
+        if (!q) return list;
+        return list.filter((p) => p.name.toLowerCase().includes(q));
+    }, [projectsQuery.data, keyword]);
+
+    return (
+        <div className="page projects-page">
+            <div className="page-header">
+                <div>
+                    <h1>{t('projects.title')}</h1>
+                </div>
+                <div className="header-actions">
+                    <div className="search-box">
+                        <Search size={14} />
+                        <input
+                            className="input search-input"
+                            value={keyword}
+                            placeholder={t('projects.searchPlaceholder')}
+                            onChange={(e) => setKeyword(e.target.value)}
+                        />
+                    </div>
+                </div>
+            </div>
+            {projectsQuery.isLoading ? (
+                <section className="panel">
+                    <LoadingState label={t('common.loading')} />
+                </section>
+            ) : projectsQuery.isError ? (
+                <section className="panel">
+                    <ErrorState message={t('common.error')} retryLabel={t('common.retry')} onRetry={() => projectsQuery.refetch()} />
+                </section>
+            ) : projects.length === 0 ? (
+                <section className="panel">
+                    <EmptyState>{t('projects.empty')}</EmptyState>
+                </section>
+            ) : (
+                <div className="project-grid">
+                    {projects.map((project) => (
+                        <ProjectCard
+                            key={project._id}
+                            project={project}
+                            classMap={classMap}
+                            onOpen={() => setSelected(project)}
+                            onDelete={() => setDeleting(project)}
+                        />
+                    ))}
+                </div>
+            )}
+
+            <Modal
+                open={!!selected}
+                title={selected ? `${t('projects.detailTitle')} · ${selected.name}` : ''}
+                onClose={() => setSelected(null)}
+                width={640}
+            >
+                {selected ? <ProjectDetail project={selected} classMap={classMap} /> : null}
+            </Modal>
+
+            <Modal
+                open={!!deleting}
+                title={t('common.confirm')}
+                onClose={() => setDeleting(null)}
+                width={420}
+                footer={
+                    <>
+                        <button type="button" className="btn" onClick={() => setDeleting(null)}>
+                            {t('common.cancel')}
+                        </button>
+                        <button
+                            type="button"
+                            className="btn btn-danger"
+                            disabled={deleteMutation.isPending}
+                            onClick={() => deleting && deleteMutation.mutate(deleting._id)}
+                        >
+                            {t('common.delete')}
+                        </button>
+                    </>
+                }
+            >
+                <p>{deleting ? t('projects.deleteConfirm', { name: deleting.name }) : ''}</p>
+            </Modal>
+        </div>
+    );
+}
+
+function ProjectCard({
+    project,
+    classMap,
+    onOpen,
+    onDelete
+}: {
+    project: Project;
+    classMap: Map<string, { _id: string; name: string; color?: string }>;
+    onOpen: () => void;
+    onDelete: () => void;
+}) {
+    const t = useT();
+    const progress = Math.max(0, Math.min(100, project.progress ?? 0));
+    return (
+        <article className="project-card" onClick={onOpen}>
+            <div className="project-card-head">
+                <div className="project-card-title">
+                    <FolderKanban size={16} />
+                    <span>{project.name}</span>
+                </div>
+                <div className="project-card-actions">
+                    <button
+                        type="button"
+                        className="icon-btn danger"
+                        title={t('common.delete')}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            onDelete();
+                        }}
+                    >
+                        <Trash2 size={14} />
+                    </button>
+                </div>
+            </div>
+            <div className="project-card-badges">
+                {(project.classes ?? []).map((clsId) => {
+                    const cls = classMap.get(clsId);
+                    return (
+                        <span
+                            key={clsId}
+                            className="badge"
+                            style={{ background: `${cls?.color || '#6366f1'}1a`, color: cls?.color || '#6366f1' }}
+                        >
+                            {cls?.name || clsId}
+                        </span>
+                    );
+                })}
+                {(project.tags ?? []).map((tag) => (
+                    <span key={tag} className="chip chip-soft">
+                        {tag}
+                    </span>
+                ))}
+            </div>
+            <div className="project-card-stats">
+                <div className="project-stat">
+                    <Clock3 size={13} />
+                    <span>{formatDuration(project.totalTime ?? 0)}</span>
+                </div>
+                <div className="project-stat">
+                    <ListTodo size={13} />
+                    <span>
+                        {project.taskCount ?? 0} {t('projects.taskCount')}
+                    </span>
+                </div>
+                <div className="project-stat">
+                    <span>
+                        {project.versions?.length ?? 0} {t('projects.versions')}
+                    </span>
+                </div>
+            </div>
+            <div className="project-card-progress">
+                <div className="progress-track">
+                    <div className="progress-fill" style={{ width: `${progress}%` }} />
+                </div>
+                <span className="progress-label">{progress}%</span>
+            </div>
+            <div className="project-card-meta">
+                <span>
+                    {t('projects.lastActive')}: {project.lastActiveTime ? dayjs(project.lastActiveTime).format('YYYY-MM-DD HH:mm') : '-'}
+                </span>
+                <span>
+                    {t('projects.created')}: {project.createdTime ? dayjs(project.createdTime).format('YYYY-MM-DD') : '-'}
+                </span>
+            </div>
+        </article>
+    );
+}
+
+function ProjectDetail({
+    project,
+    classMap
+}: {
+    project: Project;
+    classMap: Map<string, { _id: string; name: string; color?: string }>;
+}) {
+    const t = useT();
+    const queryClient = useQueryClient();
+    const pushToast = useToastStore((s) => s.pushToast);
+    const invalidate = () => {
+        queryClient.invalidateQueries({ queryKey: ['projects'] });
+        queryClient.invalidateQueries({ queryKey: ['tasks-page'] });
+        queryClient.invalidateQueries({ queryKey: ['tasks-recent'] });
+        queryClient.invalidateQueries({ queryKey: ['appInfo'] });
+    };
+    const versionMutation = useMutation({
+        mutationFn: (id: string) => deleteVersion(id),
+        onSuccess: () => {
+            invalidate();
+            pushToast(t('common.deleted'), 'success');
+        },
+        onError: () => pushToast(t('common.error'), 'error')
+    });
+    const taskMutation = useMutation({
+        mutationFn: (id: string) => deleteTask(id),
+        onSuccess: () => {
+            invalidate();
+            pushToast(t('common.deleted'), 'success');
+        },
+        onError: () => pushToast(t('common.error'), 'error')
+    });
+    return (
+        <div className="project-detail">
+            <div className="project-detail-section">
+                <h4>{t('projects.versions')}</h4>
+                {project.versions?.length ? (
+                    <ul className="detail-list">
+                        {project.versions.map((version) => (
+                            <li key={version._id}>
+                                <span className="detail-list-title">{version.name}</span>
+                                <span className="muted">
+                                    {version.lastActiveTime ? dayjs(version.lastActiveTime).format('YYYY-MM-DD HH:mm') : '-'}
+                                </span>
+                                <span className="muted"> · {version.totalTime !== undefined ? formatDuration(version.totalTime) : ''}</span>
+                                <button
+                                    type="button"
+                                    className="icon-btn danger detail-action"
+                                    title={t('common.delete')}
+                                    onClick={() => versionMutation.mutate(version._id)}
+                                >
+                                    <Trash2 size={13} />
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p className="muted">{t('projects.noVersions')}</p>
+                )}
+            </div>
+            <div className="project-detail-section">
+                <h4>{t('projects.lastTasks')}</h4>
+                {project.lastTasks?.length ? (
+                    <ul className="detail-list">
+                        {project.lastTasks.map((task) => (
+                            <li key={task._id}>
+                                <span className="detail-list-title">{task.name}</span>
+                                <span className="badge">{task.progress ?? 0}%</span>
+                                <span className="muted">{task.lastActiveTime ? dayjs(task.lastActiveTime).format('YYYY-MM-DD HH:mm') : '-'}</span>
+                                <button
+                                    type="button"
+                                    className="icon-btn danger detail-action"
+                                    title={t('common.delete')}
+                                    onClick={() => taskMutation.mutate(task._id)}
+                                >
+                                    <Trash2 size={13} />
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p className="muted">{t('common.noData')}</p>
+                )}
+            </div>
+            <div className="project-card-badges">
+                {(project.classes ?? []).map((clsId) => {
+                    const cls = classMap.get(clsId);
+                    return (
+                        <span
+                            key={clsId}
+                            className="badge"
+                            style={{ background: `${cls?.color || '#6366f1'}1a`, color: cls?.color || '#6366f1' }}
+                        >
+                            {cls?.name || clsId}
+                        </span>
+                    );
+                })}
+            </div>
+        </div>
+    );
+}

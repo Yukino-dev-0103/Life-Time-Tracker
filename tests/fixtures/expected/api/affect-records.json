@@ -1,0 +1,5 @@
+{
+  "endpoint": "/affectRecords?from=2015-08-01&to=2015-08-03&affectId=6b2ce99d120fc7642c5db6d4",
+  "status": 200,
+  "body": []
+}

@@ -1,0 +1,69 @@
+{
+  "endpoint": "/tasks?status=doing",
+  "status": 200,
+  "body": [
+    {
+      "_id": "6b2ce969120fc7642c5db6c2",
+      "name": "未完成高亮优化",
+      "projectId": "6b2ce969120fc7642c5db6c0",
+      "versionId": "6b2ce969120fc7642c5db6c1",
+      "createTime": "2015-08-01T06:33:00.000Z",
+      "lastActiveTime": "2015-08-01T06:38:00.000Z",
+      "marked": false,
+      "type": null,
+      "updateTime": null,
+      "progress": 50,
+      "tags": [
+        "编程",
+        "优化"
+      ],
+      "parent": null,
+      "children": [],
+      "__v": 0,
+      "childrenIds": []
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6b4",
+      "name": "排查无法上传文档的问题",
+      "projectId": "6b2ce969120fc7642c5db6b2",
+      "versionId": "6b2ce969120fc7642c5db6b3",
+      "createTime": "2015-08-01T02:40:00.000Z",
+      "lastActiveTime": "2015-08-01T03:26:00.000Z",
+      "marked": false,
+      "type": null,
+      "updateTime": null,
+      "progress": -1,
+      "tags": [
+        "问题排查"
+      ],
+      "parent": null,
+      "children": [],
+      "__v": 1,
+      "childrenIds": [
+        "6b2ce969120fc7642c5db6b5"
+      ]
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6af",
+      "name": "编写API文档",
+      "attributes": {
+        "link": "http://example.com/doc"
+      },
+      "projectId": "6b2ce969120fc7642c5db6ad",
+      "versionId": "6b2ce969120fc7642c5db6ae",
+      "createTime": "2015-08-01T02:01:00.000Z",
+      "lastActiveTime": "2015-08-01T02:40:00.000Z",
+      "marked": false,
+      "type": null,
+      "updateTime": null,
+      "progress": 30,
+      "tags": [
+        "文档"
+      ],
+      "parent": null,
+      "children": [],
+      "__v": 0,
+      "childrenIds": []
+    }
+  ]
+}

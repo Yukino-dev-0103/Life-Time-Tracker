@@ -1,0 +1,30 @@
+{
+  "endpoint": "/logs?date=2015-08-01&sum=true&group=classes",
+  "status": 200,
+  "body": [
+    {
+      "_id": "BRK",
+      "totalTime": 75
+    },
+    {
+      "_id": "ENT",
+      "totalTime": 50
+    },
+    {
+      "_id": "NT",
+      "totalTime": 42
+    },
+    {
+      "_id": "SPR",
+      "totalTime": 14
+    },
+    {
+      "_id": "STU",
+      "totalTime": 10
+    },
+    {
+      "_id": "WK",
+      "totalTime": 90
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "endpoint": "/calendars",
+  "status": 200,
+  "body": [
+    {
+      "date": "2015-08-01T00:00:00.000Z",
+      "count": 281
+    }
+  ]
+}

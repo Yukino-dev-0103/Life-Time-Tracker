@@ -1,0 +1,150 @@
+{
+  "endpoint": "/classifyLogs?start=2015-08-01&end=2015-08-01",
+  "status": 200,
+  "body": [
+    {
+      "_id": {
+        "_id": "6b2ce969120fc7642c5db6ad",
+        "name": "SuperAI"
+      },
+      "totalTime": 39,
+      "versions": [
+        {
+          "_id": {
+            "_id": "6b2ce969120fc7642c5db6ae",
+            "name": "Inbox"
+          },
+          "totalTime": 39,
+          "tasks": [
+            {
+              "_id": {
+                "_id": "6b2ce969120fc7642c5db6af",
+                "name": "编写API文档",
+                "parent": null
+              },
+              "totalTime": 39,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": {
+        "_id": "6b2ce969120fc7642c5db6b2",
+        "name": "Circle"
+      },
+      "totalTime": 46,
+      "versions": [
+        {
+          "_id": {
+            "_id": "6b2ce969120fc7642c5db6b3",
+            "name": "0.1.0"
+          },
+          "totalTime": 46,
+          "tasks": [
+            {
+              "autofill": true,
+              "_id": {
+                "_id": "6b2ce969120fc7642c5db6b4",
+                "name": ""
+              },
+              "totalTime": 46,
+              "children": [
+                {
+                  "_id": {
+                    "_id": "6b2ce969120fc7642c5db6b5",
+                    "name": "子任务A",
+                    "parent": "6b2ce969120fc7642c5db6b4"
+                  },
+                  "totalTime": 46
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": {
+        "_id": "6b2ce969120fc7642c5db6b8",
+        "name": "每天一个TED"
+      },
+      "totalTime": 10,
+      "versions": [
+        {
+          "_id": {
+            "_id": "6b2ce969120fc7642c5db6b9",
+            "name": "Inbox"
+          },
+          "totalTime": 10,
+          "tasks": [
+            {
+              "_id": {
+                "_id": "6b2ce969120fc7642c5db6ba",
+                "name": "走进蜜蜂生命中的最初21天",
+                "parent": null
+              },
+              "totalTime": 10,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": {
+        "_id": "6b2ce969120fc7642c5db6c0",
+        "name": "life-time-tracker"
+      },
+      "totalTime": 5,
+      "versions": [
+        {
+          "_id": {
+            "_id": "6b2ce969120fc7642c5db6c1",
+            "name": "0.1.11"
+          },
+          "totalTime": 5,
+          "tasks": [
+            {
+              "_id": {
+                "_id": "6b2ce969120fc7642c5db6c2",
+                "name": "未完成高亮优化",
+                "parent": null
+              },
+              "totalTime": 5,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": {
+        "_id": "6b2ce969120fc7642c5db6ca",
+        "name": "冰血暴"
+      },
+      "totalTime": 50,
+      "versions": [
+        {
+          "_id": {
+            "_id": "6b2ce969120fc7642c5db6cb",
+            "name": "第一季"
+          },
+          "totalTime": 50,
+          "tasks": [
+            {
+              "_id": {
+                "_id": "6b2ce969120fc7642c5db6cc",
+                "name": "1",
+                "parent": null
+              },
+              "totalTime": 50,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

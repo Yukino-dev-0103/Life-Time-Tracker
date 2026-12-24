@@ -1,0 +1,206 @@
+{
+  "capturedAt": "2026-12-24T09:49:38.468Z",
+  "base": "http://localhost:24763",
+  "pages": [
+    {
+      "name": "dashboard",
+      "route": "/dashboard",
+      "url": "http://localhost:24763/index.html#/dashboard",
+      "ready": true,
+      "screenshot": "dashboard.png",
+      "consoleErrors": [
+        "LOG ERROR: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "info": {
+        "title": "LTT",
+        "hash": "#/dashboard",
+        "appHtmlLength": 246390,
+        "text": "中\nEN\nLTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n\n0\n\nWK\n\n0\n\nSTU\n\n0\n\nSPR\n\n0\n\nNT\n\n0\n\nENT\n\n0\n\nBRK\n\n最近活动\n\n昨天\n今天\n本周\n最近三天\n最近七天\n本月\n上月\n进行中\n已完成\n没有任务\n\n昨日目标达成\n\n0.0%\nReading 30 min / day30min\n0.0%\nExercise 5h / week42min\n全时段分类分布\nNo data to display\n\n运动日历热力图\n\n当前连续：0 天最长连续：-Infinity 天\nJuly\nAugust\n"
+      }
+    },
+    {
+      "name": "reports",
+      "route": "/reports/overview",
+      "url": "http://localhost:24763/index.html#/reports/overview",
+      "ready": true,
+      "screenshot": "reports.png",
+      "consoleErrors": [
+        "CONSOLE ERROR: TypeError: Cannot read properties of undefined (reading 'labels')\n    at ChartType.buildScale (<anonymous>:51201:18)\n    at ChartType.initialize (<anonymous>:51085:9)\n    at Chart.Type (<anonymous>:48530:19)\n    at new ChartType (<anonymous>:48765:18)\n    at Chart.<computed> [as Radar] (<anonymous>:"
+      ],
+      "info": {
+        "title": "LTT",
+        "hash": "#/reports/overview",
+        "appHtmlLength": 13931,
+        "text": "中\nEN\nLTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n总览\n今日\n周报\n标签\n项目\n关系\n分类\n年度\nYesterday\nToday\nWeek\nMonth\nYear\nDaily\nWeekly\nMonthly\nAnnual\n0.0\n5\n6\n12\n4h,41min"
+      }
+    },
+    {
+      "name": "logs",
+      "route": "/logs",
+      "url": "http://localhost:24763/index.html#/logs",
+      "ready": true,
+      "screenshot": "logs.png",
+      "consoleErrors": [],
+      "info": {
+        "title": "LTT",
+        "hash": "#/logs",
+        "appHtmlLength": 18902,
+        "text": "中\nEN\nLTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n分类：\n选择分类\n项目：\n选择项目\n版本：\n选择版本\n任务：\n选择任务\n标签：\n且\n通过条件查找日志\n0.0\n5\n6\n12\n4h,41min"
+      }
+    },
+    {
+      "name": "projects",
+      "route": "/projects",
+      "url": "http://localhost:24763/index.html#/projects",
+      "ready": true,
+      "screenshot": "projects.png",
+      "consoleErrors": [],
+      "info": {
+        "title": "LTT",
+        "hash": "#/projects",
+        "appHtmlLength": 15123,
+        "text": "中\nEN\nLTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n冰血暴\nlife-time-tracker\n每天一个TED\nCircle\nSuperAI\n进行中的任务 \n本周\n本月\n最近七天\n最近三天\n没有进行中的任务。\n0.0\n5\n6\n12\n4h,41min"
+      }
+    },
+    {
+      "name": "project-manage",
+      "route": "/projectManage",
+      "url": "http://localhost:24763/index.html#/projectManage",
+      "ready": true,
+      "screenshot": "project-manage.png",
+      "consoleErrors": [],
+      "info": {
+        "title": "LTT",
+        "hash": "#/projectManage",
+        "appHtmlLength": 10566,
+        "text": "中\nEN\nLTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n0.0\n5\n6\n12\n4h,41min"
+      }
+    },
+    {
+      "name": "log-editor",
+      "route": "/logEditor/2015-08-01",
+      "url": "http://localhost:24763/index.html#/logEditor/2015-08-01",
+      "ready": true,
+      "screenshot": "log-editor.png",
+      "consoleErrors": [],
+      "info": {
+        "title": "LTT",
+        "hash": "#/logEditor/2015-08-01",
+        "appHtmlLength": 58982,
+        "text": "中\nEN\nLTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n2015-08-01\n任务：2\n复制 \n83.3\n总时长：4h,41min\n预计时长：30min\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n7:30 `wake`\n8:45~9:06 {NT}[修身]\n9:06~9:27 {NT}[交通]\n10:01~10:40 {WK}[文档]<SuperAI>(编写API文档:pg=30 link=\"http://example.com/doc\") 编写接口文档的注释\n10:40~11:26 {WK}["
+      }
+    },
+    {
+      "name": "affects",
+      "route": "/affects",
+      "url": "http://localhost:24763/index.html#/affects",
+      "ready": true,
+      "screenshot": "affects.png",
+      "consoleErrors": [],
+      "info": {
+        "title": "LTT",
+        "hash": "#/affects",
+        "appHtmlLength": 23512,
+        "text": "中\nEN\nLTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n情绪管理\n新建记录\nHours of the Day\nAffect Score\n开心 : 一周情绪走势\n12-21 ~ 12-27\n4\n17:45:01.000\n-5\n0\n5\nHours of the Day\nAffect Score\n疲惫 : 一周情绪走势\n12-21 ~ 12-27\n4\n17:45:01.000\n-5\n0\n5\n积极\n消极\n开心\n0.0\n5\n6\n12\n4h,41min"
+      }
+    },
+    {
+      "name": "goals",
+      "route": "/goals",
+      "url": "http://localhost:24763/index.html#/goals",
+      "ready": true,
+      "screenshot": "goals.png",
+      "consoleErrors": [],
+      "info": {
+        "title": "LTT",
+        "hash": "#/goals",
+        "appHtmlLength": 21626,
+        "text": "中\nEN\nLTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n目标\n新建目标\nReading 30 min / day\n日\nNo data to display\n0\n0min\n0.0%\nExercise 5h / week\n周\n0\n4\n0min\n0.0%\n0.0\n5\n6\n12\n4h,41min"
+      }
+    },
+    {
+      "name": "calendar",
+      "route": "/calendar",
+      "url": "http://localhost:24763/index.html#/calendar",
+      "ready": true,
+      "screenshot": "calendar.png",
+      "consoleErrors": [],
+      "info": {
+        "title": "LTT",
+        "hash": "#/calendar",
+        "appHtmlLength": 19204,
+        "text": "中\nEN\nLTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\ntoday\nmonth\nweek\nday\nDec 20 — 26, 2026\n\tSun 12/20\tMon 12/21\tTue 12/22\tWed 12/23\tThu 12/24\tFri 12/25\tSat 12/26\n\n\nall-day\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n12am\t\n\t\n1am\t\n\t\n2am\t\n\t\n3am\t\n\t\n4am\t\n\t\n5am\t\n\t\n6am\t\n\t\n7am\t\n\t\n8am\t\n\t\n9am\t\n\t\n10am\t\n\t\n11am\t\n\t\n12pm"
+      }
+    },
+    {
+      "name": "routine",
+      "route": "/routine",
+      "url": "http://localhost:24763/index.html#/routine",
+      "ready": true,
+      "screenshot": "routine.png",
+      "consoleErrors": [],
+      "info": {
+        "title": "LTT",
+        "hash": "#/routine",
+        "appHtmlLength": 8877,
+        "text": "中\nEN\nLTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n0.0\n5\n6\n12\n4h,41min"
+      }
+    },
+    {
+      "name": "lab",
+      "route": "/lab",
+      "url": "http://localhost:24763/index.html#/lab",
+      "ready": true,
+      "screenshot": "lab.png",
+      "consoleErrors": [],
+      "info": {
+        "title": "LTT",
+        "hash": "#/lab",
+        "appHtmlLength": 8924,
+        "text": "中\nEN\nLTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n多日 Pie 图\n生活 Class 图\nSunburst 图\n0.0\n5\n6\n12\n4h,41min"
+      }
+    },
+    {
+      "name": "log-check",
+      "route": "/logCheck",
+      "url": "http://localhost:24763/index.html#/logCheck",
+      "ready": true,
+      "screenshot": "log-check.png",
+      "consoleErrors": [],
+      "info": {
+        "title": "LTT",
+        "hash": "#/logCheck",
+        "appHtmlLength": 8539,
+        "text": "中\nEN\nLTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n开始\n0.0\n5\n6\n12\n4h,41min"
+      }
+    },
+    {
+      "name": "settings",
+      "route": "/settings",
+      "url": "http://localhost:24763/index.html#/settings",
+      "ready": true,
+      "screenshot": "settings.png",
+      "consoleErrors": [],
+      "info": {
+        "title": "LTT",
+        "hash": "#/settings",
+        "appHtmlLength": 383992,
+        "text": "中\nEN\nLTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n应用设置\n精力设置\n分类设置\n基础设置\n姓名\n生日\n生日用于时间统计\n开始日期\n开始日期是你记录活动的第一天。\n日志文件夹\n日志文件保存位置。如果你使用 Dropbox，可以设置为 Dropbox 文件夹以便备份日志数据。\n高级设置\n服务端口\n如果服务端口被占用，可以在这里修改\n应用取消\n0.0\n5\n6\n12\n4h,41min"
+      }
+    },
+    {
+      "name": "page-404",
+      "route": "/this-route-does-not-exist",
+      "url": "http://localhost:24763/index.html#/this-route-does-not-exist",
+      "ready": true,
+      "screenshot": "page-404.png",
+      "consoleErrors": [],
+      "info": {
+        "title": "LTT",
+        "hash": "#/this-route-does-not-exist",
+        "appHtmlLength": 8481,
+        "text": "中\nEN\nLTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n\n404\n\nThe page is not Exist.0\n\n0.0\n5\n6\n12\n4h,41min"
+      }
+    }
+  ]
+}

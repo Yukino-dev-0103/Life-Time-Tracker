@@ -1,0 +1,60 @@
+{
+  "endpoint": "/versions",
+  "status": 200,
+  "body": [
+    {
+      "_id": "6b2ce969120fc7642c5db6cb",
+      "name": "第一季",
+      "lastActiveTime": "2015-08-01T17:30:00.000Z",
+      "createTime": "2015-08-01T16:40:00.000Z",
+      "projectId": "6b2ce969120fc7642c5db6ca",
+      "__v": 0,
+      "progress": -1
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6c1",
+      "name": "0.1.11",
+      "lastActiveTime": "2015-08-01T06:38:00.000Z",
+      "createTime": "2015-08-01T06:33:00.000Z",
+      "projectId": "6b2ce969120fc7642c5db6c0",
+      "__v": 0,
+      "progress": -1
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6b9",
+      "name": "Inbox",
+      "lastActiveTime": "2015-08-01T04:57:00.000Z",
+      "createTime": "2015-08-01T04:47:00.000Z",
+      "projectId": "6b2ce969120fc7642c5db6b8",
+      "__v": 0,
+      "progress": -1
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6b3",
+      "name": "0.1.0",
+      "lastActiveTime": "2015-08-01T03:26:00.000Z",
+      "createTime": "2015-08-01T02:40:00.000Z",
+      "projectId": "6b2ce969120fc7642c5db6b2",
+      "__v": 0,
+      "progress": -1
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6ae",
+      "name": "Inbox",
+      "lastActiveTime": "2015-08-01T02:40:00.000Z",
+      "createTime": "2015-08-01T02:01:00.000Z",
+      "projectId": "6b2ce969120fc7642c5db6ad",
+      "__v": 0,
+      "progress": -1
+    },
+    {
+      "_id": "6b2ce968120fc7642c5db6a6",
+      "name": "Inbox",
+      "lastActiveTime": "2015-08-01T17:30:00.000Z",
+      "createTime": "2015-07-31T23:30:00.000Z",
+      "projectId": null,
+      "__v": 0,
+      "progress": -1
+    }
+  ]
+}

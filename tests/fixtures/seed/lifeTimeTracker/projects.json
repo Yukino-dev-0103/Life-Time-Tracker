@@ -1,0 +1,17 @@
+[
+  {
+    "_id": "64b000000000000000000001",
+    "type": "normal",
+    "name": "SuperAI",
+    "attributes": {},
+    "lastActiveTime": "2015-08-01T10:40:00.000Z",
+    "createdTime": "2015-07-01T00:00:00.000Z",
+    "tags": [
+      "文档"
+    ],
+    "classes": [
+      "WK"
+    ],
+    "progress": 50
+  }
+]

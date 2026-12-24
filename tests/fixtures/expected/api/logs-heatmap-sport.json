@@ -1,0 +1,10 @@
+{
+  "endpoint": "/logs?sum=true&group=date.day&start=2015-01-01&end=2015-12-31&classes=SPR",
+  "status": 200,
+  "body": [
+    {
+      "_id": "2015-08-01",
+      "totalTime": 14
+    }
+  ]
+}

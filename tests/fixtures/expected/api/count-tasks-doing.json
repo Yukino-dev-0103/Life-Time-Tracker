@@ -1,0 +1,7 @@
+{
+  "endpoint": "/countTasks?status=doing",
+  "status": 200,
+  "body": {
+    "count": 3
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "endpoint": "/peoples",
+  "status": 200,
+  "body": [
+    {
+      "_id": "Alice",
+      "__v": 0,
+      "relations": [],
+      "lastActiveTime": "2015-08-01T09:18:00.000Z"
+    }
+  ]
+}

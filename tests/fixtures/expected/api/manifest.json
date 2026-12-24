@@ -1,0 +1,119 @@
+{
+  "recordedAt": "2026-12-24T09:50:23.613Z",
+  "host": "http://127.0.0.1:24763",
+  "fixtureDate": "2015-08-01",
+  "endpoints": {
+    "appInfo": {
+      "endpoint": "/appInfo",
+      "status": 200
+    },
+    "settings": {
+      "endpoint": "/settings",
+      "status": 200
+    },
+    "classes": {
+      "endpoint": "/classes",
+      "status": 200
+    },
+    "projects": {
+      "endpoint": "/projects",
+      "status": 200
+    },
+    "versions": {
+      "endpoint": "/versions",
+      "status": 200
+    },
+    "tasks-doing": {
+      "endpoint": "/tasks?status=doing",
+      "status": 200
+    },
+    "tasks-done": {
+      "endpoint": "/tasks?status=done",
+      "status": 200
+    },
+    "tags": {
+      "endpoint": "/tags",
+      "status": 200
+    },
+    "peoples": {
+      "endpoint": "/peoples",
+      "status": 200
+    },
+    "goals": {
+      "endpoint": "/goals",
+      "status": 200
+    },
+    "logs-day": {
+      "endpoint": "/logs?start=2015-08-01&end=2015-08-01",
+      "status": 200
+    },
+    "logs-sum": {
+      "endpoint": "/logs?sum=true",
+      "status": 200
+    },
+    "logs-group-classes": {
+      "endpoint": "/logs?group=classes&start=2015-08-01&end=2015-08-01",
+      "status": 200
+    },
+    "logs-classify": {
+      "endpoint": "/classifyLogs?start=2015-08-01&end=2015-08-01",
+      "status": 200
+    },
+    "stats-day": {
+      "endpoint": "/stats?start=2015-08-01&end=2015-08-01",
+      "status": 200
+    },
+    "sleep-length": {
+      "endpoint": "/sleepLength?start=2015-08-01&end=2015-08-02",
+      "status": 200
+    },
+    "sleep-periods": {
+      "endpoint": "/sleepPeriods?start=2015-08-01&end=2015-08-02",
+      "status": 200
+    },
+    "affect-records": {
+      "endpoint": "/affectRecords?from=2015-08-01&to=2015-08-03&affectId=6b2ce99d120fc7642c5db6d4",
+      "status": 200
+    },
+    "affects": {
+      "endpoint": "/affects",
+      "status": 200
+    },
+    "routine": {
+      "endpoint": "/routine?start=2015-08-01&end=2015-08-01",
+      "status": 200
+    },
+    "check-log-content": {
+      "endpoint": "/checkLogContent?start=2015-08-01&end=2015-08-01",
+      "status": 200
+    },
+    "calendars": {
+      "endpoint": "/calendars",
+      "status": 200
+    },
+    "count-tasks-doing": {
+      "endpoint": "/countTasks?status=doing",
+      "status": 200
+    },
+    "logs-group-classes-date": {
+      "endpoint": "/logs?date=2015-08-01&sum=true&group=classes",
+      "status": 200
+    },
+    "logs-heatmap-sport": {
+      "endpoint": "/logs?sum=true&group=date.day&start=2015-01-01&end=2015-12-31&classes=SPR",
+      "status": 200
+    },
+    "stats-year": {
+      "endpoint": "/stats?start=2015-01-01&end=2015-12-31",
+      "status": 200
+    },
+    "classes-trend": {
+      "endpoint": "/classesTrend?start=2015-08-01&end=2015-08-01",
+      "status": 200
+    },
+    "achieve-goal": {
+      "endpoint": "/achieveGoal?date=2015-08-01",
+      "status": 200
+    }
+  }
+}

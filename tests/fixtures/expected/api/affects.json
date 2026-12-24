@@ -1,0 +1,22 @@
+{
+  "endpoint": "/affects",
+  "status": 200,
+  "body": {
+    "N": [
+      {
+        "_id": "6b2ce99d120fc7642c5db6d5",
+        "name": "疲惫",
+        "type": "N",
+        "__v": 0
+      }
+    ],
+    "P": [
+      {
+        "_id": "6b2ce99d120fc7642c5db6d4",
+        "name": "开心",
+        "type": "P",
+        "__v": 0
+      }
+    ]
+  }
+}

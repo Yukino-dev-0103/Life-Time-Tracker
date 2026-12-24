@@ -1,0 +1,42 @@
+{
+  "endpoint": "/classes",
+  "status": 200,
+  "body": [
+    {
+      "_id": "WK",
+      "name": "WK",
+      "color": "#e20daa",
+      "__v": 0
+    },
+    {
+      "_id": "STU",
+      "name": "STU",
+      "color": "#075275",
+      "__v": 0
+    },
+    {
+      "_id": "SPR",
+      "name": "SPR",
+      "color": "#00605f",
+      "__v": 0
+    },
+    {
+      "_id": "NT",
+      "name": "NT",
+      "color": "#0a8a91",
+      "__v": 0
+    },
+    {
+      "_id": "ENT",
+      "name": "ENT",
+      "color": "#013c89",
+      "__v": 0
+    },
+    {
+      "_id": "BRK",
+      "name": "BRK",
+      "color": "#c410e8",
+      "__v": 0
+    }
+  ]
+}

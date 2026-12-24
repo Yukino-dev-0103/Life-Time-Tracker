@@ -1,0 +1,12 @@
+{
+  "endpoint": "/sleepPeriods?start=2015-08-01&end=2015-08-02",
+  "status": 200,
+  "body": [
+    {
+      "date": "2015-08-01",
+      "sleepMoment": "2015-08-02 01:30:00",
+      "wakeMoment": "2015-08-01 07:30:00",
+      "sleepTime": -1
+    }
+  ]
+}

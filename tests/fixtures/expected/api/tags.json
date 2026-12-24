@@ -1,0 +1,90 @@
+{
+  "endpoint": "/tags",
+  "status": 200,
+  "body": [
+    {
+      "_id": "6b2ce968120fc7642c5db6a8",
+      "name": "修身",
+      "lastActiveTime": "2026-12-24T09:44:08.994Z",
+      "createTime": "2026-12-24T09:44:08.994Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6aa",
+      "name": "交通",
+      "lastActiveTime": "2026-12-24T09:44:09.002Z",
+      "createTime": "2026-12-24T09:44:09.002Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6ac",
+      "name": "文档",
+      "lastActiveTime": "2026-12-24T09:44:09.007Z",
+      "createTime": "2026-12-24T09:44:09.007Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6b1",
+      "name": "问题排查",
+      "lastActiveTime": "2026-12-24T09:44:09.024Z",
+      "createTime": "2026-12-24T09:44:09.024Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6b7",
+      "name": "生物",
+      "lastActiveTime": "2026-12-24T09:44:09.033Z",
+      "createTime": "2026-12-24T09:44:09.033Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6bc",
+      "name": "午休",
+      "lastActiveTime": "2026-12-24T09:44:09.037Z",
+      "createTime": "2026-12-24T09:44:09.037Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6be",
+      "name": "编程",
+      "lastActiveTime": "2026-12-24T09:44:09.039Z",
+      "createTime": "2026-12-24T09:44:09.039Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6bf",
+      "name": "优化",
+      "lastActiveTime": "2026-12-24T09:44:09.039Z",
+      "createTime": "2026-12-24T09:44:09.039Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6c4",
+      "name": "散步",
+      "lastActiveTime": "2026-12-24T09:44:09.044Z",
+      "createTime": "2026-12-24T09:44:09.044Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6c6",
+      "name": "听音乐",
+      "lastActiveTime": "2026-12-24T09:44:09.053Z",
+      "createTime": "2026-12-24T09:44:09.053Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6c8",
+      "name": "tv",
+      "lastActiveTime": "2026-12-24T09:44:09.056Z",
+      "createTime": "2026-12-24T09:44:09.056Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6c9",
+      "name": "美剧",
+      "lastActiveTime": "2026-12-24T09:44:09.056Z",
+      "createTime": "2026-12-24T09:44:09.056Z",
+      "__v": 0
+    }
+  ]
+}

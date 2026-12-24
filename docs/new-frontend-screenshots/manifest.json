@@ -1,0 +1,171 @@
+{
+  "capturedAt": "2026-12-24T13:25:44.620Z",
+  "base": "http://localhost:5173",
+  "pages": [
+    {
+      "name": "dashboard",
+      "route": "/dashboard",
+      "ready": true,
+      "screenshot": "dashboard.png",
+      "consoleErrors": [],
+      "info": {
+        "text": "LTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n实验室\n日志检查\n设置\n中\nEN\n仪表盘\n\n今日时间概览\n\n精力\n100\n0min\nWork\n0.0%\n0min\nSTU\n0.0%\n0min\nSPR\n0.0%\n0min\nNT\n0.0%\n0min\nE",
+        "hash": "#/dashboard"
+      }
+    },
+    {
+      "name": "reports-overview",
+      "route": "/reports/overview",
+      "ready": true,
+      "screenshot": "reports-overview.png",
+      "consoleErrors": [],
+      "info": {
+        "text": "LTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n实验室\n日志检查\n设置\n中\nEN\n报告\n总览\n今日\n周报\n标签\n项目\n关系\n分类\n年度\n~\n总时长\n0min\n分类时长\n0min\n标签时长\n0\n项目时长\n0min\n分类时长\n该时段暂无数据\n热门标签",
+        "hash": "#/reports/overview"
+      }
+    },
+    {
+      "name": "reports-annual",
+      "route": "/reports/annual",
+      "ready": true,
+      "screenshot": "reports-annual.png",
+      "consoleErrors": [],
+      "info": {
+        "text": "LTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n实验室\n日志检查\n设置\n中\nEN\n报告\n总览\n今日\n周报\n标签\n项目\n关系\n分类\n年度\n年份\n2026\n2025\n2024\n2023\n2022\n2021\n2020\n2019\n2018\n2017\n20",
+        "hash": "#/reports/annual"
+      }
+    },
+    {
+      "name": "logs",
+      "route": "/logs",
+      "ready": true,
+      "screenshot": "logs.png",
+      "consoleErrors": [],
+      "info": {
+        "text": "LTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n实验室\n日志检查\n设置\n中\nEN\n日志\n Table\n Timeline\n日期\n~\n分类：\n全部\nWork\nSTU\nSPR\nNT\nENT\nBRK\n项目：\n全部\n冰血暴\nlife-time-track",
+        "hash": "#/logs"
+      }
+    },
+    {
+      "name": "projects",
+      "route": "/projects",
+      "ready": true,
+      "screenshot": "projects.png",
+      "consoleErrors": [],
+      "info": {
+        "text": "LTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n实验室\n日志检查\n设置\n中\nEN\n项目\n冰血暴\nENT\ntv\n美剧\n50min\n1 任务数\n1 版本\n0%\n最近活跃: 2015-08-02 01:30\n创建时间: 2015-08-02\nlife-",
+        "hash": "#/projects"
+      }
+    },
+    {
+      "name": "tasks",
+      "route": "/tasks",
+      "ready": true,
+      "screenshot": "tasks.png",
+      "consoleErrors": [],
+      "info": {
+        "text": "LTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n实验室\n日志检查\n设置\n中\nEN\n任务\n进行中\n已完成\n未完成高亮优化\nlife-time-tracker\n编程\n优化\n已投入 5min\n· 2015-08-01 14:38\n50%\n排查无法上传文",
+        "hash": "#/tasks"
+      }
+    },
+    {
+      "name": "log-editor",
+      "route": "/logEditor/2015-08-01",
+      "ready": true,
+      "screenshot": "log-editor.png",
+      "consoleErrors": [],
+      "info": {
+        "text": "LTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n实验室\n日志检查\n设置\n中\nEN\n日志编辑器\n\n2015-08-01\n\n重新加载\n插入模板\n保存\n导入数据库\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n7:30 `wake`",
+        "hash": "#/logEditor/2015-08-01"
+      }
+    },
+    {
+      "name": "affects",
+      "route": "/affects",
+      "ready": true,
+      "screenshot": "affects.png",
+      "consoleErrors": [],
+      "info": {
+        "text": "LTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n实验室\n日志检查\n设置\n中\nEN\n情绪管理\n新建情绪\n新建记录\n积极情绪\n开心\n一周情绪走势\n消极情绪\n疲惫\n一周情绪走势\n5 项目\n6 任务\n12 日志\n4h 41min",
+        "hash": "#/affects"
+      }
+    },
+    {
+      "name": "goals",
+      "route": "/goals",
+      "ready": true,
+      "screenshot": "goals.png",
+      "consoleErrors": [],
+      "info": {
+        "text": "LTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n实验室\n日志检查\n设置\n中\nEN\n目标\n新建目标\nReading 30 min / day\n日\n预计时长（分钟）: 30min · 2015-08-01 ~ 2015-08-31\n{}\n0min /",
+        "hash": "#/goals"
+      }
+    },
+    {
+      "name": "calendar",
+      "route": "/calendar",
+      "ready": true,
+      "screenshot": "calendar.png",
+      "consoleErrors": [],
+      "info": {
+        "text": "LTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n实验室\n日志检查\n设置\n中\nEN\n日历\n\n2026-12 · 总时长: 0min\n\n今天\n一\n二\n三\n四\n五\n六\n日\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n1",
+        "hash": "#/calendar"
+      }
+    },
+    {
+      "name": "routine",
+      "route": "/routine",
+      "ready": true,
+      "screenshot": "routine.png",
+      "consoleErrors": [],
+      "info": {
+        "text": "LTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n实验室\n日志检查\n设置\n中\nEN\n日常\n~\n该时段暂无日常项目\n5 项目\n6 任务\n12 日志\n4h 41min",
+        "hash": "#/routine"
+      }
+    },
+    {
+      "name": "lab",
+      "route": "/lab",
+      "ready": true,
+      "screenshot": "lab.png",
+      "consoleErrors": [],
+      "info": {
+        "text": "LTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n实验室\n日志检查\n设置\n中\nEN\n实验室\n多日 Pie 图\n生活 Class 图\nSunburst 图\n按项目统计时长\n5 项目\n6 任务\n12 日志\n4h 41min",
+        "hash": "#/lab"
+      }
+    },
+    {
+      "name": "log-check",
+      "route": "/logCheck",
+      "ready": true,
+      "screenshot": "log-check.png",
+      "consoleErrors": [],
+      "info": {
+        "text": "LTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n实验室\n日志检查\n设置\n中\nEN\n日志检查\n~\n开始检查\n开始检查\n5 项目\n6 任务\n12 日志\n4h 41min",
+        "hash": "#/logCheck"
+      }
+    },
+    {
+      "name": "settings",
+      "route": "/settings",
+      "ready": true,
+      "screenshot": "settings.png",
+      "consoleErrors": [],
+      "info": {
+        "text": "LTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n实验室\n日志检查\n设置\n中\nEN\n应用设置\n应用设置\n精力设置\n分类设置\n基础设置\n姓名\n生日\n生日用于时间统计中的年龄/月历计算\n开始日期\n统计数据开始日期\n日志目录\n每日 Markdown 日志",
+        "hash": "#/settings"
+      }
+    },
+    {
+      "name": "page-404",
+      "route": "/this-route-does-not-exist",
+      "ready": true,
+      "screenshot": "page-404.png",
+      "consoleErrors": [],
+      "info": {
+        "text": "LTT\nLife Time Tracker\n个人时间分析\n仪表盘\n报告\n日志\n项目\n任务\n编辑器\n情绪\n目标\n日历\n日常\n实验室\n日志检查\n设置\n中\nEN\n页面不存在\nnot-found\n\n页面不存在\n\n5 项目\n6 任务\n12 日志\n4h 41min",
+        "hash": "#/this-route-does-not-exist"
+      }
+    }
+  ]
+}

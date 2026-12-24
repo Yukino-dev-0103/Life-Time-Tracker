@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "64b000000000000000000061",
+    "id": "2015-08-01",
+    "wakeMoment": "2015-08-01T07:30:00.000Z",
+    "sleepMoment": "2015-08-02T01:30:00.000Z",
+    "sleepTime": 360,
+    "trackedTime": 281,
+    "unTrackedTime": 799,
+    "activeTime": 1080,
+    "classes": [
+      "WK",
+      "NT"
+    ],
+    "tags": [
+      "文档"
+    ],
+    "tagTime": [
+      {
+        "label": "文档",
+        "count": 39
+      }
+    ],
+    "classTime": [
+      {
+        "label": "WK",
+        "id": "WK",
+        "count": 90
+      }
+    ],
+    "projectTime": [
+      {
+        "label": "SuperAI",
+        "count": 39
+      }
+    ]
+  }
+]

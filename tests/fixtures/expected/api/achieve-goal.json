@@ -1,0 +1,46 @@
+{
+  "endpoint": "/achieveGoal?date=2015-08-01",
+  "status": 200,
+  "body": [
+    {
+      "__v": 0,
+      "goalId": "6b2ce97f120fc7642c5db6d0",
+      "achieveTime": "2015-08-01T17:30:00.000Z",
+      "date": "2015-07-31T16:00:00.000Z",
+      "progress": 936.6666666666667,
+      "time": 281,
+      "_id": "6b2ceadf5123b71055ce1969",
+      "goal": {
+        "_id": "6b2ce97f120fc7642c5db6d0",
+        "name": "Reading 30 min / day",
+        "estimatedTime": 30,
+        "granularity": "day",
+        "start": "2015-08-01T00:00:00.000Z",
+        "end": "2015-08-31T00:00:00.000Z",
+        "__v": 0,
+        "filter": "{}",
+        "halt": false
+      }
+    },
+    {
+      "__v": 0,
+      "goalId": "6b2ce97f120fc7642c5db6d1",
+      "achieveTime": "2015-08-01T17:30:00.000Z",
+      "date": "2015-07-31T16:00:00.000Z",
+      "progress": 655.6666666666667,
+      "time": 281,
+      "_id": "6b2ceadf5123b71055ce196a",
+      "goal": {
+        "_id": "6b2ce97f120fc7642c5db6d1",
+        "name": "Exercise 5h / week",
+        "estimatedTime": 300,
+        "granularity": "week",
+        "start": "2015-08-01T00:00:00.000Z",
+        "end": "2015-08-31T00:00:00.000Z",
+        "__v": 0,
+        "filter": "{}",
+        "halt": false
+      }
+    }
+  ]
+}

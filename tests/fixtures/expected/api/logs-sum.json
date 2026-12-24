@@ -1,0 +1,10 @@
+{
+  "endpoint": "/logs?sum=true",
+  "status": 200,
+  "body": [
+    {
+      "_id": null,
+      "totalTime": 281
+    }
+  ]
+}

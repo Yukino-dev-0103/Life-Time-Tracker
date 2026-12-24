@@ -1,0 +1,13 @@
+{
+  "endpoint": "/sleepLength?start=2015-08-01&end=2015-08-02",
+  "status": 200,
+  "body": [
+    {
+      "_id": "6b2ce969120fc7642c5db6cf",
+      "result": {
+        "date": "2015-08-01",
+        "sleepTime": -1
+      }
+    }
+  ]
+}

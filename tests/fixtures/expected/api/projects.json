@@ -1,0 +1,276 @@
+{
+  "endpoint": "/projects",
+  "status": 200,
+  "body": [
+    {
+      "_id": "6b2ce969120fc7642c5db6ca",
+      "name": "冰血暴",
+      "createdTime": "2015-08-01T16:40:00.000Z",
+      "lastActiveTime": "2015-08-01T17:30:00.000Z",
+      "__v": 0,
+      "progress": 0,
+      "classes": [
+        "ENT"
+      ],
+      "tags": [
+        "tv",
+        "美剧"
+      ],
+      "id": "6b2ce969120fc7642c5db6ca",
+      "lastTasks": [
+        {
+          "_id": "6b2ce969120fc7642c5db6cc",
+          "name": "1",
+          "completeTime": "2015-08-01T17:30:00.000Z",
+          "projectId": "6b2ce969120fc7642c5db6ca",
+          "versionId": "6b2ce969120fc7642c5db6cb",
+          "createTime": "2015-08-01T16:40:00.000Z",
+          "lastActiveTime": "2015-08-01T17:30:00.000Z",
+          "__v": 0,
+          "marked": false,
+          "type": null,
+          "updateTime": null,
+          "progress": 100,
+          "tags": [
+            "tv",
+            "美剧"
+          ],
+          "parent": null,
+          "children": []
+        }
+      ],
+      "versions": [
+        {
+          "_id": "6b2ce969120fc7642c5db6cb",
+          "name": "第一季",
+          "lastActiveTime": "2015-08-01T17:30:00.000Z",
+          "createTime": "2015-08-01T16:40:00.000Z",
+          "projectId": "6b2ce969120fc7642c5db6ca",
+          "__v": 0,
+          "progress": -1
+        }
+      ],
+      "taskCount": 1,
+      "totalTime": 50
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6c0",
+      "name": "life-time-tracker",
+      "createdTime": "2015-08-01T06:33:00.000Z",
+      "lastActiveTime": "2015-08-01T06:38:00.000Z",
+      "__v": 0,
+      "progress": 0,
+      "classes": [
+        "WK"
+      ],
+      "tags": [
+        "编程",
+        "优化"
+      ],
+      "id": "6b2ce969120fc7642c5db6c0",
+      "lastTasks": [
+        {
+          "_id": "6b2ce969120fc7642c5db6c2",
+          "name": "未完成高亮优化",
+          "projectId": "6b2ce969120fc7642c5db6c0",
+          "versionId": "6b2ce969120fc7642c5db6c1",
+          "createTime": "2015-08-01T06:33:00.000Z",
+          "lastActiveTime": "2015-08-01T06:38:00.000Z",
+          "__v": 0,
+          "marked": false,
+          "type": null,
+          "updateTime": null,
+          "progress": 50,
+          "tags": [
+            "编程",
+            "优化"
+          ],
+          "parent": null,
+          "children": []
+        }
+      ],
+      "versions": [
+        {
+          "_id": "6b2ce969120fc7642c5db6c1",
+          "name": "0.1.11",
+          "lastActiveTime": "2015-08-01T06:38:00.000Z",
+          "createTime": "2015-08-01T06:33:00.000Z",
+          "projectId": "6b2ce969120fc7642c5db6c0",
+          "__v": 0,
+          "progress": -1
+        }
+      ],
+      "taskCount": 1,
+      "totalTime": 5
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6b8",
+      "name": "每天一个TED",
+      "createdTime": "2015-08-01T04:47:00.000Z",
+      "lastActiveTime": "2015-08-01T04:57:00.000Z",
+      "__v": 0,
+      "progress": 0,
+      "classes": [
+        "STU"
+      ],
+      "tags": [
+        "生物"
+      ],
+      "id": "6b2ce969120fc7642c5db6b8",
+      "lastTasks": [
+        {
+          "_id": "6b2ce969120fc7642c5db6ba",
+          "name": "走进蜜蜂生命中的最初21天",
+          "completeTime": "2015-08-01T04:57:00.000Z",
+          "projectId": "6b2ce969120fc7642c5db6b8",
+          "versionId": "6b2ce969120fc7642c5db6b9",
+          "createTime": "2015-08-01T04:47:00.000Z",
+          "lastActiveTime": "2015-08-01T04:57:00.000Z",
+          "__v": 0,
+          "marked": false,
+          "type": null,
+          "updateTime": null,
+          "progress": 100,
+          "tags": [
+            "生物"
+          ],
+          "parent": null,
+          "children": []
+        }
+      ],
+      "versions": [
+        {
+          "_id": "6b2ce969120fc7642c5db6b9",
+          "name": "Inbox",
+          "lastActiveTime": "2015-08-01T04:57:00.000Z",
+          "createTime": "2015-08-01T04:47:00.000Z",
+          "projectId": "6b2ce969120fc7642c5db6b8",
+          "__v": 0,
+          "progress": -1
+        }
+      ],
+      "taskCount": 1,
+      "totalTime": 10
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6b2",
+      "name": "Circle",
+      "createdTime": "2015-08-01T02:40:00.000Z",
+      "lastActiveTime": "2015-08-01T03:26:00.000Z",
+      "__v": 0,
+      "progress": 0,
+      "classes": [
+        "WK"
+      ],
+      "tags": [
+        "问题排查"
+      ],
+      "id": "6b2ce969120fc7642c5db6b2",
+      "lastTasks": [
+        {
+          "_id": "6b2ce969120fc7642c5db6b4",
+          "name": "排查无法上传文档的问题",
+          "projectId": "6b2ce969120fc7642c5db6b2",
+          "versionId": "6b2ce969120fc7642c5db6b3",
+          "createTime": "2015-08-01T02:40:00.000Z",
+          "lastActiveTime": "2015-08-01T03:26:00.000Z",
+          "__v": 1,
+          "marked": false,
+          "type": null,
+          "updateTime": null,
+          "progress": -1,
+          "tags": [
+            "问题排查"
+          ],
+          "parent": null,
+          "children": [
+            "6b2ce969120fc7642c5db6b5"
+          ]
+        },
+        {
+          "_id": "6b2ce969120fc7642c5db6b5",
+          "name": "子任务A",
+          "completeTime": "2015-08-01T03:26:00.000Z",
+          "projectId": "6b2ce969120fc7642c5db6b2",
+          "versionId": "6b2ce969120fc7642c5db6b3",
+          "createTime": "2015-08-01T02:40:00.000Z",
+          "lastActiveTime": "2015-08-01T03:26:00.000Z",
+          "__v": 0,
+          "marked": false,
+          "type": null,
+          "updateTime": null,
+          "progress": 100,
+          "tags": [
+            "问题排查"
+          ],
+          "parent": "6b2ce969120fc7642c5db6b4",
+          "children": []
+        }
+      ],
+      "versions": [
+        {
+          "_id": "6b2ce969120fc7642c5db6b3",
+          "name": "0.1.0",
+          "lastActiveTime": "2015-08-01T03:26:00.000Z",
+          "createTime": "2015-08-01T02:40:00.000Z",
+          "projectId": "6b2ce969120fc7642c5db6b2",
+          "__v": 0,
+          "progress": -1
+        }
+      ],
+      "taskCount": 2,
+      "totalTime": 46
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6ad",
+      "name": "SuperAI",
+      "createdTime": "2015-08-01T02:01:00.000Z",
+      "lastActiveTime": "2015-08-01T02:40:00.000Z",
+      "__v": 0,
+      "progress": 0,
+      "classes": [
+        "WK"
+      ],
+      "tags": [
+        "文档"
+      ],
+      "id": "6b2ce969120fc7642c5db6ad",
+      "lastTasks": [
+        {
+          "_id": "6b2ce969120fc7642c5db6af",
+          "name": "编写API文档",
+          "attributes": {
+            "link": "http://example.com/doc"
+          },
+          "projectId": "6b2ce969120fc7642c5db6ad",
+          "versionId": "6b2ce969120fc7642c5db6ae",
+          "createTime": "2015-08-01T02:01:00.000Z",
+          "lastActiveTime": "2015-08-01T02:40:00.000Z",
+          "__v": 0,
+          "marked": false,
+          "type": null,
+          "updateTime": null,
+          "progress": 30,
+          "tags": [
+            "文档"
+          ],
+          "parent": null,
+          "children": []
+        }
+      ],
+      "versions": [
+        {
+          "_id": "6b2ce969120fc7642c5db6ae",
+          "name": "Inbox",
+          "lastActiveTime": "2015-08-01T02:40:00.000Z",
+          "createTime": "2015-08-01T02:01:00.000Z",
+          "projectId": "6b2ce969120fc7642c5db6ad",
+          "__v": 0,
+          "progress": -1
+        }
+      ],
+      "taskCount": 1,
+      "totalTime": 39
+    }
+  ]
+}

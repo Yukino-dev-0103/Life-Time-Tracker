@@ -1,0 +1,26 @@
+[
+  {
+    "_id": "SPR",
+    "name": "运动",
+    "color": "#10b981",
+    "icon": "fa-bicycle"
+  },
+  {
+    "_id": "WK",
+    "name": "工作",
+    "color": "#6366f1",
+    "icon": "fa-briefcase"
+  },
+  {
+    "_id": "NT",
+    "name": "琐事",
+    "color": "#64748b",
+    "icon": "fa-coffee"
+  },
+  {
+    "_id": "BRK",
+    "name": "休息",
+    "color": "#f59e0b",
+    "icon": "fa-bed"
+  }
+]

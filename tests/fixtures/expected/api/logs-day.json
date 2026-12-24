@@ -1,0 +1,657 @@
+{
+  "endpoint": "/logs?start=2015-08-01&end=2015-08-01",
+  "status": 200,
+  "body": [
+    {
+      "_id": "6b2ce968120fc7642c5db6a7",
+      "date": "2015-08-01T00:00:00.000Z",
+      "content": " ",
+      "version": {
+        "_id": "6b2ce968120fc7642c5db6a6",
+        "name": "Inbox",
+        "lastActiveTime": "2015-08-01T17:30:00.000Z",
+        "createTime": "2015-07-31T23:30:00.000Z",
+        "projectId": null,
+        "__v": 0,
+        "progress": -1
+      },
+      "origin": "7:30 `wake`",
+      "start": "2015-07-31T23:30:00.000Z",
+      "len": 0,
+      "end": "2015-07-31T23:30:00.000Z",
+      "project": null,
+      "__v": 0,
+      "task": null,
+      "estimateEnd": null,
+      "estimateStart": null,
+      "estimatedTime": null,
+      "progress": {
+        "subTask": null,
+        "task": null,
+        "version": null,
+        "project": null
+      },
+      "peoples": [],
+      "signs": [
+        "wake",
+        "wake"
+      ],
+      "tags": null,
+      "classes": [],
+      "type": 1
+    },
+    {
+      "_id": "6b2ce968120fc7642c5db6a9",
+      "date": "2015-08-01T00:00:00.000Z",
+      "content": "  ",
+      "version": {
+        "_id": "6b2ce968120fc7642c5db6a6",
+        "name": "Inbox",
+        "lastActiveTime": "2015-08-01T17:30:00.000Z",
+        "createTime": "2015-07-31T23:30:00.000Z",
+        "projectId": null,
+        "__v": 0,
+        "progress": -1
+      },
+      "origin": "8:45~9:06 {NT}[修身]",
+      "start": "2015-08-01T00:45:00.000Z",
+      "end": "2015-08-01T01:06:00.000Z",
+      "len": 21,
+      "project": null,
+      "__v": 0,
+      "task": null,
+      "estimateEnd": null,
+      "estimateStart": null,
+      "estimatedTime": null,
+      "progress": {
+        "subTask": null,
+        "task": null,
+        "version": null,
+        "project": null
+      },
+      "peoples": [],
+      "signs": [],
+      "tags": [
+        "修身"
+      ],
+      "classes": [
+        "NT"
+      ],
+      "type": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6ab",
+      "date": "2015-08-01T00:00:00.000Z",
+      "content": "  ",
+      "version": {
+        "_id": "6b2ce968120fc7642c5db6a6",
+        "name": "Inbox",
+        "lastActiveTime": "2015-08-01T17:30:00.000Z",
+        "createTime": "2015-07-31T23:30:00.000Z",
+        "projectId": null,
+        "__v": 0,
+        "progress": -1
+      },
+      "origin": "9:06~9:27 {NT}[交通]",
+      "start": "2015-08-01T01:06:00.000Z",
+      "end": "2015-08-01T01:27:00.000Z",
+      "len": 21,
+      "project": null,
+      "__v": 0,
+      "task": null,
+      "estimateEnd": null,
+      "estimateStart": null,
+      "estimatedTime": null,
+      "progress": {
+        "subTask": null,
+        "task": null,
+        "version": null,
+        "project": null
+      },
+      "peoples": [],
+      "signs": [],
+      "tags": [
+        "交通"
+      ],
+      "classes": [
+        "NT"
+      ],
+      "type": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6b0",
+      "date": "2015-08-01T00:00:00.000Z",
+      "content": "   编写接口文档的注释",
+      "task": {
+        "_id": "6b2ce969120fc7642c5db6af",
+        "name": "编写API文档",
+        "attributes": {
+          "link": "http://example.com/doc"
+        },
+        "projectId": "6b2ce969120fc7642c5db6ad",
+        "versionId": "6b2ce969120fc7642c5db6ae",
+        "createTime": "2015-08-01T02:01:00.000Z",
+        "lastActiveTime": "2015-08-01T02:40:00.000Z",
+        "__v": 0,
+        "marked": false,
+        "type": null,
+        "updateTime": null,
+        "progress": 30,
+        "tags": [
+          "文档"
+        ],
+        "parent": null,
+        "children": []
+      },
+      "version": {
+        "_id": "6b2ce969120fc7642c5db6ae",
+        "name": "Inbox",
+        "lastActiveTime": "2015-08-01T02:40:00.000Z",
+        "createTime": "2015-08-01T02:01:00.000Z",
+        "projectId": "6b2ce969120fc7642c5db6ad",
+        "__v": 0,
+        "progress": -1
+      },
+      "origin": "10:01~10:40 {WK}[文档]<SuperAI>(编写API文档:pg=30 link=\"http://example.com/doc\") 编写接口文档的注释",
+      "start": "2015-08-01T02:01:00.000Z",
+      "end": "2015-08-01T02:40:00.000Z",
+      "len": 39,
+      "project": {
+        "_id": "6b2ce969120fc7642c5db6ad",
+        "name": "SuperAI",
+        "createdTime": "2015-08-01T02:01:00.000Z",
+        "lastActiveTime": "2015-08-01T02:40:00.000Z",
+        "__v": 0,
+        "progress": 0,
+        "classes": [
+          "WK"
+        ],
+        "tags": [
+          "文档"
+        ]
+      },
+      "__v": 0,
+      "estimateEnd": null,
+      "estimateStart": null,
+      "estimatedTime": null,
+      "progress": {
+        "subTask": null,
+        "task": 30,
+        "version": null,
+        "project": null
+      },
+      "peoples": [],
+      "signs": [],
+      "tags": [
+        "文档"
+      ],
+      "classes": [
+        "WK"
+      ],
+      "type": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6b6",
+      "date": "2015-08-01T00:00:00.000Z",
+      "content": "    可能是Content-type问题",
+      "task": {
+        "_id": "6b2ce969120fc7642c5db6b5",
+        "name": "子任务A",
+        "completeTime": "2015-08-01T03:26:00.000Z",
+        "projectId": "6b2ce969120fc7642c5db6b2",
+        "versionId": "6b2ce969120fc7642c5db6b3",
+        "createTime": "2015-08-01T02:40:00.000Z",
+        "lastActiveTime": "2015-08-01T03:26:00.000Z",
+        "__v": 0,
+        "marked": false,
+        "type": null,
+        "updateTime": null,
+        "progress": 100,
+        "tags": [
+          "问题排查"
+        ],
+        "parent": {
+          "_id": "6b2ce969120fc7642c5db6b4",
+          "name": "排查无法上传文档的问题",
+          "projectId": "6b2ce969120fc7642c5db6b2",
+          "versionId": "6b2ce969120fc7642c5db6b3",
+          "createTime": "2015-08-01T02:40:00.000Z",
+          "lastActiveTime": "2015-08-01T03:26:00.000Z",
+          "__v": 1,
+          "marked": false,
+          "type": null,
+          "updateTime": null,
+          "progress": -1,
+          "tags": [
+            "问题排查"
+          ],
+          "parent": null,
+          "children": [
+            "6b2ce969120fc7642c5db6b5"
+          ]
+        },
+        "children": []
+      },
+      "version": {
+        "_id": "6b2ce969120fc7642c5db6b3",
+        "name": "0.1.0",
+        "lastActiveTime": "2015-08-01T03:26:00.000Z",
+        "createTime": "2015-08-01T02:40:00.000Z",
+        "projectId": "6b2ce969120fc7642c5db6b2",
+        "__v": 0,
+        "progress": -1
+      },
+      "origin": "10:40~11:26 {WK}[问题排查]<Circle>$0.1.0$(排查无法上传文档的问题)#子任务A# `off` 可能是Content-type问题",
+      "start": "2015-08-01T02:40:00.000Z",
+      "end": "2015-08-01T03:26:00.000Z",
+      "len": 46,
+      "project": {
+        "_id": "6b2ce969120fc7642c5db6b2",
+        "name": "Circle",
+        "createdTime": "2015-08-01T02:40:00.000Z",
+        "lastActiveTime": "2015-08-01T03:26:00.000Z",
+        "__v": 0,
+        "progress": 0,
+        "classes": [
+          "WK"
+        ],
+        "tags": [
+          "问题排查"
+        ]
+      },
+      "__v": 0,
+      "estimateEnd": null,
+      "estimateStart": null,
+      "estimatedTime": null,
+      "progress": {
+        "subTask": 100,
+        "task": null,
+        "version": null,
+        "project": null
+      },
+      "peoples": [],
+      "signs": [
+        "off"
+      ],
+      "tags": [
+        "问题排查"
+      ],
+      "classes": [
+        "WK"
+      ],
+      "type": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6bb",
+      "date": "2015-08-01T00:00:00.000Z",
+      "content": "  ",
+      "task": {
+        "_id": "6b2ce969120fc7642c5db6ba",
+        "name": "走进蜜蜂生命中的最初21天",
+        "completeTime": "2015-08-01T04:57:00.000Z",
+        "projectId": "6b2ce969120fc7642c5db6b8",
+        "versionId": "6b2ce969120fc7642c5db6b9",
+        "createTime": "2015-08-01T04:47:00.000Z",
+        "lastActiveTime": "2015-08-01T04:57:00.000Z",
+        "__v": 0,
+        "marked": false,
+        "type": null,
+        "updateTime": null,
+        "progress": 100,
+        "tags": [
+          "生物"
+        ],
+        "parent": null,
+        "children": []
+      },
+      "version": {
+        "_id": "6b2ce969120fc7642c5db6b9",
+        "name": "Inbox",
+        "lastActiveTime": "2015-08-01T04:57:00.000Z",
+        "createTime": "2015-08-01T04:47:00.000Z",
+        "projectId": "6b2ce969120fc7642c5db6b8",
+        "__v": 0,
+        "progress": -1
+      },
+      "origin": "12:47~12:57 {STU}[生物]<每天一个TED>(走进蜜蜂生命中的最初21天)",
+      "start": "2015-08-01T04:47:00.000Z",
+      "end": "2015-08-01T04:57:00.000Z",
+      "len": 10,
+      "project": {
+        "_id": "6b2ce969120fc7642c5db6b8",
+        "name": "每天一个TED",
+        "createdTime": "2015-08-01T04:47:00.000Z",
+        "lastActiveTime": "2015-08-01T04:57:00.000Z",
+        "__v": 0,
+        "progress": 0,
+        "classes": [
+          "STU"
+        ],
+        "tags": [
+          "生物"
+        ]
+      },
+      "__v": 0,
+      "estimateEnd": null,
+      "estimateStart": null,
+      "estimatedTime": null,
+      "progress": {
+        "subTask": null,
+        "task": 100,
+        "version": null,
+        "project": null
+      },
+      "peoples": [],
+      "signs": [],
+      "tags": [
+        "生物"
+      ],
+      "classes": [
+        "STU"
+      ],
+      "type": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6bd",
+      "date": "2015-08-01T00:00:00.000Z",
+      "content": "   ",
+      "version": {
+        "_id": "6b2ce968120fc7642c5db6a6",
+        "name": "Inbox",
+        "lastActiveTime": "2015-08-01T17:30:00.000Z",
+        "createTime": "2015-07-31T23:30:00.000Z",
+        "projectId": null,
+        "__v": 0,
+        "progress": -1
+      },
+      "origin": "13:17~13:39 {BRK}[午休] !(30)",
+      "start": "2015-08-01T05:17:00.000Z",
+      "end": "2015-08-01T05:39:00.000Z",
+      "len": 22,
+      "project": null,
+      "__v": 0,
+      "task": null,
+      "estimateEnd": null,
+      "estimateStart": null,
+      "estimatedTime": 30,
+      "progress": {
+        "subTask": null,
+        "task": null,
+        "version": null,
+        "project": null
+      },
+      "peoples": [],
+      "signs": [],
+      "tags": [
+        "午休"
+      ],
+      "classes": [
+        "BRK"
+      ],
+      "type": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6c3",
+      "date": "2015-08-01T00:00:00.000Z",
+      "content": "   当修改的时候一并进行移动",
+      "task": {
+        "_id": "6b2ce969120fc7642c5db6c2",
+        "name": "未完成高亮优化",
+        "projectId": "6b2ce969120fc7642c5db6c0",
+        "versionId": "6b2ce969120fc7642c5db6c1",
+        "createTime": "2015-08-01T06:33:00.000Z",
+        "lastActiveTime": "2015-08-01T06:38:00.000Z",
+        "__v": 0,
+        "marked": false,
+        "type": null,
+        "updateTime": null,
+        "progress": 50,
+        "tags": [
+          "编程",
+          "优化"
+        ],
+        "parent": null,
+        "children": []
+      },
+      "version": {
+        "_id": "6b2ce969120fc7642c5db6c1",
+        "name": "0.1.11",
+        "lastActiveTime": "2015-08-01T06:38:00.000Z",
+        "createTime": "2015-08-01T06:33:00.000Z",
+        "projectId": "6b2ce969120fc7642c5db6c0",
+        "__v": 0,
+        "progress": -1
+      },
+      "origin": "14:33~14:38 {WK}[编程,优化]<life-time-tracker>$0.1.11$(未完成高亮优化:pg=50) 当修改的时候一并进行移动",
+      "start": "2015-08-01T06:33:00.000Z",
+      "end": "2015-08-01T06:38:00.000Z",
+      "len": 5,
+      "project": {
+        "_id": "6b2ce969120fc7642c5db6c0",
+        "name": "life-time-tracker",
+        "createdTime": "2015-08-01T06:33:00.000Z",
+        "lastActiveTime": "2015-08-01T06:38:00.000Z",
+        "__v": 0,
+        "progress": 0,
+        "classes": [
+          "WK"
+        ],
+        "tags": [
+          "编程",
+          "优化"
+        ]
+      },
+      "__v": 0,
+      "estimateEnd": null,
+      "estimateStart": null,
+      "estimatedTime": null,
+      "progress": {
+        "subTask": null,
+        "task": 50,
+        "version": null,
+        "project": null
+      },
+      "peoples": [],
+      "signs": [],
+      "tags": [
+        "编程",
+        "优化"
+      ],
+      "classes": [
+        "WK"
+      ],
+      "type": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6c5",
+      "date": "2015-08-01T00:00:00.000Z",
+      "content": "   和@(Alice)聊天",
+      "version": {
+        "_id": "6b2ce968120fc7642c5db6a6",
+        "name": "Inbox",
+        "lastActiveTime": "2015-08-01T17:30:00.000Z",
+        "createTime": "2015-07-31T23:30:00.000Z",
+        "projectId": null,
+        "__v": 0,
+        "progress": -1
+      },
+      "origin": "17:04~17:18 {SPR}[散步] 和@(Alice)聊天",
+      "start": "2015-08-01T09:04:00.000Z",
+      "end": "2015-08-01T09:18:00.000Z",
+      "len": 14,
+      "project": null,
+      "__v": 0,
+      "task": null,
+      "estimateEnd": null,
+      "estimateStart": null,
+      "estimatedTime": null,
+      "progress": {
+        "subTask": null,
+        "task": null,
+        "version": null,
+        "project": null
+      },
+      "peoples": [
+        "Alice"
+      ],
+      "signs": [],
+      "tags": [
+        "散步"
+      ],
+      "classes": [
+        "SPR"
+      ],
+      "type": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6c7",
+      "date": "2015-08-01T00:00:00.000Z",
+      "content": "  ",
+      "version": {
+        "_id": "6b2ce968120fc7642c5db6a6",
+        "name": "Inbox",
+        "lastActiveTime": "2015-08-01T17:30:00.000Z",
+        "createTime": "2015-07-31T23:30:00.000Z",
+        "projectId": null,
+        "__v": 0,
+        "progress": -1
+      },
+      "origin": "23:35~00:28 {BRK}[听音乐]",
+      "start": "2015-08-01T15:35:00.000Z",
+      "end": "2015-08-01T16:28:00.000Z",
+      "len": 53,
+      "project": null,
+      "__v": 0,
+      "task": null,
+      "estimateEnd": null,
+      "estimateStart": null,
+      "estimatedTime": null,
+      "progress": {
+        "subTask": null,
+        "task": null,
+        "version": null,
+        "project": null
+      },
+      "peoples": [],
+      "signs": [],
+      "tags": [
+        "听音乐"
+      ],
+      "classes": [
+        "BRK"
+      ],
+      "type": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6cd",
+      "date": "2015-08-01T00:00:00.000Z",
+      "content": "   看剧",
+      "task": {
+        "_id": "6b2ce969120fc7642c5db6cc",
+        "name": "1",
+        "completeTime": "2015-08-01T17:30:00.000Z",
+        "projectId": "6b2ce969120fc7642c5db6ca",
+        "versionId": "6b2ce969120fc7642c5db6cb",
+        "createTime": "2015-08-01T16:40:00.000Z",
+        "lastActiveTime": "2015-08-01T17:30:00.000Z",
+        "__v": 0,
+        "marked": false,
+        "type": null,
+        "updateTime": null,
+        "progress": 100,
+        "tags": [
+          "tv",
+          "美剧"
+        ],
+        "parent": null,
+        "children": []
+      },
+      "version": {
+        "_id": "6b2ce969120fc7642c5db6cb",
+        "name": "第一季",
+        "lastActiveTime": "2015-08-01T17:30:00.000Z",
+        "createTime": "2015-08-01T16:40:00.000Z",
+        "projectId": "6b2ce969120fc7642c5db6ca",
+        "__v": 0,
+        "progress": -1
+      },
+      "origin": "00:40~1:30 {ENT}[tv,美剧]<冰血暴>$第一季$(1) 看剧",
+      "start": "2015-08-01T16:40:00.000Z",
+      "end": "2015-08-01T17:30:00.000Z",
+      "len": 50,
+      "project": {
+        "_id": "6b2ce969120fc7642c5db6ca",
+        "name": "冰血暴",
+        "createdTime": "2015-08-01T16:40:00.000Z",
+        "lastActiveTime": "2015-08-01T17:30:00.000Z",
+        "__v": 0,
+        "progress": 0,
+        "classes": [
+          "ENT"
+        ],
+        "tags": [
+          "tv",
+          "美剧"
+        ]
+      },
+      "__v": 0,
+      "estimateEnd": null,
+      "estimateStart": null,
+      "estimatedTime": null,
+      "progress": {
+        "subTask": null,
+        "task": 100,
+        "version": null,
+        "project": null
+      },
+      "peoples": [],
+      "signs": [],
+      "tags": [
+        "tv",
+        "美剧"
+      ],
+      "classes": [
+        "ENT"
+      ],
+      "type": 0
+    },
+    {
+      "_id": "6b2ce969120fc7642c5db6ce",
+      "date": "2015-08-01T00:00:00.000Z",
+      "content": " ",
+      "version": {
+        "_id": "6b2ce968120fc7642c5db6a6",
+        "name": "Inbox",
+        "lastActiveTime": "2015-08-01T17:30:00.000Z",
+        "createTime": "2015-07-31T23:30:00.000Z",
+        "projectId": null,
+        "__v": 0,
+        "progress": -1
+      },
+      "origin": "1:30 `sleep`",
+      "start": "2015-08-01T17:30:00.000Z",
+      "len": 0,
+      "end": "2015-08-01T17:30:00.000Z",
+      "project": null,
+      "__v": 0,
+      "task": null,
+      "estimateEnd": null,
+      "estimateStart": null,
+      "estimatedTime": null,
+      "progress": {
+        "subTask": null,
+        "task": null,
+        "version": null,
+        "project": null
+      },
+      "peoples": [],
+      "signs": [
+        "sleep",
+        "sleep"
+      ],
+      "tags": null,
+      "classes": [],
+      "type": 2
+    }
+  ]
+}

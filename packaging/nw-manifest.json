@@ -1,0 +1,18 @@
+{
+  "name": "life-time-tracker",
+  "productName": "Life Time Tracker",
+  "version": "0.1.17",
+  "main": "dist/index.html",
+  "node-main": "backend/entry.js",
+  "window": {
+    "title": "Life Time Tracker",
+    "icon": "app.ico",
+    "toolbar": false,
+    "frame": false,
+    "width": 1280,
+    "height": 800,
+    "min_width": 1180,
+    "min_height": 700,
+    "position": "center"
+  }
+}

@@ -81,3 +81,13 @@ build/
 main.all.css
 main.js
 vendors.js
+# new frontend build output
+frontend/dist/
+
+frontend/node_modules/
+
+# tracker local config
+packages/tracker/conf/userSettings.json
+packages/tracker/conf/token.json
+
+packages/tracker/node_modules/

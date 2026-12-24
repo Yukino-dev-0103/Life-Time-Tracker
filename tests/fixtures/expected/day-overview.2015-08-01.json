@@ -1,0 +1,245 @@
+{
+  "date": "2015-08-01",
+  "trackedTime": 281,
+  "wakeMoment": "2015-08-01 07:30",
+  "sleepMoment": "2015-08-02 01:30",
+  "activeTime": 1080,
+  "unTrackedTime": 799,
+  "sleepTime": -1,
+  "classTime": [
+    {
+      "label": "WK",
+      "id": "WK",
+      "count": 90
+    },
+    {
+      "label": "NT",
+      "id": "NT",
+      "count": 42
+    },
+    {
+      "label": "BRK",
+      "id": "BRK",
+      "count": 75
+    },
+    {
+      "label": "STU",
+      "id": "STU",
+      "count": 10
+    },
+    {
+      "label": "SPR",
+      "id": "SPR",
+      "count": 14
+    },
+    {
+      "label": "ENT",
+      "id": "ENT",
+      "count": 50
+    }
+  ],
+  "tagTime": [
+    {
+      "label": "修身",
+      "count": 21
+    },
+    {
+      "label": "交通",
+      "count": 21
+    },
+    {
+      "label": "文档",
+      "count": 39
+    },
+    {
+      "label": "问题排查",
+      "count": 46
+    },
+    {
+      "label": "生物",
+      "count": 10
+    },
+    {
+      "label": "午休",
+      "count": 22
+    },
+    {
+      "label": "编程",
+      "count": 5
+    },
+    {
+      "label": "优化",
+      "count": 5
+    },
+    {
+      "label": "散步",
+      "count": 14
+    },
+    {
+      "label": "听音乐",
+      "count": 53
+    },
+    {
+      "label": "tv",
+      "count": 50
+    },
+    {
+      "label": "美剧",
+      "count": 50
+    }
+  ],
+  "projectTime": [
+    {
+      "label": "SuperAI",
+      "count": 39
+    },
+    {
+      "label": "Circle",
+      "count": 46
+    },
+    {
+      "label": "每天一个TED",
+      "count": 10
+    },
+    {
+      "label": "life-time-tracker",
+      "count": 5
+    },
+    {
+      "label": "冰血暴",
+      "count": 50
+    }
+  ],
+  "classes": [
+    {
+      "id": "WK",
+      "name": "WK",
+      "time": 90,
+      "frequence": 3
+    },
+    {
+      "id": "NT",
+      "name": "NT",
+      "time": 42,
+      "frequence": 2
+    },
+    {
+      "id": "BRK",
+      "name": "BRK",
+      "time": 75,
+      "frequence": 2
+    },
+    {
+      "id": "STU",
+      "name": "STU",
+      "time": 10,
+      "frequence": 1
+    },
+    {
+      "id": "SPR",
+      "name": "SPR",
+      "time": 14,
+      "frequence": 1
+    },
+    {
+      "id": "ENT",
+      "name": "ENT",
+      "time": 50,
+      "frequence": 1
+    }
+  ],
+  "tags": [
+    {
+      "name": "修身",
+      "time": 21,
+      "frequence": 1
+    },
+    {
+      "name": "交通",
+      "time": 21,
+      "frequence": 1
+    },
+    {
+      "name": "文档",
+      "time": 39,
+      "frequence": 1
+    },
+    {
+      "name": "问题排查",
+      "time": 46,
+      "frequence": 1
+    },
+    {
+      "name": "生物",
+      "time": 10,
+      "frequence": 1
+    },
+    {
+      "name": "午休",
+      "time": 22,
+      "frequence": 1
+    },
+    {
+      "name": "编程",
+      "time": 5,
+      "frequence": 1
+    },
+    {
+      "name": "优化",
+      "time": 5,
+      "frequence": 1
+    },
+    {
+      "name": "散步",
+      "time": 14,
+      "frequence": 1
+    },
+    {
+      "name": "听音乐",
+      "time": 53,
+      "frequence": 1
+    },
+    {
+      "name": "tv",
+      "time": 50,
+      "frequence": 1
+    },
+    {
+      "name": "美剧",
+      "time": 50,
+      "frequence": 1
+    }
+  ],
+  "projects": [
+    {
+      "name": "SuperAI",
+      "attributes": {},
+      "origin": "SuperAI",
+      "frequence": 1
+    },
+    {
+      "name": "Circle",
+      "attributes": {},
+      "origin": "Circle",
+      "frequence": 1
+    },
+    {
+      "name": "每天一个TED",
+      "attributes": {},
+      "origin": "每天一个TED",
+      "frequence": 1
+    },
+    {
+      "name": "life-time-tracker",
+      "attributes": {},
+      "origin": "life-time-tracker",
+      "frequence": 1
+    },
+    {
+      "name": "冰血暴",
+      "attributes": {},
+      "origin": "冰血暴",
+      "frequence": 1
+    }
+  ]
+}

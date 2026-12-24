@@ -1,0 +1,28 @@
+{
+  "endpoint": "/goals",
+  "status": 200,
+  "body": [
+    {
+      "_id": "6b2ce97f120fc7642c5db6d0",
+      "name": "Reading 30 min / day",
+      "estimatedTime": 30,
+      "granularity": "day",
+      "start": "2015-08-01T00:00:00.000Z",
+      "end": "2015-08-31T00:00:00.000Z",
+      "__v": 0,
+      "filter": "{}",
+      "halt": false
+    },
+    {
+      "_id": "6b2ce97f120fc7642c5db6d1",
+      "name": "Exercise 5h / week",
+      "estimatedTime": 300,
+      "granularity": "week",
+      "start": "2015-08-01T00:00:00.000Z",
+      "end": "2015-08-31T00:00:00.000Z",
+      "__v": 0,
+      "filter": "{}",
+      "halt": false
+    }
+  ]
+}

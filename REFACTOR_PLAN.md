@@ -1,0 +1,293 @@
+# Life Time Tracker 现代化重构计划
+
+> 目标：把项目从 2015 年的技术栈迁移到当前主流版本，让后续开发、构建、发布和维护都可持续。
+>
+> 决策：
+> - 范围：**第三档（前端全面重写）+ 第一档（构建/运行时升级）+ 第二档核心（后端依赖升级，API 契约不变）**
+> - **不做代码签名证书**（自用/小范围分发，接受 SmartScreen 首次运行提示）
+> - 保持日志文件格式与 REST API 契约不变，优先保证数据兼容
+
+---
+
+## 文档更新约定
+
+> **每完成一个目标需求后，必须更新本文档：**
+> 1. 已完成任务自动勾选为对号：使用 `- [✓]`（不要使用可能显示为错号的 `[x]`）；未完成任务保持 `- [ ]`；
+> 2. 在下方“进度记录”中追加一条记录；
+> 3. 明确说明 **已完成哪些部分**（涉及文件、实现要点、验证方式）；
+> 4. 明确列出 **仍存在的问题**（未解决的 bug、未覆盖的页面/接口、技术债、环境依赖）；
+> 5. 给出 **下一步建议**（推荐的下一个目标、注意事项、需要用户决策的事项）。
+
+### 进度记录
+
+| 日期 | 目标/需求 | 已完成 | 剩余问题 | 下一步建议 |
+|---|---|---|---|---|
+| 2026-12-24 | 制定重构计划 | 创建本计划文档，明确三档重构范围、目标技术栈、阶段任务与风险 | 尚未开始阶段 0；项目仍无自动化测试；构建在 Node 24 下不可用 | 从阶段 0 开始：准备脱敏测试数据，为日志解析与统计接口补基线测试 |
+| 2026-12-24 | 阶段 0（第一批）：基线安全网 | - 新增 `tests/` 与 `npm test`（`node --test`，12 个用例全部通过）：`helper.getLogs` 解析基线快照、`logFileHelper` 读写、`scanner` 扫描、`day.overview` 日统计快照<br>- 新增脱敏日志 fixture、解析/统计 expected 快照、`tests/fixtures/seed/lifeTimeTracker/` 13 个集合种子数据<br>- 修复 `tracker/logFileHelper.js`：写文件月/日补零与读取一致、`~` 展开为 home、统一读写路径解析（相对路径基于 `process.cwd()`）<br>- 对齐 `conf/config.js` 的 `server` 为 `http://localhost:24763`<br>- 新增 `docs/api-contract.md`（接口契约清单）与 `docs/baseline-known-issues.md`（已知问题清单，含已修复项） | - 当前环境没有 MongoDB，且外部下载源（fastdl.mongodb.org）不可达，`node node_modules/tracker/ltt.js server` 因连接失败退出：真实环境启动、接口响应快照录制、14 页面走通与截图对照均未完成<br>- `importer.js` 导入逻辑缺少测试（依赖 MongoDB）<br>- ESLint + Prettier + TypeScript 配置尚未初始化<br>- 配置仍位于 `node_modules/tracker/conf`（未移出忽略目录）；`server.js` 开发代理仍写死 3333<br>- 解析基线中 `wake`/`sleep` 的 `signs` 重复（`["wake","wake"]`），待确认是否预期行为 | - 先在 Windows 安装 MongoDB 3.6/4.x（本地安装包或可用镜像）并启动 `mongod`，再启动 tracker server，导入 seed 数据补录 `/appInfo`、`/logs`、`/stats` 等接口快照并走通 14 个页面<br>- 补 `importer` 集成测试<br>- 与阶段 1 的 Vite 脚手架一起初始化 ESLint/Prettier/TypeScript，并确认基线测试是否迁移到 Vitest |
+| 2026-12-24 | 阶段 0（第二批，收尾）：MongoDB 可用后的真实环境与完整基线 | - MongoDB 4.4 已在本机运行（127.0.0.1:27017）；新增仓库级预加载脚本 `scripts/node24-mongo-compat.js`，解决旧 mongodb 驱动 `_callHandler` 与 Express `fresh` 在 Node 24 下的兼容问题（不改第三方源码），`npm run server` 可启动真实 tracker 服务于 24763<br>- 通过 `POST /importLogContent` 导入脱敏日志：12 日志 / 5 项目 / 6 任务 / 6 分类 / 12 标签 / 1 人员，另创建 2 个目标、2 个情绪、1 组情绪记录<br>- 新增 `tests/importer.test.js` 集成测试（独立 `lifeTimeTracker_test` 库，用后清理，MongoDB 不可用时自动 skip）；`npm test` 共 14 用例：13 pass + 1 skip（API 快照默认 skip）<br>- 新增 `scripts/record-api-snapshots.js`，录制 27 个接口响应快照到 `tests/fixtures/expected/api/`；`LTT_API_SNAPSHOT=1 node --test tests/api-snapshot.test.js` 通过<br>- 新增 `scripts/capture-baseline-pages.js`，用 Edge headless 采集 14 个页面截图与控制台错误到 `docs/baseline-screenshots/`；新增 `docs/baseline-pages.md` 页面基线记录<br>- 新增 `.prettierrc.json`、`.prettierignore`、`eslint.config.mjs`、`tsconfig.json`；`npx eslint@9 tests scripts` 0 errors / 8 warnings<br>- 更新 `docs/api-contract.md`、`docs/baseline-known-issues.md`、`tests/README.md` 与 `package.json` scripts（`server`、`snapshots:api`、`screenshots:baseline`） | - 基线发现但未修复的 bug（已记入 `docs/baseline-known-issues.md`）：`achieveGoal` 在 `goal.filter` 缺失时进程崩溃；`/tasks`（无 status）与 `/tasks?list=true` 500；`/wakeAndSleep` 500；`/checkSyncStatus` 500；报告总览 Radar 图 `labels` 异常导致空白；`favicon.ico` 404<br>- Node 24 下仍依赖 `scripts/node24-mongo-compat.js` shim，阶段 2 升级依赖后删除<br>- ESLint/Prettier/TypeScript 仅创建配置，未安装到项目 devDependencies（`npm install` 会移除 `ltt-sdk`/`ltt-nw` 等并变更 97 个旧包，待阶段 1/2 工作区整理后再安装验证）<br>- 配置仍位于 `node_modules/tracker/conf`（未移出忽略目录）；`server.js` 开发代理仍写死 3333<br>- `wake`/`sleep` 的 `signs` 重复（`["wake","wake"]`）仍未确认是否预期<br>- 一键导入测试数据尚未脚本化（目前依赖已导入的本地库；重导需手工调用 `/importLogContent` 或导入 seed JSON） | - 进入阶段 1：搭建 Vite + React 19 + TS 脚手架与 NW.js 适配层；先把新前端代码放到独立目录/workspace，避免在当前旧依赖树上直接 `npm install`<br>- 阶段 2 升级 Mongoose/Express 时优先用 27 个 API 快照做回归，并修复上述 500 接口<br>- 可选：补 `scripts/seed-local-data.js` 一键初始化本地测试库，并确认是否将基线测试迁移到 Vitest |
+| 2026-12-24 | 阶段 1（第一批）：新前端脚手架 + NW.js 适配层 + Windows 打包 | - 新增独立 `frontend/` 工程（独立 `package.json`/`node_modules`，避免重写旧依赖树）：React 19 + TypeScript + Vite 8 + React Router 7 + TanStack Query + Zustand；`npm run web:build`（`tsc --noEmit && vite build`）通过<br>- 新前端骨架：HashRouter、侧边导航、顶栏、14 个路由；Dashboard 已通过 `/appInfo` `/settings` `/classes` 展示真实数据（5 项目/6 任务/12 日志），其余页面为占位；Vite dev 代理 `/api` 验证通过（`npm run web:dev`，5173 端口）<br>- `frontend/src/platform/nw.ts` NW.js 适配层：窗口最小化/关闭/全屏、外链、全局快捷键、菜单（`createMacBuiltin` 仅在 darwin 调用）、内嵌后端 start/stop 桥接；API 基地址自动适配 dev/NW/同源<br>- NW.js 版本策略确定为 v0.123.0 win-x64（缓存 `cache/nwjs/`）；修改 `gulpfile.js` 旧 `nw` 任务移除 `osx64`/`macIcns` 改为 `win64`/`winIco`；修复 `index.src.html`/`index.html` 的 `nw/initNw.js` 大小写<br>- 新增 `packaging/nw-manifest.json`、`packaging/backend-entry.js`（node-main 自动连接 MongoDB 并启动 tracker API，内置 Node 24 兼容 shim）与 `scripts/package-windows.js`；`npm run package:win` 生成 `production/Life-Time-Tracker-win-x64/`（462MB）与 `production/Life-Time-Tracker-0.1.17-win-x64.zip`（212MB）+ `.sha256`，exe 改名与图标更新成功，附带 `README-unsigned.txt`，locale 精简为中英文<br>- 实测打包后的 `Life-Time-Tracker.exe` 可启动窗口、内嵌后端监听 24763 并返回真实数据，新前端在 NW.js 中显示正确（菜单 View/Server 可见）<br>- 新增 `frontend/README.md`；根 `tsconfig.json` 改为 extends `frontend/tsconfig.json`；`.gitignore` 忽略 `frontend/dist/`；`package.json` 增加 `web:dev` / `web:build` / `package:win` | - 旧版 gulp3/browserify/bower 依赖与 `main.js` 仍保留（旧前端未退役），按计划在阶段 3 页面迁移完成后删除<br>- 新前端仅 Dashboard 接入真实数据，其余 13 个页面仍为占位；设计系统/组件库/图表库尚未迁入<br>- 内嵌后端在页内的 start/stop 桥接与菜单 “Restart Backend” 仅实现代码路径、未逐项验证；后端仍为旧 tracker + 兼容 shim<br>- 打包体积仍偏大（NW.js runtime 为主）；未做安装器/自动更新；打包脚本 `shell: true` 调用 npm 有 Node DEP0190 警告<br>- 打包应用启动时占用 24763，与旧 `npm run server` 不能同时运行<br>- 旧版 `nw/initNW.js` 仍存在未加平台判断的 `createMacBuiltin`（仅旧前端使用，阶段 3 删除） | - 进入阶段 2：升级 tracker 后端到 Express 5 + Mongoose 8 + MongoDB 7/8，用 27 个 API 快照回归并移除兼容 shim，同时修复阶段 0 发现的 500 接口<br>- 阶段 3：确定设计系统/图表库，先迁 Dashboard、Logs、LogEditor 等核心页面替换占位路由<br>- 阶段 1 可选补充：验证并完善页内后端重启桥接（或改为健康检查自动重连）；按需增加安装器 |
+| 2026-12-24 | 阶段 2（第一批）：后端 Express 5 + Mongoose 8 升级 | - 新增独立后端包 `packages/tracker`：Express 5.3.0 + Mongoose 8.24.15 + multer 2.5.0 + moment 2.31.0 + q 1.5.1；移除 evernote/nodobjc/node-osx-notifier 等依赖；`packages/tracker/start.js` 作为现代启动入口（`npm run server`）<br>- 将 `tracker` / `ltt-sdk` / `ltt-nw` 移出 `node_modules` 到 `packages/`（ltt-sdk/ltt-nw 归档待阶段 3 删除），删除旧 `node_modules/tracker` 副本与 `scripts/node24-mongo-compat.js` 预加载 shim；配置移到 `packages/tracker/conf`<br>- Express 5 适配：使用内置 `express.json/urlencoded` 替代 body-parser、`multer().any()`、可选路由参数展开为显式路由（`/:year?/:month?/:day?` 等）<br>- Mongoose 8 适配：新增 `packages/tracker/compat/mongoose8.js` 回调兼容层（Query/Aggregate exec、Document/Model save、查询方法回调、count/remove/update/findByIdAndRemove 等别名、aggregate pipeline 归一化）；修复 `.on('reject')`/`.end()`、`$match: null`、`Log.task` 默认 null、`AchieveGoal` 安全解析 filter、`wakeAndSleep` 默认按 type 分组、Evernote 路由桩、`db.js` 现代化<br>- 测试切换到 `packages/tracker`；importer 集成测试现代化连接；`npm test` 13 pass + 1 skip；27 个 API 快照与升级后后端**完全一致**（`LTT_API_SNAPSHOT=1 node --test tests/api-snapshot.test.js` 通过）<br>- 打包脚本改为复制 `packages/tracker`（含其 node_modules）并由 `packaging/backend-entry.js` 加载 `tracker/start.js`；重新打包并在 NW.js v0.123.0（Node 26）下实测：窗口/内嵌后端/API 正常，快照测试对打包版同样通过<br>- 更新 `docs/baseline-known-issues.md`（新增阶段 2 修复表）、`frontend/README.md`、`tests/README.md`、`docs/api-contract.md`、`scripts/record-api-snapshots.js`、`gulpfile.js` 路径与 `package.json` scripts | - 回调式代码（约 150 处）尚未改写为 Promise/async-await，仍依赖 `compat/mongoose8.js` 兼容层；后续需逐步清理后再删除该文件<br>- MongoDB 仍为本机 4.4（已用 Mongoose 8 实测兼容现有数据）；升级到 7/8 及导出/导入迁移脚本、回滚方案尚未实施<br>- `ltt-sdk` / `ltt-nw` 已移入 `packages/` 但仅为归档，依赖旧 `tracker/ltt` 路径已不可用，阶段 3 统一删除<br>- `ltt.js` CLI 仅 `db.js` 现代化，其他命令未逐一验证；部分依赖仍保持旧版本（lodash 3、commander 2、node-notifier 4 等）；Evernote 同步已停用为桩；node-notifier Windows 通知未验证<br>- 根目录旧 `server.js` 开发代理（写死 3333）未清理；API 契约 TS 类型尚未生成<br>- 旧前端 14 页面尚未针对新后端做完整回归截图（API 快照已证明契约一致，新前端 Dashboard 与打包版已验证） | - 阶段 2 第二批：逐步将 models/search/server 回调改写为 async/await，移除 `compat/mongoose8.js`；安装 MongoDB 7/8 并完成数据迁移与回滚脚本<br>- 或直接进入阶段 3：确定设计系统/图表库，迁移 Dashboard/Logs/LogEditor 等核心页面，同时生成前端 TS API 类型<br>- 删除旧 `server.js` 与归档的 ltt-sdk/ltt-nw；用新后端回归旧前端 14 页面截图 |
+| 2026-12-24 | 阶段 2（第二批）：models/search/server 回调改 async/await 并移除兼容层 | - 删除 `packages/tracker/compat/mongoose8.js` 及 22 个文件中的兼容层 `require`；`packages/tracker/model/task.js` 自定义方法改为返回 Promise<br>- `search/` 全部改写为 async/await：`search.js`、`searchTask.js`、`searchProject.js`、`searchVersion.js`、`searchTag.js`、`searchPeople.js`、`searchHelper.js`、`Routine.js`；聚合统一为数组 pipeline，移除 mpromise 风格调用<br>- `server/` 路由全面改写：`main.js`（appInfo/tasks/versions/affects/affectRecords/projects/goals/classes/wakeAndSleep/sleepLength/stat 等）、`AchieveGoal.js`、`components/stat.js`、`components/sleepPeriods.js` 全部改用 async/await 与 `countDocuments/deleteMany/findByIdAndDelete` 等现代 API；原生 Promise 统一用 `.catch`<br>- `importer.js` 全面改写为 async/await（importDay/statAndSaveToDatabase/importLog/importProject/importTask/importVersion/importTag/importPeople/importLogClass）<br>- 测试现代化：`tests/importer.test.js` 使用 `countDocuments/findOne().exec()`；`npm test` 13 pass + 1 skip；27 个 API 快照在无兼容层情况下**全部严格通过**；`/appInfo`、`/tasks`、`/wakeAndSleep`、`/checkSyncStatus` 等冒烟请求均 200 | - 本机仍为 MongoDB 4.4；MongoDB 8.0.4 安装与数据迁移由用户本地安装包另行完成，尚未执行<br>- 部分函数仍使用 Q 库（如 Q.defer/Q.allSettled）作为 Promise 包装，未彻底移除 Q 依赖（非本次 Mongoose 回调范围）<br>- `ltt-sdk` / `ltt-nw` 仍为 `packages/` 归档；根目录 `server.js` 旧代理仍写死 3333；node-notifier Windows 通知未验证；API TS 类型未生成；旧前端 14 页面未对新后端做完整回归截图 | - 用户完成本地 MongoDB 8.0.4 安装后：编写/执行 4.4 → 8.0.4 数据复制迁移，连接新实例复跑 `npm test` 与 27 个 API 快照，确认后切换默认连接<br>- 之后进入阶段 3：确定设计系统/图表库，先迁移 Dashboard、Logs、LogEditor；顺带清理 Q/server.js/归档包<br>- 可选：为写操作接口补集成测试，进一步覆盖删除/更新分支 |
+| 2026-12-24 | MongoDB 4.4 → 8.0 数据迁移与验证 | - 确认用户本地已安装并启用 MongoDB 8.0.40 服务（127.0.0.1:27017，dbpath `C:\MongoDB8\data`，log `C:\MongoDB8\log\mongod.log`）；旧 4.4 数据目录 `C:\MongoDB\data`（12 个集合）保留为回滚备份<br>- 验证 MongoDB 8 无法直接打开 FCV 4.4 数据目录（UPGRADE PROBLEM）；使用本地已有 `F:\mongodb-windows-x86_64-4.4.32-signed.msi` 通过 `msiexec /a` 仅解压（未安装）得到 4.4.32 临时二进制，在旧数据副本上启动临时实例 27019 读取<br>- 新增可复用迁移脚本 `scripts/migrate-mongo.js`（基于 `packages/tracker` 的 MongoDB Node 驱动，游标复制保留 ObjectId/Date 等 BSON 类型并复制非 _id 索引，支持 --overwrite/--dry-run，复制后校验集合数量）<br>- 成功迁移 12 个集合：stats(1)、tasks(6)、logclasses(6)、logs(12)、versions(6)、peoples(1)、goalachievements(2)、affectrecords(2)、goals(2)、affects(2)、projects(5)、tags(12)，目标 MongoDB 8.0.40 数量校验全部一致<br>- 迁移后验证：`LTT_API_SNAPSHOT=1 node --test tests/api-snapshot.test.js` 27 个快照严格通过；`npm test` 13 pass + 1 skip；`/appInfo` 返回 5/6/12<br>- 临时 4.4 实例与解压文件已清理；原 `C:\MongoDB\data` 未修改，可直接回滚 | - 迁移为离线全量复制，迁移期间未实现增量同步；未来数据量增长或业务生产使用时需停机迁移<br>- 旧 4.4 数据目录 `C:\MongoDB\data` 暂保留作为备份，确认稳定后再决定是否删除<br>- 其余阶段 2 收尾项仍未完成：Q 库残留、`ltt-sdk`/`ltt-nw` 归档清理、根目录 `server.js`、node-notifier 验证、API TS 类型、旧前端回归截图 | - 稳定运行一段时间后可归档/删除旧 `C:\MongoDB\data` 备份<br>- 进入阶段 3：确定设计系统/图表库，开始迁移 Dashboard、Logs、LogEditor 等页面；同时生成前端 API TS 类型<br>- 继续清理 Q 依赖与 legacy 文件 |
+| 2026-12-24 | 阶段 3（第一批）：前端基础设施 + Dashboard/Logs 页面迁移 | - 类型化 API 客户端：`frontend/src/api/client.ts` 扩展核心类型（AppInfo/AppSettings/LogClass/Log/Task/Project/Version/Goal/GoalAchievement/Tag/Affect 等）与全部核心接口方法，统一 query 构建、错误处理（ApiError）<br>- 全局状态与 i18n：新增 `stores/appStore.ts`（Zustand：语言、settings、classes、持久化 ltt-language）与 `i18n/index.ts` + `useT`（中英文核心词条）；新增 `LanguageSwitcher` 组件<br>- 设计系统：重写 `styles/shell.css`（沿用 modern.css 的 CSS Variables 设计 token；布局/导航/顶栏/状态栏、卡片、按钮、Tabs、表格、进度条/环、空态/加载/错误、时间线等样式）；新增 UI 组件 `EChart`（ECharts 模块化封裝）、`Sparkline`、`ProgressRing`、`StateViews`；引入 `echarts`、`dayjs`、`lucide-react`<br>- 布局外壳升级：Header（前进/后退、语言切换、平台标识、窗口控制）、Nav（lucide 图标 + i18n）、Footer 状态栏（项目/任务/日志数量与总时长），路由保留 14 个页面路径<br>- Dashboard 迁移：今日分类时间卡片（较昨日变化 + 7 日 Sparkline）、最近活动（7 个时间 Tab + 进行中/已完成 + 任务进度）、昨日目标达成（目标进度环 + 昨日/周期时长）、全时段分类分布（ECharts 环形图）、3 个日历热力图（运动/冥想/思考，ECharts calendar heatmap）、人生月历倒计时、最近 30 天睡眠时长柱状图、右侧活动时间线（真实日志 + 分类配色）<br>- Logs 页面迁移：日期范围/分类/项目/标签筛选 + 日志表格（分类 badge、项目/任务、标签、内容、时长），支持加载/错误/空态<br>- 验证：`npm run web:build` 通过（tsc --noEmit + vite build）；Vite dev 页面实测 Dashboard/Logs 使用真实后端与 MongoDB 8 数据渲染正常（已完成截图检查） | - 其余 12 个页面仍为占位：Reports、Projects、Tasks、LogEditor、Affects、Goals、Calendar、Routine、Lab、LogCheck、Settings、404<br>- Logs 尚缺分页与时间线视图；Dashboard 的 EnergyBar 未迁移；设计系统仅完成 CSS 类与少量基础组件，Button/Dialog/Table/Select 等封装组件待完善<br>- 通知/弹窗（noty/sweetalert 替代）、Ace 编辑器、日历/热力图通用封装、帮助文档、全站搜索/快捷键尚未迁移<br>- i18n 仅覆盖导航/通用/Dashboard/Logs 核心词条，未迁移旧版完整词条；API 类型为手工整理，尚未从 DataAPI 自动生成<br>- ECharts 打包进主 chunk（js 约 952KB / gzip 312KB），后续按路由懒加载/代码分割优化<br>- 前端改动尚未重新打包到 production zip；旧前端清理与 Q/server.js 等 legacy 项未做 | - 下一批：迁移 Settings、Goals/Tasks、Projects（只读列表 + 编辑弹窗）页面，再迁移 LogEditor 与 Reports 图表页<br>- 抽离通用组件（Button/Dialog/Select/Confirm/Toast）并完善 i18n 词典；ECharts 改为路由级懒加载<br>- 每完成 1-2 个页面用真实数据截图对照旧版验收；完成后重新打包 exe |
+| 2026-12-24 | 阶段 3（第二批）：Settings / Goals / Tasks / Projects 页面迁移 + Toast/Modal | - 新增通用 UI：`Modal`（遮罩/ESC/点击外部关闭/自定义 footer）、`ToastHost` + `toastStore`（success/error/info 自动消失，替代旧 noty/sweetalert 在新前端的使用）<br>- Settings 页面：应用设置（姓名/生日/开始日期/日志目录/服务端口）、精力设置（精力值/睡眠恢复/普通消耗 + 进度条）、分类设置（名称/颜色编辑保存 + 删除确认）；保存后同步 store 并 Toast 提示<br>- Goals 页面：目标卡片列表（名称/周期/预计时长/日期范围/filter JSON）、新建/编辑弹窗（JSON 校验）、删除确认，提交后 invalidate goals 及 Dashboard 目标查询<br>- Tasks 页面：进行中/已完成 Tab、关键词搜索、项目/标签/已投入时长展示、进度条、编辑弹窗（名称/进度/预计时长/标签/标记）、完成/重启快捷操作、删除确认<br>- Projects 页面：项目卡片（分类/标签/总时长/任务数/版本数/进度/活跃与创建时间）、关键词搜索、项目详情弹窗（版本列表与最近任务）、删除确认<br>- 完善 i18n 中英文词条（settings/goals/tasks/projects/common 等）与页面样式（表单/Modal/Toast/卡片/列表/表格）<br>- 后端顺手修复：`Task` schema 增加 `totalTime` 路径使 `calculateTimeConsume` 结果可序列化；`searchProject` 兼容 Express 查询参数数组（`versions/aggregate=true|false`）<br>- 验证：`npm run web:build` 通过；四个页面在 Vite dev + 真实后端/MongoDB 8 数据下截图验收正常；`npm test` 13 pass + 1 skip，27 个 API 快照严格通过 | - 仍为占位的 7 个页面：Reports、LogEditor、Affects、Calendar、Routine、Lab、LogCheck<br>- Goals 页面未展示目标达成状态徽章；Projects 页面未提供任务/版本管理（创建/编辑）入口，仅项目卡片/详情/删除<br>- Logs 仍缺分页与时间线视图、日历热力图未接入；Dashboard EnergyBar 待补<br>- 通知/弹窗新前端已使用 ToastHost/Modal；旧前端 noty/sweetalert 仍存在，待旧代码清理时删除<br>- 日历组件（fullcalendar/cal-heatmap 替代）、Ace 编辑器、全站搜索/快捷键、帮助文档尚未迁移；i18n 词条未覆盖旧版全部页面<br>- ECharts 仍在主 chunk（js 约 990KB / gzip 320KB）；前端改动尚未重新打包 zip | - 下一批：迁移 LogEditor（Ace 编辑器 + 解析校验/保存）与 Affects/Calendar/Routine/Lab/LogCheck 等中小页面<br>- 再迁移 Reports（分类/标签/今日/周报/项目/年度/关系）图表页，抽离通用热力图/图表组件<br>- 补齐 Logs 分页与时间线、Goals 达成状态展示；随后重新打包 exe 并做整站回归 |
+| 2026-12-24 | 阶段 3（第三批）：LogEditor / Affects / Calendar / Routine / Lab / LogCheck 页面迁移 | - 新增 `ace-builds` 依赖与 `AceEditor` 组件（text 模式、chrome 主题、双向同步）<br>- LogEditor 页面：日期切换、Ace 编辑器、客户端解析预览（行数/有效时间条目/分类/标签/项目）、插入模板、重新加载、保存日志文件、导入数据库（确认弹窗 + 刷新相关查询）<br>- Affects 页面：积极/消极情绪分组、每个情绪近 7 天走势折线图（ECharts）、新建情绪、新建记录（滑块打分提交 affectRecords）<br>- Calendar 页面：自研月历网格替换 FullCalendar，支持上月/下月/今天/月份选择、按天汇总时长与分类色点、点击日期跳转 LogEditor<br>- Routine 页面：日期范围选择，分类/标签/项目/版本/任务分组列表（时长 + 次数），空态/错误态<br>- Lab 页面：三个 Tab（按项目 Pie、按 Class Pie、Sunburst 层级图），ECharts 增加 SunburstChart 模块并转换 classifyLogs 为 项目→版本→任务 层级数据<br>- LogCheck 页面：日期范围（最多 90 天）校验、开始检查、通过状态、按日期展示 warns/errors 列表<br>- 路由接入：仅剩 Reports 为占位；i18n 补充 editor/affects/calendar/routine/lab/logCheck 中英文词条；补充编辑器/情绪/日历/日常/实验室/日志检查样式<br>- 验证：`npm run web:build` 通过；LogEditor、Affects、Calendar、Lab 等页面在 Vite dev + 真实后端/MongoDB 8 下截图验收正常；后端回归 `npm test` 13 pass + 1 skip，27 个 API 快照严格通过 | - **仅剩 Reports 页面**（分类/标签/今日/周报/项目/年度/关系报表）仍为占位<br>- 全站搜索、快捷键、帮助文档尚未迁移；Logs 分页/时间线/日历热力图、Dashboard EnergyBar、Goals 达成状态、Projects 任务/版本编辑入口待补<br>- 日志编辑器目前为 text 模式（高亮/完整解析校验可后续增强）；Routine 默认当月在测试数据下为空需手动选 2015-08 查看<br>- Ace + ECharts 使主 JS chunk 约 1.5MB / gzip 461KB，需要路由级懒加载/分包<br>- 旧前端 React/Flux/jQuery/Bootstrap/material-ui 代码与依赖尚未清理；前端改动尚未重新打包到 production zip<br>- 阶段 4 E2E 测试/README/发布流程未做 | - 下一批集中迁移 Reports 各报表（概览/今日/周报/分类/标签/项目/年度/关系），复用 ECharts 封装与已建 API 类型<br>- Reports 完成后进入清理阶段：路由懒加载、删除旧前端与 bower/libs、清点依赖、重新打包 exe<br>- 补 Playwright E2E 冒烟与 README 更新，完成阶段 4 |
+| 2026-12-24 | 阶段 3（第四批）：Reports 全部报表页迁移（所有页面迁移完成） | - 新增 Reports 布局（左侧 8 个子报表导航，路由 `/reports/*`）与共享图表工具 `reports/common.tsx`（日期范围控件、pie/bar/calendar heatmap 配置、bucket 标签解析、ReportPanel 加载/错误/空态）<br>- 总览 Overview：范围选择、总时长/分类/标签/项目统计卡片、分类环形图、热门标签/项目条形图<br>- 今日 Today：日期选择、当日/前一日分类时长对比柱状图<br>- 周报 Weekly：周锚点选择、每日总时长柱状图、分类分布环形图<br>- 分类 Classes：范围选择、分类每日堆叠面积/折线趋势（按分类并行请求合并）+ 分类环形图<br>- 标签 Tags：范围选择、热门标签条形图 + 标签云<br>- 项目 Projects：范围选择、项目时长排行条形图/环形图 + 列表<br>- 关系 Relations：范围选择、人员互动时长条形图 + 人员关系卡片列表<br>- 年度 Annual：年份选择、运动日历热力图、分类环形图、热门标签/项目年度统计<br>- 路由清理：placeholderPages 已全部移除，14 个业务页面全部接入真实页面；404 仍由 Placeholder 处理<br>- 验证：`npm run web:build` 通过；Reports 总览页截图验收正常；后端回归 `npm test` 13 pass + 1 skip，27 个 API 快照严格通过 | - 阶段 3 剩余收尾：全站搜索、快捷键、帮助文档尚未迁移<br>- 年度报告暂未包含同比趋势线与年度 sunburst（运动热力图/分类/标签/项目年度统计已实现）；Dashboard/Logs/Goals/Projects 的已知小项（EnergyBar、Logs 分页/时间线、达成状态徽章、任务版本编辑）仍待补<br>- 旧前端 React/Flux/jQuery/Bootstrap/material-ui 代码、bower_components/libs 旧库尚未清理<br>- Ace + ECharts 仍在主 chunk（JS 约 1.53MB / gzip 465KB），需路由级懒加载/分包<br>- 前端尚未重新打包到 production zip；ESLint/Prettier 尚未统一检查清零告警；阶段 4 E2E/README/发布流程未做 | - 下一步进入阶段 3 清理与优化：路由级懒加载（拆分 ECharts/Ace）、移除旧前端代码与依赖、统一 lint/format<br>- 补 Playwright E2E 冒烟（覆盖 14 页面关键路径）与 README 更新，完成阶段 4<br>- 迁移全站搜索、快捷键、帮助文档（如需要）并重新打包 exe 做整站回归 |
+| 2026-12-24 | 阶段 3/4（第五批）：路由懒加载、前端冒烟脚本与重新打包 | - 路由级懒加载：`App.tsx` 所有业务页面改为 `React.lazy` + `Suspense`，Vite 自动分包：主入口 JS 从约 1.53MB 降至 344KB（gzip 110KB）；ECharts 独立 chunk 约 622KB（gzip 208KB）；LogEditor/Ace 独立 chunk 约 479KB（gzip 131KB）；其余页面 chunk 2–19KB<br>- 新增前端冒烟脚本 `scripts/smoke-new-frontend.js`（Edge headless CDP，无额外依赖）：遍历 15 个页面（14 业务页 + 404），等待渲染、收集控制台错误、保存截图与 manifest 到 `docs/new-frontend-screenshots/`；`npm run smoke:frontend` 可运行<br>- 冒烟结果：15/15 READY，控制台错误 0<br>- 重新打包 Windows 应用：`npm run package:win` 生成新 `production/Life-Time-Tracker-win-x64/` 与 `Life-Time-Tracker-0.1.17-win-x64.zip`（214MB，sha256 `b44eb6b0e28995bb77e9ed67883de62541c5a69ed7d684aa0296e8d29d129f58`）<br>- 打包版实测：NW.js 从 file:// 加载新前端与懒加载 chunk 正常，Dashboard 渲染、内嵌后端 24763、MongoDB 8 数据均正常<br>- `package.json` 增加 `smoke:frontend` 脚本；后端回归 `npm test` 13 pass + 1 skip、27 个 API 快照严格通过 | - 旧前端 React/Flux/jQuery/Bootstrap/material-ui 代码、bower_components/libs 旧库与旧依赖尚未删除（阶段 3 清理）<br>- 前端 ESLint/Prettier 尚未接入运行与告警清零；`scripts/smoke-new-frontend.js` 为轻量冒烟脚本，尚非 Playwright E2E（无交互流程断言）<br>- README 尚未更新为新版开发/构建/运行说明；阶段 4 发布文档/CHANGELOG 未做<br>- 全站搜索、快捷键、帮助文档未迁移；年度报告同比/sunburst、Dashboard EnergyBar、Logs 分页/时间线、Goals 达成状态、Projects 任务版本编辑等待补<br>- 打包体积约 468MB 目录 / 214MB zip（NW.js runtime 为主） | - 下一批进入阶段 3 清理：删除旧前端源码与依赖（保留必要兼容文件），配置并运行 frontend ESLint/Prettier<br>- 更新 README（Node/MongoDB 8/新前端命令/打包/未签名说明）并考虑把冒烟脚本扩展为关键路径交互测试<br>- 最后做整站回归与发布检查 |
+| 2026-12-24 | UI 风格与配色保留（对齐旧版视觉） | - 按用户要求保留旧版 modern.css 视觉语言，并在新前端对齐：顶栏去掉临时标题/平台徽标，加入实验室/日志检查/设置/全屏/关闭快捷图标与中英文切换<br>- 分类时间卡片改为旧版布局（大数字在上、名称居下、蓝色 Sparkline、灰色变化率）；Tab 激活下划线改为琥珀色；任务/设置进度条改为琥珀渐变；目标进度环默认琥珀色；活动时间线改为白色卡片 + 彩色圆形图标（按分类映射图标）<br>- 将当前数据库分类颜色规范为喜欢的色板：WK #10b981、STU #f59e0b、SPR #6366f1、NT #0ea5e9、ENT #ec4899、BRK #8b5cf6（仍可在设置页修改）<br>- Dashboard 截图验证与旧版风格一致；`npm run web:build` 通过 | - 旧版具体文案/图标细节与新页面数据略有差异（旧截图是 mock 数据，当前为真实数据）；其他页面（Logs/Settings/Reports 等）仍沿用新版统一风格，仅少量控件色与旧版对齐<br>- 若需进一步逐像素还原旧版，可继续对照旧版页面截图微调间距/字号 | - 后续页面改动继续沿用同一套 CSS Variables 与配色，不再引入第二套视觉主题 |
+| 2026-12-24 | 时间线图标微 UI 保留（旧版 halo/图标细节） | - 按用户提供的旧版局部截图还原时间线图标样式：25px 彩色圆 + 8px 浅灰外环 halo（`box-shadow: 0 0 0 8px #e3e3e3`）+ 白色内图标，时间文字恢复 18px，卡片内边距/箭头位置对齐旧版<br>- 图标按分类映射（SPR→自行车、WK→公文包、STU→书本、NT→咖啡、ENT→场记板、BRK→床），wake/sleep 采用太阳/月亮图标；外环尺寸/颜色与旧版 `cbp_tmicon` 一致<br>- Dashboard 截图复核通过；`npm run web:build` 通过；重新打包 Windows zip | - 图标为 lucide 线性图标，与旧版 FontAwesome 字形存在极细微差别（语义一致）；如需逐像素一致可引入旧版 font-awesome 字体 | - 继续沿用该时间线样式到其他页面 |
+| 2026-12-24 | 阶段 3（第六批）：补齐页面细节、全局搜索/快捷键/帮助 | - Logs：新增总条数计数与分页（50/页）、表格/时间线视图切换、按当前筛选范围的日历热力图<br>- Dashboard：新增能量条 EnergyBar（读取 settings.energy）<br>- Goals：新增每个目标的当前周期进度条、已投入/预计时长与“已达成”徽章<br>- Projects：项目详情弹窗支持删除版本与最近任务（调用 DELETE /versions/:id、/tasks/:id 并刷新相关查询）<br>- 全局搜索：顶栏搜索入口与 Ctrl+K 快捷键，客户端跨日志/项目/任务搜索，结果可跳转 LogEditor/Projects/Tasks；Esc 关闭<br>- 快捷键：Ctrl+Shift+A 通过 NW 适配层注册（打开当天 LogEditor）<br>- 帮助文档：复制 help/*.md 到前端 `src/content/help/`，新增 HelpModal（日志示例/编辑器快捷键/目标过滤 三个 Tab，顶栏 ? 入口）<br>- 样式补齐分页、日志时间线、搜索弹窗、帮助弹窗、能量条、目标进度条等；`npm run web:build` 通过，前端冒烟脚本 15 页面 0 控制台错误 | - 阶段 3 清理部分尚未做：旧前端 React/Flux/jQuery/Bootstrap/material-ui 源码与依赖、bower_components/libs 旧库未删除；前端 ESLint/Prettier 未接入运行<br>- Projects 仅支持删除版本/任务，暂不支持新建/编辑版本或任务（后端缺少对应创建接口）；年度报告同比/sunburst 等增强项待补<br>- 全站搜索为客户端过滤最近数据，不是服务端全文检索；编辑器快捷键文档仅展示未全部绑定<br>- 前端改动尚未重新打包 zip；阶段 4 Playwright 交互 E2E、README 更新待做 | - 下一批做阶段 3 清理：删除旧前端与废弃依赖/静态库，配置并运行 frontend ESLint + Prettier，重新打包 exe<br>- 进入阶段 4：补交互 E2E（保存日志/目标/任务/项目删除等）、更新 README 与发布说明 |
+
+---
+
+## 当前基线（重构前）
+
+| 部分 | 现状 | 规模 |
+|---|---|---|
+| 前端 | React 0.13 + Flux + jQuery + react-router 0.13 + material-ui 0.12 + react-bootstrap 0.13 + d3 v3 + Highcharts 2.1 | 146 个 JS 文件，约 2.4 万行 |
+| 样式 | Bootstrap 3 + material-ui + 自定义 `css/modern.css` | 约 2300 行 |
+| 构建 | gulp 3 + browserify 6 + reactify + bower | Node 24 下 `primordials` 报错，无法直接运行 |
+| 桌面运行时 | NW.js 0.12.x（`require('nw.gui')`、`node-main`、页面内 `require`） | 打包配置仅 `osx64` |
+| 后端 | `node_modules/tracker`（Express 4.8 + Mongoose 3.8 + Q + MongoDB） | 117 个 JS 文件，约 1.06 万行 |
+| SDK/插件 | `ltt-sdk`、`ltt-nw` 放在 `node_modules` 内被 git 跟踪 | 需整理为 workspace 包 |
+| 测试 | 无任何自动化测试（`gulp test` 引用的 phantomjs 文件不存在） | 0 |
+| 打包 | `gulp nw`，输出 `nw.exe` + DLL + 资源的文件夹 | 无 Windows 配置、无图标更新配置 |
+
+已知的历史遗留问题：
+- `nw/initNW.js` 调用 macOS 专属的 `menubar.createMacBuiltin`，Windows 上需加平台判断
+- `index.src.html` 中引用的脚本名是 `nw/initNw.js`，实际文件为 `nw/initNW.js`（Windows 大小写不敏感可运行，但应改正）
+- `node_modules/tracker/conf/defaultSettings.json` 中的 `serverPort`（24763）与 `conf/config.js` 的 `server`（3333）不一致
+- `logDir` 默认值 `~/Documents/life-time-tracker/logs/` 在 Windows 上不会展开 `~`
+- `node_modules/tracker`、`ltt-sdk`、`ltt-nw` 为仓库内跟踪源码，本地配置改动易丢失
+
+---
+
+## 目标技术栈
+
+| 层 | 目标 |
+|---|---|
+| 前端框架 | React 19（函数组件 + Hooks） |
+| 语言 | TypeScript（新代码强制，旧逻辑迁移时逐步补类型） |
+| 构建 | Vite（开发 HMR、生产构建、Node 24 原生兼容） |
+| 路由 | React Router v7 |
+| 数据请求/状态 | TanStack Query（或 SWR）+ Zustand（或 Redux Toolkit），禁用全局 EventBus 混用 |
+| 样式/组件 | 保留并整理 `modern.css` 设计变量，二选一：自定义组件 + CSS Variables，或 Tailwind + Headless UI；删除 Bootstrap 3 / material-ui 0.12 依赖。**用户明确要求保留旧版 UI 风格与配色**：浅灰蓝背景 `#f4f6fb`、深色侧边栏 `#0f172a`、主色 `#6366f1`、白色圆角卡片、琥珀色进度条/表头下划线与目标进度环、分类色板（绿/琥珀/靛蓝/天蓝/粉/紫） |
+| 图表 | 统一 ECharts 或 Chart.js 4；定制图（年度热力图、sunburst 等）用 d3 v7 封装成独立组件 |
+| 后端 | Express 5 + Mongoose 8 + MongoDB 7/8 + async/await |
+| 桌面运行时 | 最新 NW.js（薄适配层封装窗口/菜单/快捷键/全屏/外链） |
+| 打包 | Vite build + 新版打包工具（或手写脚本组装 NW.js 运行时），输出 Windows 可运行目录/压缩包 |
+| 测试 | Vitest（单元/快照）+ Playwright（E2E 冒烟） |
+
+---
+
+## 阶段 0：基线与安全网（先做，约 1 周）
+
+不用先写新功能，先把“重构不能改坏什么”固定下来。
+
+- [✓] 准备一份脱敏的 MongoDB 测试数据集，覆盖：日志/项目/版本/任务/目标/分类/标签/情绪/统计
+  - 已生成 `tests/fixtures/seed/lifeTimeTracker/`（13 个集合 JSON，尚未导入真实库）
+- [✓] 为 `tracker` 日志解析补单元测试与基线快照
+  - [✓] `tracker/helper.js` 日志行解析（分类、标签、项目、版本、任务、子任务、注释、进度）
+  - [✓] `tracker/importer.js` 导入逻辑（`tests/importer.test.js`，独立测试库，MongoDB 不可用自动 skip）
+  - [✓] `tracker/logFileHelper.js` 日志文件读写路径（同时修复补零与 `~` 路径问题）
+- [✓] 为关键统计接口录制“响应快照”基线（固定测试数据 + 固定日期）
+  - [✓] `/stats`、`/logs`（含 sum/group）、`/goals`、`/tasks`、`/projects`、`/tags`、`/appInfo`（共 27 个快照，`tests/fixtures/expected/api/`）
+  - [✓] 年度报告、日历热力图、分类趋势等前端使用的查询参数（`logs-heatmap-sport`、`stats-year`、`logs-group-classes`、`classes-trend` 等）
+  - 说明：接口清单与未录制项见 `docs/api-contract.md`；`LTT_API_SNAPSHOT=1 node --test tests/api-snapshot.test.js` 验证通过
+- [✓] 启动真实环境：MongoDB（与 Mongoose 3.8 兼容的版本，如 3.6/4.x）+ `node node_modules/tracker/ltt.js server`，走通全部 14 个页面
+  - 本机 MongoDB 4.4 + `npm run server`（加载 Node 24 兼容 shim）；14 个页面已用 Edge headless 逐页访问
+- [✓] 记录当前各页面行为、截图与已知 bug 清单，作为验收对照
+  - [✓] 已知 bug 清单：`docs/baseline-known-issues.md`
+  - [✓] 14 个页面行为记录与截图对照：`docs/baseline-pages.md`、`docs/baseline-screenshots/`
+- [ ] 统一配置：确定 `serverPort` 与 `logDir` 的正确值，Windows 下改为绝对路径；移出被忽略目录
+  - [✓] `serverPort` 统一为 24763（`conf/config.js` 与 `defaultSettings.json`）
+  - [✓] `logDir` 支持 `~` 展开为 home，读写路径解析统一
+  - [ ] 将配置移出 `node_modules`（放到阶段 2 workspace 迁移一起做）
+- [✓] 初始化代码规范：ESLint + Prettier + TypeScript 配置
+  - 配置已创建：`eslint.config.mjs`、`.prettierrc.json`、`.prettierignore`、`tsconfig.json`；`npx eslint@9 tests scripts` 验证通过
+  - 注意：devDependencies 尚未安装（避免旧依赖树被 npm 重写），随阶段 1/2 工作区整理补装
+
+**验收**：`npm test` 可运行并通过；有测试数据可一键启动本地环境；已有页面功能清单化。
+
+---
+
+## 阶段 1：构建与运行时（约 1 周）
+
+先让项目在当前 Node LTS 上能构建、能跑、能出 Windows 可执行文件。
+
+- [✓] 搭建 Vite + React 19 + TypeScript 工程骨架（可与旧前端暂时并存，通过入口切换）
+  - 独立工程目录 `frontend/`（独立依赖树），`npm run web:dev` / `npm run web:build` 可用
+- [✓] 设计 NW.js 适配层（替代直接调用 `nw.gui`）
+  - [✓] 窗口控制：最小化/最大化/关闭/全屏/隐藏
+  - [✓] 全局快捷键（`Ctrl+Shift+A`）
+  - [✓] 菜单（macOS 与 Windows 分开处理，`createMacBuiltin` 仅 macOS 调用）
+  - [✓] 外部链接打开
+  - [✓] 内嵌后端进程启动/停止（`server.html` 或新方案）
+  - 说明：后端自动启动已验证；页内 start/stop 桥接与菜单重启待进一步验证
+- [✓] 确定 NW.js 版本策略并验证能启动窗口、加载页面、启动本地 API
+  - 采用 NW.js v0.123.0 win-x64；打包 exe 实测可启动窗口、加载新前端、内嵌后端监听 24763 并返回真实数据
+- [✓] 修复 `index.src.html` 中的 `nw/initNw.js` 大小写问题
+  - 同时修复已注入的 `index.html`
+- [ ] 清理构建脚本
+  - [ ] 移除 gulp 3 / browserify / bower 依赖（推迟到阶段 3 旧前端退役后）
+  - [✓] `vite.config.ts` 支持 NW.js 页面内 Node `require` 场景（或通过预加载/上下文桥接）
+- [✓] Windows 打包脚本
+  - [✓] 生成应用目录：exe + DLL + 资源 + 打包后的前端 + `node_modules` 运行依赖（`production/Life-Time-Tracker-win-x64/`，462MB）
+  - [✓] 设置 `app.ico` 图标、应用名、版本号（exe 改名、图标更新成功）
+  - [✓] 输出 `zip` 绿色包 + SHA256 校验和（`production/Life-Time-Tracker-0.1.17-win-x64.zip`，212MB）
+  - [✓] 处理 Windows 未签名提示：文档说明“更多信息 → 仍要运行”（`README-unsigned.txt`）
+- [✓] 清理 `gulpfile.js` 中 macOS 专属配置（`macIcns`、`platforms: ['osx64']`）
+  - 已改为 `platforms: ['win64']`、`winIco: './app.ico'`；旧 gulp 任务仅保留兼容，新打包走 `scripts/package-windows.js`
+
+**验收**：Node 24 下一条命令完成前端构建；打包产物能在干净 Windows 机器（需另装 MongoDB）启动；窗口、菜单、快捷键、全屏、关闭均正常。
+
+---
+
+## 阶段 2：后端与数据层升级（约 2～4 周）
+
+原则：**保持 REST API 路径、请求参数、响应结构不变**，前端迁移期间可继续调用。
+
+- [✓] 将 `tracker` / `ltt-sdk` / `ltt-nw` 从 `node_modules` 移到 workspace（如 `packages/tracker`、`packages/ltt-sdk`、`packages/ltt-nw`，pnpm/npm workspaces）
+  - `packages/tracker` 为升级后的活跃后端；`packages/ltt-sdk`、`packages/ltt-nw` 为归档，阶段 3 删除；旧 `node_modules` 副本已移除
+- [✓] 配置文件移出 `node_modules`，提供默认配置与用户配置合并逻辑（现位于 `packages/tracker/conf/`）
+- [✓] 后端运行环境升级到 Node LTS（engines >=20.19.0；Node 24 开发、NW.js Node 26 打包版均验证通过）
+- [✓] Express 4.8 → Express 5（5.3.0）
+  - [✓] 路由与中间件逐条检查（可选参数路由展开为显式路由；API 快照回归通过）
+  - [✓] `body-parser` → Express 内置解析
+  - [✓] `multer` 0.1 → 2.x（5.2.5 → 2.5.0，使用 `multer().any()`）
+- [✓] Mongoose 3.8 → 8（8.24.15）
+  - [✓] 16 个模型（`model/*.js`）升级：自定义方法返回 Promise、Schema 默认值等
+  - [✓] `search/*.js` 查询改写为 async/await，统一现代聚合写法
+  - [✓] `statists/*.js` 统计逻辑验证与基线快照一致
+  - [✓] `server/main.js` 全部路由改为 async/await，错误处理统一
+  - [✓] `server/components/*.js` 统计视图升级（stat/sleepPeriods 改为 async/await）
+  - [✓] 移除 `compat/mongoose8.js` 兼容层（回调式调用已全部改写）
+- [✓] MongoDB 升级与数据迁移
+  - [✓] 确定目标版本：MongoDB 8.0.40（用户本地安装服务，127.0.0.1:27017，dbpath `C:\MongoDB8\data`）
+  - [✓] 编写导出/导入脚本：`scripts/migrate-mongo.js`，保留原集合、索引与 `ObjectId`/日期类型（复制后自动校验数量）
+  - [✓] 迁移后逐项核对阶段 0 快照：27 个 API 快照严格通过；原 4.4 数据目录 `C:\MongoDB\data` 保留为回滚备份
+- [ ] 外部依赖处理
+  - [✓] `evernote` 同步功能：确认停用，路由返回安全桩（`checkSyncStatus` 返回 `[]`，sync/backup 返回明确拒绝）
+  - [ ] `node-notifier` 验证 Windows 通知
+  - [✓] 删除 `nodobjc`、`node-osx-notifier` 等 macOS 专属依赖
+  - [ ] 清理旧 `server.js`（未被桌面端使用）或改造为开发代理
+- [✓] 与前端解耦的契约文档：整理 `utils/DataAPI.js` 调用的全部接口清单、参数与返回类型（`docs/api-contract.md`；TS 类型生成随阶段 3 进行）
+- [✓] 后端测试：27 个 API 响应快照 + importer 集成测试 + 解析/统计快照对比（未额外引入 supertest）
+
+**验收**：新后端跑在同一份测试数据上，所有接口响应与阶段 0 快照一致；旧前端与新后端可以正常联调；MongoDB 新版本数据迁移完成且可回滚。
+
+---
+
+## 阶段 3：前端渐进式重写（约 1.5～2 个月）
+
+策略：**按页面逐个迁移，旧页面与新页面并存，路由切换**。每完成一页用旧页面行为 + 阶段 0 截图做对照验收。
+
+### 基础设施
+
+- [✓] 类型化 API 客户端（基于 `DataAPI` 清单生成 TS 类型）
+  - 已手工整理核心类型与全部接口方法（`frontend/src/api/client.ts`）；自动生成留待后续
+- [✓] 请求层迁移到 TanStack Query（统一缓存、loading、错误处理）
+  - 布局、Dashboard、Logs、Settings、Goals、Tasks、Projects 已使用 useQuery/useMutation
+- [✓] 全局状态收敛：语言（i18n）、主题、用户设置、导航状态迁移到 Zustand 或 Context
+  - 已收敛语言/settings/classes（`stores/appStore.ts`）；主题切换旧版无此功能，暂不引入
+- [ ] 设计系统
+  - [✓] 把 `css/modern.css` 的颜色/间距/圆角/阴影抽成 CSS Variables（`frontend/src/styles/shell.css`）
+  - [✓] 基础组件：按钮、输入、弹窗、通知、标签、表格、下拉、日期选择、进度条、图标（CSS 类 + Modal/ToastHost/ProgressRing/StateViews/EChart；Button/Select 未单独封装，使用语义化类名）
+  - [✓] 统一布局：Header、Nav、Footer、页面容器
+  - [✓] 保留中英文切换（`LanguageSwitcher` + `frontend/src/i18n` 词典结构）
+- [ ] 图表基础设施
+  - [✓] 选定统一图表库并封装主题一致的图表组件（ECharts 模块化引入 + `EChart` 组件 + `Sparkline`/`ProgressRing`）
+  - [ ] 定制图（日历热力图、年度报告、sunburst、时间线）用 d3 v7 或 ECharts 重写并封装（Dashboard 日历热力图/时间线、Lab sunburst 已完成；年度报告随 Reports 迁移）
+- [✓] 通知/弹窗：替换 noty / sweetalert（新前端使用 ToastHost + Modal；旧前端依赖待旧代码清理时删除）
+- [✓] 富文本与编辑器：Ace 编辑器升级适配日志编辑器（ace-builds + AceEditor 组件 + LogEditor 页面）
+- [✓] 日历组件：替换 fullcalendar / cal-heatmap（自研月历 + ECharts calendar heatmap）
+
+### 页面迁移顺序（建议）
+
+- [✓] 布局外壳：Header / Nav / Footer / 路由骨架
+- [✓] Dashboard（仪表盘）
+  - [✓] 今日/昨日目标
+  - [✓] 最近活动、任务卡片
+  - [✓] 能量条、分类分布、倒计时等小组件
+- [✓] Logs（日志列表）
+  - [✓] 筛选、分页、时间线视图
+  - [✓] 日历热力图
+- [✓] LogEditor（日志编辑器）
+  - [✓] Ace 编辑器 + 实时解析/校验（客户端解析预览统计；完整序列校验可后续增强）
+  - [✓] 模板、导入、高亮、保存（模板插入/导入 DB/保存文件/重新加载；text 模式）
+- [✓] Settings（设置）
+  - [✓] 端口、日志目录、语言、生日/设置项保存（含精力设置与分类编辑/删除；语言切换位于顶栏）
+- [✓] Tasks / Goals（任务、目标）
+  - [✓] 列表、编辑弹窗、进度、达成状态
+- [✓] Projects（项目/版本/任务）
+  - [✓] 项目卡片、项目详情、任务与版本管理（卡片/详情/搜索/版本与任务删除已完成；新建/编辑待后端接口支持）
+- [✓] Affects（情绪）
+- [✓] Calendar（日历）
+- [✓] Routine（日常）
+- [✓] Reports（报告）
+  - [✓] 分类/标签/今日/周报/项目/关系报表
+  - [✓] 年度报告（年度运动日历热力图、分类/标签/项目统计已完成；同比趋势与 sunburst 待增强）
+- [✓] Lab（实验性图表页面：项目 Pie / Class Pie / Sunburst）
+- [✓] 全站搜索、快捷键、帮助文档（Ctrl+K 搜索、Ctrl+Shift+A 打开当日编辑器、HelpModal 展示 3 份帮助文档）
+- [✓] 全局 toast/通知、加载遮罩、错误页（404）（ToastHost/StateViews/404 占位页已完成）
+
+### 清理
+
+- [ ] 删除旧 React/Flux/jQuery/Bootstrap/material-ui 代码与依赖
+- [ ] 删除 `bower_components`、`libs` 中不再使用的旧库
+- [ ] 统一 ESLint/TS 检查并清零告警
+
+**验收**：所有页面新实现功能不弱于旧版；E2E 冒烟测试通过；包体积与首屏加载时间不劣于旧版；无 jQuery/Bootstrap/material-ui 残留。
+
+---
+
+## 阶段 4：测试、发布与文档（约 1 周，可穿插）
+
+- [ ] Playwright E2E 冒烟：启动 → Dashboard → Logs → LogEditor 保存 → Tasks/Goals → Projects → Settings → Reports
+- [ ] 后端集成测试覆盖核心接口
+- [ ] 打包流程固化为一键脚本/CI
+  - [ ] Windows zip 绿色包
+  - [ ] 版本号与 CHANGELOG 自动关联
+  - [ ] SHA256 校验文件
+- [ ] 更新 README：环境要求（Node、MongoDB、Windows 运行说明）、开发命令、构建命令、未签名提示说明
+- [ ] 可选：Web 部署/运行说明（本地后端 + 浏览器访问，规避 exe 签名问题）
+- [ ] 可选：自动更新方案（暂不做签名，先手动分发 zip）
+
+**验收**：新开发者按 README 能在 30 分钟内跑起开发环境；发布流程可重复执行。
+
+---
+
+## 风险与应对
+
+| 风险 | 影响 | 应对 |
+|---|---|---|
+| 领域逻辑（日志解析/统计口径）被改坏 | 数据统计错误 | 阶段 0 快照测试；解析与统计逻辑尽量原样迁移 |
+| 前端迁移遗漏页面行为 | 功能缺失 | 按页对照验收清单 + E2E 冒烟 + 旧版留作对照 |
+| 无测试导致回归 | 返工 | 先补安全网再动开发 |
+| Mongoose/MongoDB 升级数据不兼容 | 数据丢失 | 迁移前备份；迁移脚本可回滚；用测试库验证两遍 |
+| NW.js 最新版 API 变化 | 窗口/菜单/快捷键异常 | 薄适配层隔离；先做最小启动验证 |
+| 旧库（Highcharts/cal-heatmap 等）依赖许可证或不再维护 | 合规/安全隐患 | 统一替换为 ECharts/Chart.js/d3 v7 |
+| 未签名 exe 触发杀软/SmartScreen | 用户体验 | 绿色 zip + SHA256；文档说明；可选提供 Web 版 |
+| 重构周期过长影响使用 | 期间无法用新功能 | 每阶段结束保持“可构建、可运行”；旧版冻结维护 |
+
+---
+
+## 里程碑总览
+
+| 里程碑 | 内容 | 估算 |
+|---|---|---|
+| M0 | 测试基线 + 本地环境可运行 | 1 周 |
+| M1 | 新构建工具链 + NW.js 运行时 + Windows 可执行包 | 1 周 |
+| M2 | 后端依赖升级 + MongoDB 迁移，API 行为一致 | 2～4 周 |
+| M3 | 新前端全部页面迁移完成 | 1.5～2 个月 |
+| M4 | E2E 测试、发布脚本、文档完善 | 1 周 |
+
+总计：单人全职约 **2～4 个月**（按熟悉程度浮动）。
+
+---
+
+## 明确不做的事
+
+- 不购买/申请 Windows 代码签名证书（接受首次运行 SmartScreen 提示）
+- 不做 macOS 公证（如未来需要再单独立项）
+- 不改变纯文本日志格式和既有 REST API 契约（除非有单独的数据迁移计划）

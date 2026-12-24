@@ -127,5 +127,16 @@
       "reactify",
       "envify"
     ]
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:baseline": "node --test tests/*.test.js",
+    "server": "node packages/tracker/start.js",
+    "snapshots:api": "node scripts/record-api-snapshots.js",
+    "screenshots:baseline": "node scripts/capture-baseline-pages.js",
+    "web:dev": "npm --prefix frontend run dev",
+    "web:build": "npm --prefix frontend run build",
+    "package:win": "node scripts/package-windows.js",
+    "smoke:frontend": "node scripts/smoke-new-frontend.js"
   }
 }
