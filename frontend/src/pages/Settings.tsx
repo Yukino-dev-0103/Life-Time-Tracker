@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ChangeEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check, Save, Trash2 } from 'lucide-react';
+import { Check, ImagePlus, Save, Trash2, X } from 'lucide-react';
 import {
     deleteClass,
     fetchClasses,
@@ -25,8 +25,12 @@ interface SettingsForm {
     energy: number;
     sleepValue: number;
     normalCost: number;
+    backgroundImage: string;
+    logoImage: string;
     [key: string]: unknown;
 }
+
+const MAX_BG_IMAGE_SIZE = 4 * 1024 * 1024;
 
 type TabKey = 'app' | 'energy' | 'classes';
 
@@ -52,7 +56,9 @@ export default function Settings() {
                 serverPort: Number(settingsQuery.data.serverPort ?? 24763),
                 energy: Number(settingsQuery.data.energy ?? 100),
                 sleepValue: Number(settingsQuery.data.sleepValue ?? 10),
-                normalCost: Number(settingsQuery.data.normalCost ?? -4)
+                normalCost: Number(settingsQuery.data.normalCost ?? -4),
+                backgroundImage: String(settingsQuery.data.backgroundImage ?? ''),
+                logoImage: String(settingsQuery.data.logoImage ?? '')
             });
         }
     }, [settingsQuery.data]);
@@ -153,61 +159,192 @@ function ApplicationSettings({
     updateField: (key: keyof SettingsForm, value: string | number) => void;
 }) {
     const t = useT();
+    const pushToast = useToastStore((s) => s.pushToast);
+
+    const onPickImage = (e: ChangeEvent<HTMLInputElement>, field: 'backgroundImage' | 'logoImage') => {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+            pushToast(t('settings.backgroundImageInvalid'), 'error');
+            return;
+        }
+        if (file.size > MAX_BG_IMAGE_SIZE) {
+            pushToast(t('settings.backgroundImageTooLarge', { size: '4MB' }), 'error');
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+            if (typeof reader.result === 'string') updateField(field, reader.result);
+        };
+        reader.onerror = () => pushToast(t('settings.backgroundImageInvalid'), 'error');
+        reader.readAsDataURL(file);
+    };
+
+    const backgroundImage = form.backgroundImage.trim();
+    const previewUrl = backgroundImage.replace(/["\\\r\n]/g, (ch) => encodeURIComponent(ch));
+    const logoImage = form.logoImage.trim();
+    const logoPreviewUrl = logoImage.replace(/["\\\r\n]/g, (ch) => encodeURIComponent(ch));
+
     return (
-        <div className="settings-section">
-            <h2>{t('settings.basic')}</h2>
-            <div className="form-grid">
-                <label className="field">
-                    <span>{t('settings.name')}</span>
-                    <input
-                        className="input"
-                        value={form.name}
-                        placeholder={t('settings.namePlaceholder')}
-                        onChange={(e) => updateField('name', e.target.value)}
-                    />
-                </label>
-                <label className="field">
-                    <span>{t('settings.birthday')}</span>
-                    <input
-                        className="input"
-                        value={form.birthday}
-                        placeholder={t('settings.birthdayPlaceholder')}
-                        onChange={(e) => updateField('birthday', e.target.value)}
-                    />
-                    <span className="field-help">{t('settings.birthdayHelp')}</span>
-                </label>
-                <label className="field">
-                    <span>{t('settings.startDate')}</span>
-                    <input
-                        className="input"
-                        value={form.startDate}
-                        placeholder={t('settings.birthdayPlaceholder')}
-                        onChange={(e) => updateField('startDate', e.target.value)}
-                    />
-                    <span className="field-help">{t('settings.startDateHelp')}</span>
-                </label>
-                <label className="field">
-                    <span>{t('settings.logDir')}</span>
-                    <input
-                        className="input"
-                        value={form.logDir}
-                        placeholder={t('settings.logDirPlaceholder')}
-                        onChange={(e) => updateField('logDir', e.target.value)}
-                    />
-                    <span className="field-help">{t('settings.logDirHelp')}</span>
-                </label>
-                <label className="field">
-                    <span>{t('settings.serverPort')}</span>
-                    <input
-                        className="input"
-                        type="number"
-                        value={form.serverPort}
-                        onChange={(e) => updateField('serverPort', Number(e.target.value))}
-                    />
-                    <span className="field-help">{t('settings.serverPortHelp')}</span>
-                </label>
+        <>
+            <div className="settings-section">
+                <h2>{t('settings.basic')}</h2>
+                <div className="form-grid">
+                    <label className="field">
+                        <span>{t('settings.name')}</span>
+                        <input
+                            className="input"
+                            value={form.name}
+                            placeholder={t('settings.namePlaceholder')}
+                            onChange={(e) => updateField('name', e.target.value)}
+                        />
+                    </label>
+                    <label className="field">
+                        <span>{t('settings.birthday')}</span>
+                        <input
+                            className="input"
+                            value={form.birthday}
+                            placeholder={t('settings.birthdayPlaceholder')}
+                            onChange={(e) => updateField('birthday', e.target.value)}
+                        />
+                        <span className="field-help">{t('settings.birthdayHelp')}</span>
+                    </label>
+                    <label className="field">
+                        <span>{t('settings.startDate')}</span>
+                        <input
+                            className="input"
+                            value={form.startDate}
+                            placeholder={t('settings.birthdayPlaceholder')}
+                            onChange={(e) => updateField('startDate', e.target.value)}
+                        />
+                        <span className="field-help">{t('settings.startDateHelp')}</span>
+                    </label>
+                    <label className="field">
+                        <span>{t('settings.logDir')}</span>
+                        <input
+                            className="input"
+                            value={form.logDir}
+                            placeholder={t('settings.logDirPlaceholder')}
+                            onChange={(e) => updateField('logDir', e.target.value)}
+                        />
+                        <span className="field-help">{t('settings.logDirHelp')}</span>
+                    </label>
+                    <label className="field">
+                        <span>{t('settings.serverPort')}</span>
+                        <input
+                            className="input"
+                            type="number"
+                            value={form.serverPort}
+                            onChange={(e) => updateField('serverPort', Number(e.target.value))}
+                        />
+                        <span className="field-help">{t('settings.serverPortHelp')}</span>
+                    </label>
+                </div>
             </div>
-        </div>
+            <div className="settings-section">
+                <h2>{t('settings.appearance')}</h2>
+                <div className="form-grid">
+                    <label className="field">
+                        <span>{t('settings.backgroundImage')}</span>
+                        <input
+                            className="input"
+                            value={form.backgroundImage.startsWith('data:') ? '' : form.backgroundImage}
+                            placeholder={
+                                form.backgroundImage.startsWith('data:')
+                                    ? t('settings.backgroundImageLocalSelected')
+                                    : t('settings.backgroundImagePlaceholder')
+                            }
+                            onChange={(e) => updateField('backgroundImage', e.target.value)}
+                        />
+                        <span className="field-help">{t('settings.backgroundImageHelp')}</span>
+                    </label>
+                    <div className="field">
+                        <span>{t('settings.backgroundImageLocal')}</span>
+                        <div className="image-picker-row">
+                            <label className="btn file-picker-btn">
+                                <ImagePlus size={14} />
+                                {t('settings.chooseImage')}
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={(e) => onPickImage(e, 'backgroundImage')}
+                                />
+                            </label>
+                            <button
+                                type="button"
+                                className="btn btn-ghost"
+                                disabled={!form.backgroundImage}
+                                onClick={() => updateField('backgroundImage', '')}
+                            >
+                                <X size={14} />
+                                {t('settings.clearImage')}
+                            </button>
+                        </div>
+                        <span className="field-help">{t('settings.backgroundImageLocalHelp', { size: '4MB' })}</span>
+                    </div>
+                </div>
+                {backgroundImage ? (
+                    <div className="bg-preview">
+                        <div className="bg-preview-label">{t('settings.backgroundImagePreview')}</div>
+                        <div
+                            className="bg-preview-stage"
+                            style={{ backgroundImage: `url("${previewUrl}")` }}
+                        />
+                    </div>
+                ) : null}
+                <div className="form-grid appearance-row">
+                    <label className="field">
+                        <span>{t('settings.logoImage')}</span>
+                        <input
+                            className="input"
+                            value={form.logoImage.startsWith('data:') ? '' : form.logoImage}
+                            placeholder={
+                                form.logoImage.startsWith('data:')
+                                    ? t('settings.logoImageLocalSelected')
+                                    : t('settings.logoImagePlaceholder')
+                            }
+                            onChange={(e) => updateField('logoImage', e.target.value)}
+                        />
+                        <span className="field-help">{t('settings.logoImageHelp')}</span>
+                    </label>
+                    <div className="field">
+                        <span>{t('settings.logoImageLocal')}</span>
+                        <div className="image-picker-row">
+                            <label className="btn file-picker-btn">
+                                <ImagePlus size={14} />
+                                {t('settings.chooseImage')}
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={(e) => onPickImage(e, 'logoImage')}
+                                />
+                            </label>
+                            <button
+                                type="button"
+                                className="btn btn-ghost"
+                                disabled={!form.logoImage}
+                                onClick={() => updateField('logoImage', '')}
+                            >
+                                <X size={14} />
+                                {t('settings.clearImage')}
+                            </button>
+                        </div>
+                        <span className="field-help">{t('settings.logoImageLocalHelp', { size: '4MB' })}</span>
+                    </div>
+                </div>
+                {logoImage ? (
+                    <div className="bg-preview">
+                        <div className="bg-preview-label">{t('settings.logoImagePreview')}</div>
+                        <div className="logo-preview-stage">
+                            <div className="brand-mark has-image">
+                                <img src={logoPreviewUrl} alt="" />
+                            </div>
+                        </div>
+                    </div>
+                ) : null}
+            </div>
+        </>
     );
 }
 

@@ -40,11 +40,22 @@ import LanguageSwitcher from '../components/LanguageSwitcher';
 import ToastHost from '../components/ui/ToastHost';
 import GlobalSearch from '../components/GlobalSearch';
 import HelpModal from '../components/HelpModal';
+import QuickCapture from '../components/QuickCapture';
+import StopTimer from '../components/StopTimer';
 import { LoadingState } from '../components/ui/StateViews';
 import { useT } from '../i18n/useT';
 import { useAppStore } from '../stores/appStore';
+import { useToastStore } from '../stores/toastStore';
 import { fetchAppInfo, fetchClasses, fetchLogsAggregate, fetchSettings } from '../api/client';
-import { closeWindow, enterFullscreen, leaveFullscreen, registerGlobalShortcut } from '../platform/nw';
+import {
+    closeWindow,
+    enterFullscreen,
+    focusWindow,
+    isNw,
+    leaveFullscreen,
+    registerGlobalShortcut
+} from '../platform/nw';
+import { readActiveTimer } from '../utils/quickTimer';
 import { formatDuration } from '../utils/format';
 
 const navItems = [
@@ -77,8 +88,14 @@ function Shell() {
     const setSettings = useAppStore((s) => s.setSettings);
     const setClasses = useAppStore((s) => s.setClasses);
     const language = useAppStore((s) => s.language);
+    const backgroundImage = useAppStore((s) => s.settings?.backgroundImage);
+    const logoImage = useAppStore((s) => s.settings?.logoImage);
+    const pushToast = useToastStore((s) => s.pushToast);
     const [searchOpen, setSearchOpen] = useState(false);
     const [helpOpen, setHelpOpen] = useState(false);
+    const [quickOpen, setQuickOpen] = useState(false);
+    const [stopOpen, setStopOpen] = useState(false);
+    const [logoFailed, setLogoFailed] = useState(false);
 
     const settingsQuery = useQuery({ queryKey: ['settings'], queryFn: fetchSettings });
     const classesQuery = useQuery({ queryKey: ['classes'], queryFn: fetchClasses });
@@ -114,18 +131,77 @@ function Shell() {
     }, [navigate]);
 
     useEffect(() => {
+        const openQuickCapture = () => {
+            focusWindow();
+            setQuickOpen(true);
+        };
+        const openStopTimer = () => {
+            if (!readActiveTimer()) {
+                pushToast(t('quickCapture.noActive'), 'info');
+                return;
+            }
+            focusWindow();
+            setStopOpen(true);
+        };
+        if (isNw) {
+            const unregisterQuick = registerGlobalShortcut('Ctrl+Alt+N', openQuickCapture);
+            const unregisterStop = registerGlobalShortcut('Ctrl+Alt+E', openStopTimer);
+            return () => {
+                unregisterQuick();
+                unregisterStop();
+            };
+        }
+        const onKey = (e: KeyboardEvent) => {
+            if (!e.ctrlKey || !e.altKey) return;
+            const key = e.key.toLowerCase();
+            if (key === 'n') {
+                e.preventDefault();
+                openQuickCapture();
+            } else if (key === 'e') {
+                e.preventDefault();
+                openStopTimer();
+            }
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [t, pushToast]);
+
+    useEffect(() => {
         document.title = 'Life Time Tracker';
         document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
     }, [language]);
 
+    useEffect(() => {
+        const root = document.documentElement;
+        const image = typeof backgroundImage === 'string' ? backgroundImage.trim() : '';
+        if (image) {
+            const safe = image.replace(/["\\\r\n]/g, (ch) => encodeURIComponent(ch));
+            root.style.setProperty('--page-bg-image', `url("${safe}")`);
+        } else {
+            root.style.removeProperty('--page-bg-image');
+        }
+        root.classList.toggle('has-bg-image', !!image);
+    }, [backgroundImage]);
+
     const totalTime = totalTimeQuery.data?.[0]?.totalTime ?? 0;
     const info = appInfoQuery.data;
+    const logoSrc = typeof logoImage === 'string' ? logoImage.trim() : '';
+
+    useEffect(() => {
+        setLogoFailed(false);
+    }, [logoSrc]);
 
     return (
         <div className="shell">
             <aside className="sidebar">
                 <div className="brand">
-                    <div className="brand-mark">LTT</div>
+                    {logoSrc && !logoFailed ? (
+                        <div className="brand-mark has-image">
+                            <img src={logoSrc} alt="" onError={() => setLogoFailed(true)} />
+                        </div>
+                    ) : (
+                        <div className="brand-mark">LTT</div>
+                    )}
                     <div>
                         <div className="brand-title">{t('brand.title')}</div>
                         <div className="brand-subtitle">{t('brand.subtitle')}</div>
@@ -168,6 +244,14 @@ function Shell() {
                         </button>
                     </div>
                     <div className="topbar-actions">
+                        <button
+                            type="button"
+                            className="icon-btn"
+                            title={`${t('quickCapture.trigger')} (Ctrl+Alt+N / Ctrl+Alt+E)`}
+                            onClick={() => setQuickOpen(true)}
+                        >
+                            <PenLine size={15} />
+                        </button>
                         <button
                             type="button"
                             className="icon-btn"
@@ -252,6 +336,8 @@ function Shell() {
             <ToastHost />
             <GlobalSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
             <HelpModal open={helpOpen} onClose={() => setHelpOpen(false)} />
+            {quickOpen ? <QuickCapture onClose={() => setQuickOpen(false)} /> : null}
+            {stopOpen ? <StopTimer onClose={() => setStopOpen(false)} /> : null}
         </div>
     );
 }

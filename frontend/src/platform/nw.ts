@@ -56,6 +56,22 @@ export function toggleMaximizeWindow(): void {
     }
 }
 
+/** Bring the main window back to the foreground (used by global shortcuts). */
+export function focusWindow(): void {
+    const win = getCurrentWindow();
+    if (!win) {
+        window.focus?.();
+        return;
+    }
+    try {
+        win.restore?.();
+        win.show?.();
+        win.focus?.();
+    } catch {
+        /* ignore */
+    }
+}
+
 export function closeWindow(): void {
     const win = getCurrentWindow();
     if (win) {
