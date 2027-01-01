@@ -15,6 +15,7 @@ import {
 } from '../utils/quickTimer';
 import QuickTextEditor from './QuickTextEditor';
 import ClassChips from './ClassChips';
+import { notifyDataChanged } from '../utils/crossWindow';
 
 /**
  * Stop-timer dialog: opened by the end-timer shortcut while an activity is being timed.
@@ -22,7 +23,7 @@ import ClassChips from './ClassChips';
  * `#tag` selection). On confirm the start line is rewritten as a `start~end` range
  * record with the edited content and imported.
  */
-export default function StopTimer({ onClose }: { onClose: () => void }) {
+export default function StopTimer({ onClose, popup }: { onClose: () => void; popup?: boolean }) {
     const t = useT();
     const queryClient = useQueryClient();
     const pushToast = useToastStore((s) => s.pushToast);
@@ -54,6 +55,7 @@ export default function StopTimer({ onClose }: { onClose: () => void }) {
             const entry = buildLogBody(text, t('quickCapture.defaultTag'));
             await finishActiveTimer(timer, endedAt, entry.body);
             queryClient.invalidateQueries();
+            notifyDataChanged();
             pushToast(t('quickCapture.stopped', { duration: formatDuration(minutes) }), 'success');
             onClose();
         } catch {
@@ -65,7 +67,7 @@ export default function StopTimer({ onClose }: { onClose: () => void }) {
 
     return (
         <div
-            className="quick-capture-backdrop"
+            className={'quick-capture-backdrop' + (popup ? ' popup-mode' : '')}
             onMouseDown={(e) => {
                 if (e.target === e.currentTarget) onClose();
             }}

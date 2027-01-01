@@ -6,6 +6,7 @@ import { useToastStore } from '../stores/toastStore';
 import { useT } from '../i18n/useT';
 import QuickTextEditor from './QuickTextEditor';
 import ClassChips from './ClassChips';
+import { notifyDataChanged } from '../utils/crossWindow';
 import {
     appendLogLine,
     buildLogLine,
@@ -41,7 +42,7 @@ function writeDraft(value: string): void {
  * what they are doing (with `#tag` suggestions), and appends a timestamped line
  * to today's log file + DB.
  */
-export default function QuickCapture({ onClose }: { onClose: () => void }) {
+export default function QuickCapture({ onClose, popup }: { onClose: () => void; popup?: boolean }) {
     const t = useT();
     const queryClient = useQueryClient();
     const pushToast = useToastStore((s) => s.pushToast);
@@ -76,6 +77,7 @@ export default function QuickCapture({ onClose }: { onClose: () => void }) {
                 text: entry.text
             });
             queryClient.invalidateQueries();
+            notifyDataChanged();
             writeDraft('');
             pushToast(t('quickCapture.started'), 'success');
             onClose();
@@ -96,7 +98,7 @@ export default function QuickCapture({ onClose }: { onClose: () => void }) {
 
     return (
         <div
-            className="quick-capture-backdrop"
+            className={'quick-capture-backdrop' + (popup ? ' popup-mode' : '')}
             onMouseDown={(e) => {
                 if (e.target === e.currentTarget) onClose();
             }}

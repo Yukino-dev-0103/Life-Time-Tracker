@@ -82,6 +82,8 @@ export interface AppSettings {
     editorFontSize?: number;
     editorLineHeight?: number;
     editorLetterSpacing?: number;
+    uiScale?: number;
+    glassBlur?: number;
     [key: string]: unknown;
 }
 

@@ -6,5 +6,7 @@
     "logDir": "~/Documents/life-time-tracker/logs/",
     "editorFontSize": 13,
     "editorLineHeight": 15,
-    "editorLetterSpacing": 0
+    "editorLetterSpacing": 0,
+    "uiScale": 1,
+    "glassBlur": 14
 }

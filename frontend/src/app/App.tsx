@@ -1,24 +1,28 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { HashRouter, Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
+    ALargeSmall,
     BarChart3,
     CalendarDays,
     ChevronLeft,
     ChevronRight,
+    Copy,
+    Droplets,
     FileCheck2,
     FlaskConical,
     FolderKanban,
     HeartPulse,
     LayoutDashboard,
     ListTodo,
-    Maximize2,
+    Minus,
     PenLine,
     Search,
     HelpCircle,
     Repeat,
     ScrollText,
     Settings as SettingsIcon,
+    Square,
     Target,
     X
 } from 'lucide-react';
@@ -46,15 +50,21 @@ import { LoadingState } from '../components/ui/StateViews';
 import { useT } from '../i18n/useT';
 import { useAppStore } from '../stores/appStore';
 import { useToastStore } from '../stores/toastStore';
-import { fetchAppInfo, fetchClasses, fetchLogsAggregate, fetchSettings } from '../api/client';
+import { fetchAppInfo, fetchClasses, fetchLogsAggregate, fetchSettings, saveSettings } from '../api/client';
+import type { AppSettings } from '../api/client';
 import {
     closeWindow,
-    enterFullscreen,
     focusWindow,
     isNw,
-    leaveFullscreen,
-    registerGlobalShortcut
+    isWindowMaximized,
+    minimizeWindow,
+    openQuickCapturePopup,
+    openStopTimerPopup,
+    registerGlobalShortcut,
+    subscribeWindowStateChange,
+    toggleMaximizeWindow
 } from '../platform/nw';
+import { subscribeDataChanged } from '../utils/crossWindow';
 import { readActiveTimer } from '../utils/quickTimer';
 import { formatDuration } from '../utils/format';
 
@@ -85,17 +95,29 @@ export default function App() {
 function Shell() {
     const t = useT();
     const navigate = useNavigate();
+    const queryClient = useQueryClient();
     const setSettings = useAppStore((s) => s.setSettings);
     const setClasses = useAppStore((s) => s.setClasses);
     const language = useAppStore((s) => s.language);
-    const backgroundImage = useAppStore((s) => s.settings?.backgroundImage);
-    const logoImage = useAppStore((s) => s.settings?.logoImage);
+    const settings = useAppStore((s) => s.settings);
+    const backgroundImage = settings?.backgroundImage;
+    const logoImage = settings?.logoImage;
     const pushToast = useToastStore((s) => s.pushToast);
     const [searchOpen, setSearchOpen] = useState(false);
     const [helpOpen, setHelpOpen] = useState(false);
     const [quickOpen, setQuickOpen] = useState(false);
     const [stopOpen, setStopOpen] = useState(false);
     const [logoFailed, setLogoFailed] = useState(false);
+    const [openTuner, setOpenTuner] = useState<'font' | 'blur' | null>(null);
+    const [maximized, setMaximized] = useState(() => isWindowMaximized());
+    const tunerRef = useRef<HTMLDivElement>(null);
+    const saveTimerRef = useRef<number | null>(null);
+    const pendingSettingsRef = useRef<AppSettings | null>(null);
+
+    const rawUiScale = Number(settings?.uiScale ?? 1);
+    const uiScale = Number.isFinite(rawUiScale) ? Math.min(1.5, Math.max(0.8, rawUiScale)) : 1;
+    const rawGlassBlur = Number(settings?.glassBlur ?? 14);
+    const glassBlur = Number.isFinite(rawGlassBlur) ? Math.min(30, Math.max(0, rawGlassBlur)) : 14;
 
     const settingsQuery = useQuery({ queryKey: ['settings'], queryFn: fetchSettings });
     const classesQuery = useQuery({ queryKey: ['classes'], queryFn: fetchClasses });
@@ -130,19 +152,22 @@ function Shell() {
         };
     }, [navigate]);
 
+    const openQuickCapture = useCallback(() => {
+        if (isNw && openQuickCapturePopup(useAppStore.getState().language)) return;
+        focusWindow();
+        setQuickOpen(true);
+    }, []);
+    const openStopTimer = useCallback(() => {
+        if (!readActiveTimer()) {
+            pushToast(t('quickCapture.noActive'), 'info');
+            return;
+        }
+        if (isNw && openStopTimerPopup(useAppStore.getState().language)) return;
+        focusWindow();
+        setStopOpen(true);
+    }, [t, pushToast]);
+
     useEffect(() => {
-        const openQuickCapture = () => {
-            focusWindow();
-            setQuickOpen(true);
-        };
-        const openStopTimer = () => {
-            if (!readActiveTimer()) {
-                pushToast(t('quickCapture.noActive'), 'info');
-                return;
-            }
-            focusWindow();
-            setStopOpen(true);
-        };
         if (isNw) {
             const unregisterQuick = registerGlobalShortcut('Ctrl+Alt+N', openQuickCapture);
             const unregisterStop = registerGlobalShortcut('Ctrl+Alt+E', openStopTimer);
@@ -164,7 +189,15 @@ function Shell() {
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [t, pushToast]);
+    }, [openQuickCapture, openStopTimer]);
+
+    useEffect(
+        () =>
+            subscribeDataChanged(() => {
+                queryClient.invalidateQueries();
+            }),
+        [queryClient]
+    );
 
     useEffect(() => {
         document.title = 'Life Time Tracker';
@@ -182,6 +215,55 @@ function Shell() {
         }
         root.classList.toggle('has-bg-image', !!image);
     }, [backgroundImage]);
+
+    useEffect(() => {
+        const root = document.documentElement;
+        root.style.zoom = uiScale === 1 ? '' : String(uiScale);
+    }, [uiScale]);
+
+    useEffect(() => {
+        document.documentElement.style.setProperty('--glass-blur', `${glassBlur}px`);
+    }, [glassBlur]);
+
+    useEffect(() => subscribeWindowStateChange(() => setMaximized(isWindowMaximized())), []);
+
+    useEffect(() => {
+        if (!openTuner) return;
+        const onDown = (e: MouseEvent) => {
+            if (tunerRef.current && !tunerRef.current.contains(e.target as Node)) setOpenTuner(null);
+        };
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setOpenTuner(null);
+        };
+        window.addEventListener('mousedown', onDown);
+        window.addEventListener('keydown', onKey);
+        return () => {
+            window.removeEventListener('mousedown', onDown);
+            window.removeEventListener('keydown', onKey);
+        };
+    }, [openTuner]);
+
+    useEffect(
+        () => () => {
+            if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current);
+        },
+        []
+    );
+
+    const updateUiSetting = (patch: Partial<AppSettings>) => {
+        const current = useAppStore.getState().settings ?? ({} as AppSettings);
+        const next = { ...current, ...patch } as AppSettings;
+        setSettings(next);
+        queryClient.setQueryData(['settings'], next);
+        pendingSettingsRef.current = next;
+        if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current);
+        saveTimerRef.current = window.setTimeout(() => {
+            const toSave = pendingSettingsRef.current;
+            pendingSettingsRef.current = null;
+            if (!toSave) return;
+            saveSettings(toSave).catch(() => pushToast(t('common.error'), 'error'));
+        }, 350);
+    };
 
     const totalTime = totalTimeQuery.data?.[0]?.totalTime ?? 0;
     const info = appInfoQuery.data;
@@ -248,7 +330,7 @@ function Shell() {
                             type="button"
                             className="icon-btn"
                             title={`${t('quickCapture.trigger')} (Ctrl+Alt+N / Ctrl+Alt+E)`}
-                            onClick={() => setQuickOpen(true)}
+                            onClick={openQuickCapture}
                         >
                             <PenLine size={15} />
                         </button>
@@ -268,6 +350,70 @@ function Shell() {
                         >
                             <HelpCircle size={15} />
                         </button>
+                        <div className="topbar-tuner" ref={tunerRef}>
+                            <div className="topbar-popover-anchor">
+                                <button
+                                    type="button"
+                                    className={'icon-btn' + (openTuner === 'font' ? ' active' : '')}
+                                    title={t('header.fontSize')}
+                                    onClick={() => setOpenTuner((prev) => (prev === 'font' ? null : 'font'))}
+                                >
+                                    <ALargeSmall size={16} />
+                                </button>
+                                {openTuner === 'font' ? (
+                                    <div className="topbar-popover" role="dialog" aria-label={t('header.fontSize')}>
+                                        <div className="topbar-popover-head">
+                                            <span>{t('header.fontSize')}</span>
+                                            <span className="topbar-popover-value">{Math.round(uiScale * 100)}%</span>
+                                        </div>
+                                        <input
+                                            type="range"
+                                            className="tuner-slider"
+                                            min={0.8}
+                                            max={1.5}
+                                            step={0.05}
+                                            value={uiScale}
+                                            onChange={(e) => updateUiSetting({ uiScale: Number(e.target.value) })}
+                                        />
+                                        <div className="topbar-popover-scale">
+                                            <span>80%</span>
+                                            <span>150%</span>
+                                        </div>
+                                    </div>
+                                ) : null}
+                            </div>
+                            <div className="topbar-popover-anchor">
+                                <button
+                                    type="button"
+                                    className={'icon-btn' + (openTuner === 'blur' ? ' active' : '')}
+                                    title={t('header.glassBlur')}
+                                    onClick={() => setOpenTuner((prev) => (prev === 'blur' ? null : 'blur'))}
+                                >
+                                    <Droplets size={15} />
+                                </button>
+                                {openTuner === 'blur' ? (
+                                    <div className="topbar-popover" role="dialog" aria-label={t('header.glassBlur')}>
+                                        <div className="topbar-popover-head">
+                                            <span>{t('header.glassBlur')}</span>
+                                            <span className="topbar-popover-value">{glassBlur}px</span>
+                                        </div>
+                                        <input
+                                            type="range"
+                                            className="tuner-slider"
+                                            min={0}
+                                            max={30}
+                                            step={1}
+                                            value={glassBlur}
+                                            onChange={(e) => updateUiSetting({ glassBlur: Number(e.target.value) })}
+                                        />
+                                        <div className="topbar-popover-scale">
+                                            <span>0px</span>
+                                            <span>30px</span>
+                                        </div>
+                                    </div>
+                                ) : null}
+                            </div>
+                        </div>
                         <LanguageSwitcher />
                         <Link to="/lab" className="icon-btn" title={t('header.lab')}>
                             <FlaskConical size={15} />
@@ -281,10 +427,18 @@ function Shell() {
                         <button
                             type="button"
                             className="icon-btn"
-                            title={document.fullscreenElement ? t('header.exitFullscreen') : t('header.fullscreen')}
-                            onClick={() => (document.fullscreenElement ? leaveFullscreen() : enterFullscreen())}
+                            title={t('header.minimize')}
+                            onClick={minimizeWindow}
                         >
-                            <Maximize2 size={15} />
+                            <Minus size={15} />
+                        </button>
+                        <button
+                            type="button"
+                            className="icon-btn"
+                            title={maximized ? t('header.restore') : t('header.maximize')}
+                            onClick={toggleMaximizeWindow}
+                        >
+                            {maximized ? <Copy size={14} /> : <Square size={13} />}
                         </button>
                         <button type="button" className="icon-btn" title={t('header.close')} onClick={closeWindow}>
                             <X size={15} />
