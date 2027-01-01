@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import type { EChartsCoreOption } from 'echarts/core';
@@ -23,6 +23,7 @@ import ProgressRing from '../components/ui/ProgressRing';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/StateViews';
 import { formatDuration, formatPercent, granularityRange, rangeToDate, type DateType } from '../utils/format';
 import { resolveLogIcon, type ClassLike } from '../utils/classIcon';
+import { getHolidayOn, getUpcomingHolidays } from '../utils/holidays';
 
 const DATE_TABS: { key: DateType; labelKey: string }[] = [
     { key: 'yesterday', labelKey: 'dashboard.tab.yesterday' },
@@ -341,7 +342,7 @@ function YesterdayGoals() {
     const t = useT();
     const goalsQuery = useQuery({ queryKey: ['goals'], queryFn: fetchGoals });
     return (
-        <section className="panel">
+        <section className="panel goals-panel">
             <div className="panel-header">
                 <h2>{t('dashboard.yesterdayGoal')}</h2>
             </div>
@@ -399,10 +400,10 @@ function GoalProgressItem({ goal }: { goal: Goal }) {
 
     return (
         <div className="goal-item">
-            <ProgressRing percent={progress} size={46} />
+            <ProgressRing percent={progress} size={54} />
             <div className="goal-item-body">
                 <div className="goal-item-name">
-                    <Target size={14} /> {goal.name}
+                    <Target size={15} /> {goal.name}
                 </div>
                 <div className="goal-item-meta">
                     {t('dashboard.yesterday')}: {formatDuration(dayTime)} / {formatDuration(oneDayTime)}
@@ -531,14 +532,21 @@ function CalendarHeatmap({
             },
             calendar: {
                 top: 28,
-                left: 36,
-                right: 12,
-                cellSize: ['auto', 13],
+                left: 24,
+                right: 4,
+                cellSize: ['auto', 19],
                 range: String(year),
                 splitLine: { show: false },
                 itemStyle: { color: '#fff', borderWidth: 2, borderColor: '#f1f5f9' },
-                dayLabel: { firstDay: 1, fontSize: 9, color: '#94a3b8' },
-                monthLabel: { fontSize: 10, color: '#64748b' },
+                dayLabel: { firstDay: 1, fontSize: 10.5, color: '#94a3b8', margin: 6 },
+                monthLabel: {
+                    fontSize: 10.5,
+                    color: '#64748b',
+                    margin: 9,
+                    // Narrow dashboard cards: show every other month so labels never collide.
+                    formatter: (params: { M: number; nameMap: string }) =>
+                        params.M % 2 === 1 ? params.nameMap : ''
+                },
                 yearLabel: { show: false }
             },
             series: [
@@ -575,42 +583,172 @@ function CalendarHeatmap({
 
 /* ----------------------------- Month Countdown --------------------------- */
 
+const WEEKDAYS_ZH = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+function clampPercent(value: number): number {
+    if (!Number.isFinite(value)) return 0;
+    return Math.max(0, Math.min(100, value));
+}
+
 function MonthCountdown() {
     const t = useT();
-    const settings = useAppStore((s) => s.settings);
-    const birthday = settings?.birthday || '2014-08-01';
-    const lifeYears = 70;
-    const birth = dayjs(birthday);
-    const now = dayjs();
-    const totalMonths = lifeYears * 12;
-    const livedMonths = Math.max(0, Math.min(totalMonths, now.diff(birth, 'month')));
-    const percent = (livedMonths / totalMonths) * 100;
+    const language = useAppStore((s) => s.language);
+    const [now, setNow] = useState(() => dayjs());
+
+    useEffect(() => {
+        const timer = window.setInterval(() => setNow(dayjs()), 30000);
+        return () => window.clearInterval(timer);
+    }, []);
+
+    const year = now.year();
+    const daysInYear = new Date(year, 1, 29).getMonth() === 1 ? 366 : 365;
+    const dayOfYear = now.diff(now.startOf('year'), 'day') + 1;
+    const yearLeftDays = daysInYear - dayOfYear;
+    const yearPercent = (dayOfYear / daysInYear) * 100;
+
+    const daysInMonth = now.daysInMonth();
+    const dayOfMonth = now.date();
+    const monthLeftDays = daysInMonth - dayOfMonth;
+    const monthPercent = (dayOfMonth / daysInMonth) * 100;
+
+    // Week starts on Monday; today counts as elapsed so the bar matches the remaining days.
+    const weekIndex = ((now.day() + 6) % 7) + 1;
+    const weekLeftDays = 7 - weekIndex;
+    const weekPercent = (weekIndex / 7) * 100;
+
+    const dayPercent = (now.diff(now.startOf('day'), 'millisecond') / 86400000) * 100;
+    const remainingMinutes = Math.max(0, Math.ceil(now.endOf('day').diff(now, 'minute')));
+    const remainingHours = Math.max(1, Math.ceil(remainingMinutes / 60));
+    const dayLeftCount = remainingMinutes >= 60 ? remainingHours : remainingMinutes;
+    const dayLeftUnit =
+        remainingMinutes >= 60
+            ? language === 'zh'
+                ? '小时'
+                : remainingHours === 1
+                  ? 'hour'
+                  : 'hours'
+            : language === 'zh'
+              ? '分钟'
+              : remainingMinutes === 1
+                ? 'minute'
+                : 'minutes';
+    const dayLeftText = t('dashboard.dayLeft', { count: dayLeftCount, unit: dayLeftUnit });
+
+    const rows = [
+        { key: 'year', label: t('dashboard.yearLeft', { days: yearLeftDays }), percent: yearPercent },
+        { key: 'month', label: t('dashboard.monthLeft', { days: monthLeftDays }), percent: monthPercent },
+        { key: 'week', label: t('dashboard.weekLeft', { days: weekLeftDays }), percent: weekPercent },
+        { key: 'day', label: dayLeftText, percent: dayPercent }
+    ];
+
+    const todayStart = now.startOf('day');
+    const todayHoliday = getHolidayOn(todayStart);
+    const upcoming = getUpcomingHolidays(todayStart, 3);
+    const holidayName = (holiday: { nameZh: string; nameEn: string }) =>
+        language === 'zh' ? holiday.nameZh : holiday.nameEn;
+    const holidayGreeting = (holiday: { greetingZh: string; greetingEn: string }) =>
+        language === 'zh' ? holiday.greetingZh : holiday.greetingEn;
+
+    let greeting = '';
+    if (todayHoliday) {
+        greeting = holidayGreeting(todayHoliday);
+    } else if (upcoming.length) {
+        const nextHoliday = upcoming[0];
+        greeting =
+            nextHoliday.daysUntil === 1
+                ? t('dashboard.holidayTomorrow', { name: holidayName(nextHoliday) })
+                : t('dashboard.untilHoliday', { name: holidayName(nextHoliday), days: nextHoliday.daysUntil });
+    }
+
+    const dateTitle =
+        language === 'zh'
+            ? `${year}年${now.month() + 1}月${now.date()}日 ${WEEKDAYS_ZH[now.day()]}`
+            : now.format('MMM D, YYYY · ddd');
+    const dateValue = now.format('YYYY-MM-DD');
+
+    const hourAngle = (now.hour() % 12) * 30 + now.minute() * 0.5;
+    const minuteAngle = now.minute() * 6;
 
     return (
-        <section className="panel">
-            <div className="panel-header">
-                <h2>{t('dashboard.monthCountdown')}</h2>
+        <section className="day-countdown-card">
+            <div className="day-countdown-head">{dateTitle}</div>
+            <div className="day-countdown-rows">
+                {rows.map((row) => {
+                    const percent = clampPercent(row.percent);
+                    return (
+                        <div key={row.key} className="day-countdown-row">
+                            <span className="day-countdown-percent">{percent.toFixed(1)}%</span>
+                            <div className="day-countdown-main">
+                                <div className="day-countdown-label">{row.label}</div>
+                                <div className="day-countdown-track">
+                                    <div className="day-countdown-fill" style={{ width: `${percent}%` }} />
+                                </div>
+                            </div>
+                        </div>
+                    );
+                })}
             </div>
-            <div className="countdown">
-                <ProgressRing
-                    percent={percent}
-                    size={72}
-                    stroke={7}
-                    color="#6366f1"
-                    label={`${Math.floor(livedMonths / 12)}y`}
-                />
-                <div className="countdown-body">
-                    <div className="countdown-text">
-                        {t('dashboard.monthCountdownText', {
-                            total: totalMonths,
-                            lived: livedMonths,
-                            percent: percent.toFixed(1)
-                        })}
-                    </div>
-                    <div className="progress-track">
-                        <div className="progress-fill" style={{ width: `${percent}%` }} />
-                    </div>
+            <div className="day-countdown-divider" />
+            <div className="day-countdown-footer">
+                <div className="day-countdown-footer-text">
+                    <div className="day-countdown-today">{t('dashboard.todayIs')}</div>
+                    <div className="day-countdown-greeting">{greeting}</div>
+                    <div className="day-countdown-date">{dateValue}</div>
+                    {upcoming.length ? (
+                        <div className="day-countdown-reminders">
+                            <span className="day-countdown-reminders-title">{t('dashboard.holidayReminders')}</span>
+                            <div className="day-countdown-reminder-list">
+                                {upcoming.map((holiday) => (
+                                    <span key={holiday.id} className="day-countdown-reminder">
+                                        {holidayName(holiday)} ·{' '}
+                                        {holiday.daysUntil === 1
+                                            ? t('dashboard.holidayTomorrowChip')
+                                            : t('dashboard.holidayInDays', { days: holiday.daysUntil })}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    ) : null}
                 </div>
+                <svg className="day-countdown-clock" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" strokeWidth="2" />
+                    <circle cx="60" cy="60" r="4" fill="currentColor" />
+                    {Array.from({ length: 12 }).map((_, index) => {
+                        const angle = index * 30;
+                        return (
+                            <line
+                                key={index}
+                                x1="60"
+                                y1="14"
+                                x2="60"
+                                y2={index % 3 === 0 ? 24 : 20}
+                                stroke="currentColor"
+                                strokeWidth={index % 3 === 0 ? 2.5 : 1.5}
+                                transform={`rotate(${angle} 60 60)`}
+                            />
+                        );
+                    })}
+                    <line
+                        x1="60"
+                        y1="60"
+                        x2="60"
+                        y2="32"
+                        stroke="currentColor"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        transform={`rotate(${hourAngle} 60 60)`}
+                    />
+                    <line
+                        x1="60"
+                        y1="60"
+                        x2="60"
+                        y2="22"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        transform={`rotate(${minuteAngle} 60 60)`}
+                    />
+                </svg>
             </div>
         </section>
     );
@@ -628,32 +766,50 @@ function SleepPeriod() {
     });
     const rows: SleepStat[] = Array.isArray(query.data) ? query.data : [];
     const option = useMemo<EChartsCoreOption>(() => {
-        const data = rows.map((row) => [
-            dayjs(row.result.date).format('MM-DD'),
-            row.result.sleepTime > 0 ? row.result.sleepTime : 0
-        ]);
+        const sleepByDate = new Map(
+            rows.map((row) => [
+                dayjs(row.result.date).format('YYYY-MM-DD'),
+                row.result.sleepTime > 0 ? row.result.sleepTime : 0
+            ])
+        );
+        const today = dayjs().startOf('day');
+        const days = Array.from({ length: 30 }, (_, index) => today.subtract(30 - index, 'day'));
+        const labels = days.map((day) => day.format('MM-DD'));
+        const values = days.map((day) => sleepByDate.get(day.format('YYYY-MM-DD')) ?? 0);
         return {
-            grid: { left: 35, right: 12, top: 16, bottom: 24 },
-            tooltip: { trigger: 'axis' },
-            xAxis: { type: 'category', data: data.map((d) => d[0]), axisLabel: { fontSize: 10, color: '#94a3b8' } },
+            grid: { left: 44, right: 18, top: 24, bottom: 34 },
+            tooltip: {
+                trigger: 'axis',
+                textStyle: { fontSize: 12 },
+                axisPointer: { type: 'line', lineStyle: { color: '#cbd5e1', type: 'dashed' } }
+            },
+            xAxis: {
+                type: 'category',
+                data: labels,
+                axisLine: { lineStyle: { color: '#cbd5e1' } },
+                axisTick: { show: false },
+                axisLabel: { fontSize: 11, color: '#64748b', margin: 12, hideOverlap: true }
+            },
             yAxis: {
                 type: 'value',
-                axisLabel: { fontSize: 10, color: '#94a3b8' },
-                splitLine: { lineStyle: { color: '#eef2f7' } }
+                axisLine: { show: false },
+                axisTick: { show: false },
+                axisLabel: { fontSize: 12, color: '#64748b', margin: 12 },
+                splitLine: { lineStyle: { color: '#e2e8f0' } }
             },
             series: [
                 {
                     type: 'bar',
-                    data: data.map((d) => d[1]),
-                    barMaxWidth: 12,
-                    itemStyle: { color: '#0ea5e9', borderRadius: [4, 4, 0, 0] }
+                    data: values,
+                    barMaxWidth: 14,
+                    itemStyle: { color: '#0ea5e9', borderRadius: [5, 5, 0, 0] }
                 }
             ]
         };
     }, [rows]);
 
     return (
-        <section className="panel">
+        <section className="panel sleep-panel">
             <div className="panel-header">
                 <h2>{t('dashboard.sleepTitle')}</h2>
             </div>
@@ -668,7 +824,9 @@ function SleepPeriod() {
             ) : rows.length === 0 ? (
                 <EmptyState>{t('dashboard.sleepEmpty')}</EmptyState>
             ) : (
-                <EChart option={option} height={200} />
+                <div className="sleep-chart-wrap">
+                    <EChart option={option} height="100%" />
+                </div>
             )}
         </section>
     );

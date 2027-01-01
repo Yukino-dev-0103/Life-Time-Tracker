@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
-import { CheckCircle2, Pencil, RotateCcw, Trash2 } from 'lucide-react';
-import { deleteTask, fetchProjects, fetchTasks, updateTask, type Project, type Task } from '../api/client';
+import { CheckCircle2, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react';
+import { createTask, deleteTask, fetchProjects, fetchTasks, updateTask, type Project, type Task } from '../api/client';
 import { useToastStore } from '../stores/toastStore';
 import { useT } from '../i18n/useT';
 import Modal from '../components/ui/Modal';
@@ -18,6 +18,21 @@ interface TaskForm {
     marked: boolean;
     tags: string;
 }
+
+interface CreateTaskForm extends TaskForm {
+    projectId: string;
+    versionId: string;
+}
+
+const emptyCreateForm: CreateTaskForm = {
+    name: '',
+    progress: 0,
+    estimatedTime: 0,
+    marked: false,
+    tags: '',
+    projectId: '',
+    versionId: ''
+};
 
 function taskToForm(task: Task): TaskForm {
     return {
@@ -38,6 +53,8 @@ export default function Tasks() {
     const [editing, setEditing] = useState<Task | null>(null);
     const [form, setForm] = useState<TaskForm | null>(null);
     const [deleting, setDeleting] = useState<Task | null>(null);
+    const [createOpen, setCreateOpen] = useState(false);
+    const [createForm, setCreateForm] = useState<CreateTaskForm>(emptyCreateForm);
 
     const tasksQuery = useQuery({
         queryKey: ['tasks-page', status],
@@ -87,6 +104,49 @@ export default function Tasks() {
         },
         onError: () => pushToast(t('common.error'), 'error')
     });
+    const createMutation = useMutation({
+        mutationFn: () =>
+            createTask({
+                name: createForm.name.trim(),
+                projectId: createForm.projectId || undefined,
+                versionId: createForm.versionId || undefined,
+                progress: Number(createForm.progress) || 0,
+                estimatedTime: Number(createForm.estimatedTime) || 0,
+                marked: createForm.marked,
+                tags: createForm.tags
+                    .split(',')
+                    .map((s) => s.trim())
+                    .filter(Boolean),
+                children: [],
+                createTime: new Date().toISOString(),
+                lastActiveTime: new Date().toISOString()
+            }),
+        onSuccess: () => {
+            invalidateTasks();
+            queryClient.invalidateQueries({ queryKey: ['projects'] });
+            queryClient.invalidateQueries({ queryKey: ['projects-lite'] });
+            setCreateOpen(false);
+            setCreateForm(emptyCreateForm);
+            pushToast(t('tasks.created'), 'success');
+        },
+        onError: () => pushToast(t('tasks.createFailed'), 'error')
+    });
+
+    const openCreate = () => {
+        setCreateForm(emptyCreateForm);
+        setCreateOpen(true);
+    };
+    const submitCreate = () => {
+        if (!createForm.name.trim()) {
+            pushToast(t('tasks.nameRequired'), 'error');
+            return;
+        }
+        createMutation.mutate();
+    };
+    const createVersions = useMemo(
+        () => (projectsQuery.data ?? []).find((p) => p._id === createForm.projectId)?.versions ?? [],
+        [projectsQuery.data, createForm.projectId]
+    );
 
     const openEdit = (task: Task) => {
         setEditing(task);
@@ -119,6 +179,9 @@ export default function Tasks() {
                     <h1>{t('tasks.title')}</h1>
                 </div>
                 <div className="header-actions">
+                    <button type="button" className="btn btn-create" onClick={openCreate}>
+                        <Plus size={14} /> {t('tasks.new')}
+                    </button>
                     <input
                         className="input search-input"
                         value={keyword}
@@ -311,6 +374,120 @@ export default function Tasks() {
                         </label>
                     </div>
                 ) : null}
+            </Modal>
+
+            <Modal
+                open={createOpen}
+                title={t('tasks.createTitle')}
+                onClose={() => setCreateOpen(false)}
+                footer={
+                    <>
+                        <button type="button" className="btn" onClick={() => setCreateOpen(false)}>
+                            {t('common.cancel')}
+                        </button>
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                            disabled={createMutation.isPending}
+                            onClick={submitCreate}
+                        >
+                            {t('common.save')}
+                        </button>
+                    </>
+                }
+            >
+                <div className="form-stack">
+                    <label className="field">
+                        <span>{t('tasks.name')}</span>
+                        <input
+                            className="input"
+                            value={createForm.name}
+                            placeholder={t('tasks.namePlaceholder')}
+                            autoFocus
+                            onChange={(e) => setCreateForm({ ...createForm, name: e.target.value })}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter') submitCreate();
+                            }}
+                        />
+                    </label>
+                    <div className="form-grid two">
+                        <label className="field">
+                            <span>{t('tasks.project')}</span>
+                            <select
+                                className="input"
+                                value={createForm.projectId}
+                                onChange={(e) =>
+                                    setCreateForm({ ...createForm, projectId: e.target.value, versionId: '' })
+                                }
+                            >
+                                <option value="">{t('tasks.projectPlaceholder')}</option>
+                                {(projectsQuery.data ?? []).map((project) => (
+                                    <option key={project._id} value={project._id}>
+                                        {project.name}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+                        <label className="field">
+                            <span>{t('tasks.version')}</span>
+                            <select
+                                className="input"
+                                value={createForm.versionId}
+                                disabled={!createForm.projectId || createVersions.length === 0}
+                                onChange={(e) => setCreateForm({ ...createForm, versionId: e.target.value })}
+                            >
+                                <option value="">{t('tasks.versionPlaceholder')}</option>
+                                {createVersions.map((version) => (
+                                    <option key={version._id} value={version._id}>
+                                        {version.name}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+                    </div>
+                    <div className="form-grid two">
+                        <label className="field">
+                            <span>{t('tasks.progress')}</span>
+                            <input
+                                className="input"
+                                type="number"
+                                min={0}
+                                max={100}
+                                value={createForm.progress}
+                                onChange={(e) => setCreateForm({ ...createForm, progress: Number(e.target.value) })}
+                            />
+                        </label>
+                        <label className="field">
+                            <span>{t('tasks.estimatedTime')}</span>
+                            <input
+                                className="input"
+                                type="number"
+                                min={0}
+                                value={createForm.estimatedTime}
+                                onChange={(e) =>
+                                    setCreateForm({ ...createForm, estimatedTime: Number(e.target.value) })
+                                }
+                            />
+                        </label>
+                    </div>
+                    <label className="field">
+                        <span>{t('tasks.tags')}</span>
+                        <input
+                            className="input"
+                            value={createForm.tags}
+                            placeholder={t('tasks.tagsPlaceholder')}
+                            onChange={(e) => setCreateForm({ ...createForm, tags: e.target.value })}
+                        />
+                    </label>
+                    <label className="checkbox-field">
+                        <input
+                            type="checkbox"
+                            checked={createForm.marked}
+                            onChange={(e) => setCreateForm({ ...createForm, marked: e.target.checked })}
+                        />
+                        <span>{t('tasks.marked')}</span>
+                    </label>
+                </div>
             </Modal>
 
             <Modal

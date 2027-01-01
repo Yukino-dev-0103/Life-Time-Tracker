@@ -28,6 +28,9 @@ interface SettingsForm {
     normalCost: number;
     backgroundImage: string;
     logoImage: string;
+    editorFontSize: number;
+    editorLineHeight: number;
+    editorLetterSpacing: number;
     [key: string]: unknown;
 }
 
@@ -59,7 +62,10 @@ export default function Settings() {
                 sleepValue: Number(settingsQuery.data.sleepValue ?? 10),
                 normalCost: Number(settingsQuery.data.normalCost ?? -4),
                 backgroundImage: String(settingsQuery.data.backgroundImage ?? ''),
-                logoImage: String(settingsQuery.data.logoImage ?? '')
+                logoImage: String(settingsQuery.data.logoImage ?? ''),
+                editorFontSize: Number(settingsQuery.data.editorFontSize ?? 13),
+                editorLineHeight: Number(settingsQuery.data.editorLineHeight ?? 15),
+                editorLetterSpacing: Number(settingsQuery.data.editorLetterSpacing ?? 0)
             });
         }
     }, [settingsQuery.data]);
@@ -337,6 +343,57 @@ function ApplicationSettings({
                         </div>
                     </div>
                 ) : null}
+            </div>
+            <div className="settings-section">
+                <h2>{t('settings.editorTitle')}</h2>
+                <div className="form-grid">
+                    <label className="field">
+                        <span>{t('settings.editorFontSize')}</span>
+                        <input
+                            className="input"
+                            type="number"
+                            min={10}
+                            max={32}
+                            step={1}
+                            value={form.editorFontSize}
+                            onChange={(e) => {
+                                const next = Number(e.target.value);
+                                const autoLine = Math.ceil(form.editorFontSize * 1.15);
+                                updateField('editorFontSize', next);
+                                if (form.editorLineHeight === autoLine && Number.isFinite(next)) {
+                                    updateField('editorLineHeight', Math.ceil(next * 1.15));
+                                }
+                            }}
+                        />
+                        <span className="field-help">{t('settings.editorFontSizeHelp')}</span>
+                    </label>
+                    <label className="field">
+                        <span>{t('settings.editorLineHeight')}</span>
+                        <input
+                            className="input"
+                            type="number"
+                            min={12}
+                            max={64}
+                            step={1}
+                            value={form.editorLineHeight}
+                            onChange={(e) => updateField('editorLineHeight', Number(e.target.value))}
+                        />
+                        <span className="field-help">{t('settings.editorLineHeightHelp')}</span>
+                    </label>
+                    <label className="field">
+                        <span>{t('settings.editorLetterSpacing')}</span>
+                        <input
+                            className="input"
+                            type="number"
+                            min={0}
+                            max={8}
+                            step={0.5}
+                            value={form.editorLetterSpacing}
+                            onChange={(e) => updateField('editorLetterSpacing', Number(e.target.value))}
+                        />
+                        <span className="field-help">{t('settings.editorLetterSpacingHelp')}</span>
+                    </label>
+                </div>
             </div>
         </>
     );

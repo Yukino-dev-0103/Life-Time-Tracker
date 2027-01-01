@@ -179,15 +179,15 @@ export function makeCalendarHeatmapOption(rows: ReportBucket[], year: number): E
             inRange: { color: ['#eef2ff', '#c7d2fe', '#818cf8', '#4f46e5'] }
         },
         calendar: {
-            top: 30,
-            left: 36,
-            right: 12,
+            top: 32,
+            left: 40,
+            right: 14,
             cellSize: ['auto', 15],
             range: String(year),
             splitLine: { show: false },
             itemStyle: { color: '#fff', borderWidth: 2, borderColor: '#f1f5f9' },
-            dayLabel: { firstDay: 1, fontSize: 9, color: '#94a3b8' },
-            monthLabel: { fontSize: 10, color: '#64748b' },
+            dayLabel: { firstDay: 1, fontSize: 10, color: '#94a3b8', margin: 8 },
+            monthLabel: { fontSize: 10, color: '#64748b', margin: 10 },
             yearLabel: { show: false }
         },
         series: [{ type: 'heatmap', coordinateSystem: 'calendar', data }]

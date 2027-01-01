@@ -79,6 +79,9 @@ export interface AppSettings {
     logDir?: string;
     birthday?: string;
     startDate?: string;
+    editorFontSize?: number;
+    editorLineHeight?: number;
+    editorLetterSpacing?: number;
     [key: string]: unknown;
 }
 
@@ -332,6 +335,7 @@ export const fetchAchieveGoal = (date: string, includeUpdate = false) =>
 
 export const fetchProjects = (params?: QueryParams) => apiGet<Project[]>('/projects', params);
 export const fetchProject = (id: string) => apiGet<Project>(`/projects/${id}`);
+export const createProject = (project: Partial<Project>) => apiPost<Project>('/projects', project);
 export const deleteProject = (id: string) => apiDelete<{ success: boolean }>(`/projects/${id}`);
 export const fetchVersions = (params?: QueryParams) => apiGet<Version[]>('/versions', params);
 export const createVersion = (version: Partial<Version>) => apiPost<Version>('/versions', version);

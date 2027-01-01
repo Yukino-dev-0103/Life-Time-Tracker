@@ -3,5 +3,8 @@
     "sleepValue": 10,
     "normalCost": -4,
     "serverPort": 24763,
-    "logDir": "~/Documents/life-time-tracker/logs/"
+    "logDir": "~/Documents/life-time-tracker/logs/",
+    "editorFontSize": 13,
+    "editorLineHeight": 15,
+    "editorLetterSpacing": 0
 }

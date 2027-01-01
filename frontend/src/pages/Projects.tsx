@@ -2,11 +2,22 @@ import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { Clock3, FolderKanban, ListTodo, Plus, Search, Trash2 } from 'lucide-react';
-import { createTask, createVersion, deleteProject, deleteTask, deleteVersion, fetchProjects, type Project } from '../api/client';
+import {
+    ApiError,
+    createProject,
+    createTask,
+    createVersion,
+    deleteProject,
+    deleteTask,
+    deleteVersion,
+    fetchProjects,
+    type Project
+} from '../api/client';
 import { useAppStore } from '../stores/appStore';
 import { useToastStore } from '../stores/toastStore';
 import { useT } from '../i18n/useT';
 import Modal from '../components/ui/Modal';
+import ClassChips from '../components/ClassChips';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/StateViews';
 import { formatDuration } from '../utils/format';
 
@@ -18,6 +29,10 @@ export default function Projects() {
     const [keyword, setKeyword] = useState('');
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [deleting, setDeleting] = useState<Project | null>(null);
+    const [createOpen, setCreateOpen] = useState(false);
+    const [createName, setCreateName] = useState('');
+    const [createClasses, setCreateClasses] = useState<string[]>([]);
+    const [createTags, setCreateTags] = useState('');
     const classMap = useMemo(() => new Map(classes.map((c) => [c._id, c])), [classes]);
 
     const projectsQuery = useQuery({
@@ -37,8 +52,62 @@ export default function Projects() {
         },
         onError: () => pushToast(t('projects.deleteFailed'), 'error')
     });
+    const createMutation = useMutation({
+        mutationFn: (data: { name: string; classes: string[]; tags: string[] }) =>
+            createProject({
+                name: data.name,
+                classes: data.classes,
+                tags: data.tags,
+                progress: 0
+            }),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['projects'] });
+            queryClient.invalidateQueries({ queryKey: ['projects-lite'] });
+            queryClient.invalidateQueries({ queryKey: ['appInfo'] });
+            setCreateOpen(false);
+            setCreateName('');
+            setCreateClasses([]);
+            setCreateTags('');
+            pushToast(t('projects.createSuccess'), 'success');
+        },
+        onError: (err) =>
+            pushToast(
+                err instanceof ApiError && err.status === 409 ? t('projects.nameExists') : t('projects.createFailed'),
+                'error'
+            )
+    });
 
-    const selected = useMemo(() => (projectsQuery.data ?? []).find((p) => p._id === selectedId) ?? null, [projectsQuery.data, selectedId]);
+    const openCreate = () => {
+        setCreateName('');
+        setCreateClasses([]);
+        setCreateTags('');
+        setCreateOpen(true);
+    };
+    const submitCreate = () => {
+        const name = createName.trim();
+        if (!name) {
+            pushToast(t('projects.nameRequired'), 'error');
+            return;
+        }
+        const exists = (projectsQuery.data ?? []).some((p) => p.name.trim().toLowerCase() === name.toLowerCase());
+        if (exists) {
+            pushToast(t('projects.nameExists'), 'error');
+            return;
+        }
+        createMutation.mutate({
+            name,
+            classes: createClasses,
+            tags: createTags
+                .split(',')
+                .map((s) => s.trim())
+                .filter(Boolean)
+        });
+    };
+
+    const selected = useMemo(
+        () => (projectsQuery.data ?? []).find((p) => p._id === selectedId) ?? null,
+        [projectsQuery.data, selectedId]
+    );
     const projects = useMemo(() => {
         const list = projectsQuery.data ?? [];
         const q = keyword.trim().toLowerCase();
@@ -53,6 +122,9 @@ export default function Projects() {
                     <h1>{t('projects.title')}</h1>
                 </div>
                 <div className="header-actions">
+                    <button type="button" className="btn btn-create" onClick={openCreate}>
+                        <Plus size={14} /> {t('projects.new')}
+                    </button>
                     <div className="search-box">
                         <Search size={14} />
                         <input
@@ -101,6 +173,64 @@ export default function Projects() {
                 width={640}
             >
                 {selected ? <ProjectDetail project={selected} classMap={classMap} /> : null}
+            </Modal>
+
+            <Modal
+                open={createOpen}
+                title={t('projects.createTitle')}
+                onClose={() => setCreateOpen(false)}
+                width={520}
+                footer={
+                    <>
+                        <button type="button" className="btn" onClick={() => setCreateOpen(false)}>
+                            {t('common.cancel')}
+                        </button>
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                            disabled={createMutation.isPending}
+                            onClick={submitCreate}
+                        >
+                            {t('common.save')}
+                        </button>
+                    </>
+                }
+            >
+                <div className="form-stack">
+                    <label className="field">
+                        <span>{t('projects.name')}</span>
+                        <input
+                            className="input"
+                            value={createName}
+                            placeholder={t('projects.namePlaceholder')}
+                            autoFocus
+                            onChange={(e) => setCreateName(e.target.value)}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter') submitCreate();
+                            }}
+                        />
+                    </label>
+                    <div className="field">
+                        <span>{t('projects.classes')}</span>
+                        <ClassChips
+                            selected={createClasses}
+                            onToggle={(id) =>
+                                setCreateClasses((prev) =>
+                                    prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]
+                                )
+                            }
+                        />
+                    </div>
+                    <label className="field">
+                        <span>{t('projects.tags')}</span>
+                        <input
+                            className="input"
+                            value={createTags}
+                            placeholder={t('projects.tagsPlaceholder')}
+                            onChange={(e) => setCreateTags(e.target.value)}
+                        />
+                    </label>
+                </div>
             </Modal>
 
             <Modal
@@ -312,9 +442,21 @@ function ProjectDetail({
                         {project.versions.map((version) => (
                             <li key={version._id}>
                                 <span className="detail-list-title">{version.name}</span>
-                                <span className="muted">{version.lastActiveTime ? dayjs(version.lastActiveTime).format('YYYY-MM-DD HH:mm') : '-'}</span>
-                                <span className="muted"> · {version.totalTime !== undefined ? formatDuration(version.totalTime) : ''}</span>
-                                <button type="button" className="icon-btn danger detail-action" title={t('common.delete')} onClick={() => versionMutation.mutate(version._id)}>
+                                <span className="muted">
+                                    {version.lastActiveTime
+                                        ? dayjs(version.lastActiveTime).format('YYYY-MM-DD HH:mm')
+                                        : '-'}
+                                </span>
+                                <span className="muted">
+                                    {' '}
+                                    · {version.totalTime !== undefined ? formatDuration(version.totalTime) : ''}
+                                </span>
+                                <button
+                                    type="button"
+                                    className="icon-btn danger detail-action"
+                                    title={t('common.delete')}
+                                    onClick={() => versionMutation.mutate(version._id)}
+                                >
                                     <Trash2 size={13} />
                                 </button>
                             </li>
@@ -337,8 +479,15 @@ function ProjectDetail({
                             <li key={task._id}>
                                 <span className="detail-list-title">{task.name}</span>
                                 <span className="badge">{task.progress ?? 0}%</span>
-                                <span className="muted">{task.lastActiveTime ? dayjs(task.lastActiveTime).format('YYYY-MM-DD HH:mm') : '-'}</span>
-                                <button type="button" className="icon-btn danger detail-action" title={t('common.delete')} onClick={() => taskMutation.mutate(task._id)}>
+                                <span className="muted">
+                                    {task.lastActiveTime ? dayjs(task.lastActiveTime).format('YYYY-MM-DD HH:mm') : '-'}
+                                </span>
+                                <button
+                                    type="button"
+                                    className="icon-btn danger detail-action"
+                                    title={t('common.delete')}
+                                    onClick={() => taskMutation.mutate(task._id)}
+                                >
                                     <Trash2 size={13} />
                                 </button>
                             </li>
@@ -352,7 +501,11 @@ function ProjectDetail({
                 {(project.classes ?? []).map((clsId) => {
                     const cls = classMap.get(clsId);
                     return (
-                        <span key={clsId} className="badge" style={{ background: `${cls?.color || '#6366f1'}1a`, color: cls?.color || '#6366f1' }}>
+                        <span
+                            key={clsId}
+                            className="badge"
+                            style={{ background: `${cls?.color || '#6366f1'}1a`, color: cls?.color || '#6366f1' }}
+                        >
                             {cls?.name || clsId}
                         </span>
                     );
@@ -368,7 +521,12 @@ function ProjectDetail({
                         <button type="button" className="btn" onClick={() => setVersionModalOpen(false)}>
                             {t('common.cancel')}
                         </button>
-                        <button type="button" className="btn btn-primary" disabled={!versionName.trim() || createVersionMutation.isPending} onClick={() => createVersionMutation.mutate()}>
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                            disabled={!versionName.trim() || createVersionMutation.isPending}
+                            onClick={() => createVersionMutation.mutate()}
+                        >
                             {t('common.save')}
                         </button>
                     </>
@@ -376,7 +534,12 @@ function ProjectDetail({
             >
                 <label className="field">
                     <span>{t('projects.versionName')}</span>
-                    <input className="input" autoFocus value={versionName} onChange={(e) => setVersionName(e.target.value)} />
+                    <input
+                        className="input"
+                        autoFocus
+                        value={versionName}
+                        onChange={(e) => setVersionName(e.target.value)}
+                    />
                 </label>
             </Modal>
             <Modal
@@ -389,7 +552,12 @@ function ProjectDetail({
                         <button type="button" className="btn" onClick={() => setTaskModalOpen(false)}>
                             {t('common.cancel')}
                         </button>
-                        <button type="button" className="btn btn-primary" disabled={!taskName.trim() || createTaskMutation.isPending} onClick={() => createTaskMutation.mutate()}>
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                            disabled={!taskName.trim() || createTaskMutation.isPending}
+                            onClick={() => createTaskMutation.mutate()}
+                        >
                             {t('common.save')}
                         </button>
                     </>
@@ -398,12 +566,21 @@ function ProjectDetail({
                 <div className="form-stack">
                     <label className="field">
                         <span>{t('projects.taskName')}</span>
-                        <input className="input" autoFocus value={taskName} onChange={(e) => setTaskName(e.target.value)} />
+                        <input
+                            className="input"
+                            autoFocus
+                            value={taskName}
+                            onChange={(e) => setTaskName(e.target.value)}
+                        />
                     </label>
                     <div className="form-grid two">
                         <label className="field">
                             <span>{t('projects.versions')}</span>
-                            <select className="input" value={taskVersionId} onChange={(e) => setTaskVersionId(e.target.value)}>
+                            <select
+                                className="input"
+                                value={taskVersionId}
+                                onChange={(e) => setTaskVersionId(e.target.value)}
+                            >
                                 <option value="">{t('projects.noVersion')}</option>
                                 {(project.versions ?? []).map((v) => (
                                     <option key={v._id} value={v._id}>
@@ -414,7 +591,14 @@ function ProjectDetail({
                         </label>
                         <label className="field">
                             <span>{t('tasks.progress')}</span>
-                            <input className="input" type="number" min={0} max={100} value={taskProgress} onChange={(e) => setTaskProgress(Number(e.target.value))} />
+                            <input
+                                className="input"
+                                type="number"
+                                min={0}
+                                max={100}
+                                value={taskProgress}
+                                onChange={(e) => setTaskProgress(Number(e.target.value))}
+                            />
                         </label>
                     </div>
                 </div>
