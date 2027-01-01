@@ -5,8 +5,16 @@ import { Square, X } from 'lucide-react';
 import { useToastStore } from '../stores/toastStore';
 import { useT } from '../i18n/useT';
 import { formatDuration } from '../utils/format';
-import { buildEditableText, buildLogBody, finishActiveTimer, readActiveTimer } from '../utils/quickTimer';
+import {
+    buildEditableText,
+    buildLogBody,
+    extractQuickClasses,
+    finishActiveTimer,
+    readActiveTimer,
+    toggleClassInText
+} from '../utils/quickTimer';
 import QuickTextEditor from './QuickTextEditor';
+import ClassChips from './ClassChips';
 
 /**
  * Stop-timer dialog: opened by the end-timer shortcut while an activity is being timed.
@@ -92,6 +100,13 @@ export default function StopTimer({ onClose }: { onClose: () => void }) {
                     onEscape={onClose}
                     onSubmit={() => void submit()}
                 />
+                <div className="quick-capture-classes">
+                    <span className="quick-capture-classes-label">{t('quickCapture.classLabel')}</span>
+                    <ClassChips
+                        selected={extractQuickClasses(content).classes}
+                        onToggle={(id) => setContent((prev) => toggleClassInText(prev, id))}
+                    />
+                </div>
                 <div className="quick-capture-foot">
                     <span className="quick-capture-draft">
                         {t('quickCapture.elapsed')}

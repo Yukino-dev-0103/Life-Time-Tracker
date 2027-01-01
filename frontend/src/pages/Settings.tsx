@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ChangeEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check, ImagePlus, Save, Trash2, X } from 'lucide-react';
+import { Check, CircleDot, ImagePlus, Save, Trash2, X } from 'lucide-react';
 import {
     deleteClass,
     fetchClasses,
@@ -13,6 +13,7 @@ import {
 import { useAppStore } from '../stores/appStore';
 import { useToastStore } from '../stores/toastStore';
 import { useT } from '../i18n/useT';
+import { CLASS_ICON_OPTIONS, defaultClassIconKey, normalizeIconKey, resolveClassIcon } from '../utils/classIcon';
 import Modal from '../components/ui/Modal';
 import { ErrorState, LoadingState } from '../components/ui/StateViews';
 
@@ -287,10 +288,7 @@ function ApplicationSettings({
                 {backgroundImage ? (
                     <div className="bg-preview">
                         <div className="bg-preview-label">{t('settings.backgroundImagePreview')}</div>
-                        <div
-                            className="bg-preview-stage"
-                            style={{ backgroundImage: `url("${previewUrl}")` }}
-                        />
+                        <div className="bg-preview-stage" style={{ backgroundImage: `url("${previewUrl}")` }} />
                     </div>
                 ) : null}
                 <div className="form-grid appearance-row">
@@ -314,11 +312,7 @@ function ApplicationSettings({
                             <label className="btn file-picker-btn">
                                 <ImagePlus size={14} />
                                 {t('settings.chooseImage')}
-                                <input
-                                    type="file"
-                                    accept="image/*"
-                                    onChange={(e) => onPickImage(e, 'logoImage')}
-                                />
+                                <input type="file" accept="image/*" onChange={(e) => onPickImage(e, 'logoImage')} />
                             </label>
                             <button
                                 type="button"
@@ -410,6 +404,7 @@ function ClassesSettings({
     onRetry: () => void;
 }) {
     const t = useT();
+    const language = useAppStore((s) => s.language);
     const queryClient = useQueryClient();
     const setClasses = useAppStore((s) => s.setClasses);
     const pushToast = useToastStore((s) => s.pushToast);
@@ -419,11 +414,13 @@ function ClassesSettings({
     const updateMutation = useMutation({
         mutationFn: (cls: LogClass) => {
             const patch = editing[cls._id] ?? {};
-            return updateClass(cls._id, {
+            const payload: Partial<LogClass> = {
                 _id: cls._id,
                 name: patch.name ?? cls.name,
                 color: patch.color ?? cls.color
-            });
+            };
+            if (patch.icon !== undefined) payload.icon = patch.icon;
+            return updateClass(cls._id, payload);
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['classes'] });
@@ -457,6 +454,17 @@ function ClassesSettings({
                     const name = patch.name ?? cls.name;
                     const color = patch.color ?? cls.color ?? '#6366f1';
                     const changed = editing[cls._id] !== undefined;
+                    const iconValue =
+                        patch.icon !== undefined
+                            ? (normalizeIconKey(patch.icon) ?? '')
+                            : (normalizeIconKey(cls.icon) ?? defaultClassIconKey(cls) ?? '');
+                    const resolved = resolveClassIcon({
+                        _id: cls._id,
+                        name,
+                        color,
+                        icon: patch.icon !== undefined ? patch.icon : cls.icon
+                    });
+                    const Icon = resolved?.Icon ?? CircleDot;
                     return (
                         <div key={cls._id} className="class-edit-row">
                             <span className="badge mono">{cls._id}</span>
@@ -482,6 +490,29 @@ function ClassesSettings({
                                 }
                             />
                             <span className="muted mono">{color}</span>
+                            <span className="class-icon-cell">
+                                <span className="class-icon-dot" style={{ background: color }}>
+                                    <Icon size={13} color="#fff" strokeWidth={2.2} />
+                                </span>
+                                <select
+                                    className="input class-icon-select"
+                                    title={t('settings.classIcon')}
+                                    value={iconValue}
+                                    onChange={(e) =>
+                                        setEditing((prev) => ({
+                                            ...prev,
+                                            [cls._id]: { ...prev[cls._id], icon: e.target.value }
+                                        }))
+                                    }
+                                >
+                                    <option value="">{t('settings.classIconDefault')}</option>
+                                    {CLASS_ICON_OPTIONS.map((option) => (
+                                        <option key={option.key} value={option.key}>
+                                            {language === 'zh' ? option.zh : option.en}
+                                        </option>
+                                    ))}
+                                </select>
+                            </span>
                             <button
                                 type="button"
                                 className="btn btn-sm btn-ghost"

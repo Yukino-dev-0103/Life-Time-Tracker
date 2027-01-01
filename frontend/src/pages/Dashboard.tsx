@@ -2,21 +2,7 @@ import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import type { EChartsCoreOption } from 'echarts/core';
-import {
-    ArrowDownRight,
-    ArrowUpRight,
-    BedDouble,
-    Bike,
-    BookOpen,
-    Briefcase,
-    CircleDot,
-    Coffee,
-    Film,
-    Minus,
-    Moon,
-    Sun,
-    Target
-} from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Minus, Target } from 'lucide-react';
 import {
     fetchGoals,
     fetchLogs,
@@ -36,6 +22,7 @@ import Sparkline from '../components/ui/Sparkline';
 import ProgressRing from '../components/ui/ProgressRing';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/StateViews';
 import { formatDuration, formatPercent, granularityRange, rangeToDate, type DateType } from '../utils/format';
+import { resolveLogIcon, type ClassLike } from '../utils/classIcon';
 
 const DATE_TABS: { key: DateType; labelKey: string }[] = [
     { key: 'yesterday', labelKey: 'dashboard.tab.yesterday' },
@@ -734,38 +721,10 @@ function ActivityTimeline() {
     );
 }
 
-function timelineIcon(clsId?: string, signs?: string[]) {
-    if (signs?.includes('wake')) return Sun;
-    if (signs?.includes('sleep')) return Moon;
-    switch (clsId) {
-        case 'SPR':
-            return Bike;
-        case 'WK':
-            return Briefcase;
-        case 'STU':
-            return BookOpen;
-        case 'NT':
-            return Coffee;
-        case 'ENT':
-            return Film;
-        case 'BRK':
-            return BedDouble;
-        default:
-            return CircleDot;
-    }
-}
-
-function TimelineItem({
-    log,
-    classMap,
-    showDate
-}: {
-    log: Log;
-    classMap: Map<string, { _id: string; name: string; color?: string }>;
-    showDate: boolean;
-}) {
+function TimelineItem({ log, classMap, showDate }: { log: Log; classMap: Map<string, ClassLike>; showDate: boolean }) {
+    const resolved = resolveLogIcon(log, classMap);
     const primaryClass = log.classes?.[0] ? classMap.get(log.classes[0]) : undefined;
-    const color = primaryClass?.color || '#6366f1';
+    const color = resolved.color || primaryClass?.color || '#6366f1';
     const project = log.project && typeof log.project === 'object' ? log.project : null;
     const task = log.task && typeof log.task === 'object' ? log.task : null;
     const version = log.version && typeof log.version === 'object' ? log.version : null;
@@ -781,10 +740,7 @@ function TimelineItem({
             </div>
             <div className="timeline-rail">
                 <span className="timeline-dot" style={{ background: color }}>
-                    {(() => {
-                        const Icon = timelineIcon(log.classes?.[0], log.signs);
-                        return <Icon size={13} color="#fff" strokeWidth={2.2} />;
-                    })()}
+                    <resolved.Icon size={13} color="#fff" strokeWidth={2.2} />
                 </span>
             </div>
             <div className="timeline-card">

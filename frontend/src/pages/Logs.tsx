@@ -17,6 +17,7 @@ import { useT } from '../i18n/useT';
 import EChart from '../components/ui/EChart';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/StateViews';
 import { formatDuration } from '../utils/format';
+import { resolveLogIcon, type ClassLike } from '../utils/classIcon';
 import { bucketLabel, makeCalendarHeatmapOption } from './reports/common';
 
 interface Filters {
@@ -332,18 +333,13 @@ function LogsTable({
     );
 }
 
-function LogsTimeline({
-    logs,
-    classMap
-}: {
-    logs: Log[];
-    classMap: Map<string, { _id: string; name: string; color?: string }>;
-}) {
+function LogsTimeline({ logs, classMap }: { logs: Log[]; classMap: Map<string, ClassLike> }) {
     return (
         <div className="logs-timeline">
             {logs.map((log) => {
+                const resolved = resolveLogIcon(log, classMap);
                 const cls = log.classes?.[0] ? classMap.get(log.classes[0]) : undefined;
-                const color = cls?.color || '#6366f1';
+                const color = resolved.color || cls?.color || '#6366f1';
                 const project = log.project && typeof log.project === 'object' ? log.project : null;
                 const task = log.task && typeof log.task === 'object' ? log.task : null;
                 const content = (log.content || '').trim();
@@ -353,7 +349,9 @@ function LogsTimeline({
                             <span className="timeline-date">{dayjs(log.start).format('YYYY-MM-DD')}</span>
                             <span className="timeline-hour">{dayjs(log.start).format('HH:mm')}</span>
                         </div>
-                        <span className="logs-timeline-dot" style={{ background: color }} />
+                        <span className="logs-timeline-dot" style={{ background: color }}>
+                            <resolved.Icon size={12} color="#fff" strokeWidth={2.2} />
+                        </span>
                         <div className="timeline-card">
                             <div className="timeline-card-head">
                                 <span className="timeline-title">

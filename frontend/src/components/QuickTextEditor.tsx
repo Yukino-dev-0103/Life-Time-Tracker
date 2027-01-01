@@ -1,14 +1,10 @@
-import {
-    useEffect,
-    useRef,
-    useState,
-    type ChangeEvent,
-    type KeyboardEvent,
-    type RefObject
-} from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent, type RefObject } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { CircleDot } from 'lucide-react';
 import { fetchTags } from '../api/client';
+import { useAppStore } from '../stores/appStore';
 import { useT } from '../i18n/useT';
+import { resolveClassIcon } from '../utils/classIcon';
 
 interface QuickTextEditorProps {
     value: string;
@@ -16,17 +12,30 @@ interface QuickTextEditorProps {
     placeholder?: string;
     rows?: number;
     autoFocus?: boolean;
-    /** Called on Ctrl+Enter (when the tag menu is closed). */
+    /** Called on Ctrl+Enter (when the suggestion menu is closed). */
     onSubmit?: () => void;
-    /** Called on Escape (when the tag menu is closed). */
+    /** Called on Escape (when the suggestion menu is closed). */
     onEscape?: () => void;
     inputRef?: RefObject<HTMLTextAreaElement | null>;
 }
 
+interface TriggerToken {
+    kind: 'tag' | 'class';
+    query: string;
+    start: number;
+}
+
+type MenuOption =
+    | { kind: 'create-tag'; name: string }
+    | { kind: 'existing-tag'; name: string }
+    | { kind: 'class'; cls: { _id: string; name: string; color?: string; icon?: string } };
+
 /**
- * Multi-line editor with inline `#tag` suggestions shared by the quick-capture
- * and stop-timer dialogs. Typing `#` lists existing tags (via `/tags`) and offers
- * to create a new tag from the typed keyword; selection inserts `#name `.
+ * Multi-line editor with inline suggestions shared by the quick-capture and
+ * stop-timer dialogs. Typing `#` lists existing tags (via `/tags`) and offers to
+ * create a new tag from the typed keyword; selection inserts `#name `. Typing `{`
+ * lists log classes (with their icons) and inserts `{CLASS} ` so the recorded
+ * entry maps to that class's icon and color on the timeline.
  */
 export default function QuickTextEditor({
     value,
@@ -39,11 +48,12 @@ export default function QuickTextEditor({
     inputRef: externalRef
 }: QuickTextEditorProps) {
     const t = useT();
+    const classes = useAppStore((s) => s.classes);
     const internalRef = useRef<HTMLTextAreaElement>(null);
     const inputRef = externalRef ?? internalRef;
     const editorRef = useRef<HTMLDivElement>(null);
     const mirrorRef = useRef<HTMLDivElement>(null);
-    const [tagToken, setTagToken] = useState<{ query: string; start: number } | null>(null);
+    const [token, setToken] = useState<TriggerToken | null>(null);
     const [menuIndex, setMenuIndex] = useState(0);
     const [menuPos, setMenuPos] = useState({ top: 34, left: 0 });
     const tagsQuery = useQuery({ queryKey: ['tags'], queryFn: fetchTags });
@@ -53,39 +63,59 @@ export default function QuickTextEditor({
     }, [autoFocus, inputRef]);
 
     const existingTags = (tagsQuery.data ?? []).map((tag) => tag.name).filter(Boolean);
-    const tagKeyword = (tagToken?.query ?? '').trim();
-    const normalizedKeyword = tagKeyword.toLowerCase();
+    const keyword = (token?.query ?? '').trim();
+    const normalizedKeyword = keyword.toLowerCase();
     const matchedTags = normalizedKeyword
         ? existingTags.filter((name) => name.toLowerCase().includes(normalizedKeyword))
         : existingTags;
     const hasExactTag = existingTags.some((name) => name.toLowerCase() === normalizedKeyword);
-    const tagOptions: Array<{ kind: 'create' | 'existing'; name: string }> = [
-        ...(normalizedKeyword && !hasExactTag ? [{ kind: 'create' as const, name: tagKeyword }] : []),
-        ...matchedTags.map((name) => ({ kind: 'existing' as const, name }))
-    ];
-    const menuOpen = tagToken !== null;
+    const matchedClasses = normalizedKeyword
+        ? classes.filter(
+              (cls) =>
+                  cls._id.toLowerCase().includes(normalizedKeyword) ||
+                  (cls.name ?? '').toLowerCase().includes(normalizedKeyword)
+          )
+        : classes;
 
-    const detectTagToken = (text: string, caret: number): { query: string; start: number } | null => {
+    let options: MenuOption[] = [];
+    if (token?.kind === 'tag') {
+        options = [
+            ...(normalizedKeyword && !hasExactTag ? [{ kind: 'create-tag' as const, name: keyword }] : []),
+            ...matchedTags.map((name) => ({ kind: 'existing-tag' as const, name }))
+        ];
+    } else if (token?.kind === 'class') {
+        options = matchedClasses.map((cls) => ({
+            kind: 'class' as const,
+            cls: { _id: cls._id, name: cls.name, color: cls.color, icon: cls.icon }
+        }));
+    }
+    const menuOpen = token !== null;
+
+    const detectToken = (text: string, caret: number): TriggerToken | null => {
         const before = text.slice(0, caret);
-        const match = before.match(/(?:^|[\s\u4e00-\u9fff])#([^\s#]*)$/);
-        if (!match) return null;
-        return { query: match[1], start: caret - match[1].length - 1 };
+        const classMatch = before.match(/(?:^|[\s\u4e00-\u9fff])\{([^\s{}]*)$/);
+        if (classMatch) {
+            return { kind: 'class', query: classMatch[1], start: caret - classMatch[1].length - 1 };
+        }
+        const tagMatch = before.match(/(?:^|[\s\u4e00-\u9fff])#([^\s#]*)$/);
+        if (!tagMatch) return null;
+        return { kind: 'tag', query: tagMatch[1], start: caret - tagMatch[1].length - 1 };
     };
 
-    const syncTagToken = (text: string, caret: number) => {
-        setTagToken(detectTagToken(text, caret));
+    const syncToken = (text: string, caret: number) => {
+        setToken(detectToken(text, caret));
         setMenuIndex(0);
     };
 
-    // Position the tag suggestion menu next to the caret using a hidden mirror.
+    // Position the suggestion menu next to the caret using a hidden mirror.
     useEffect(() => {
-        if (!tagToken) return;
+        if (!token) return;
         const ta = inputRef.current;
         const mirror = mirrorRef.current;
         const editor = editorRef.current;
         if (!ta || !mirror || !editor) return;
         mirror.style.width = `${ta.clientWidth}px`;
-        mirror.textContent = value.slice(0, tagToken.start);
+        mirror.textContent = value.slice(0, token.start);
         const marker = document.createElement('span');
         marker.textContent = '​';
         mirror.appendChild(marker);
@@ -94,45 +124,49 @@ export default function QuickTextEditor({
             top: marker.offsetTop + 30,
             left: Math.min(Math.max(0, marker.offsetLeft - 8), maxLeft)
         });
-    }, [tagToken, value, inputRef]);
+    }, [token, value, inputRef]);
 
-    const applyTag = (name: string) => {
-        if (!tagToken) return;
+    const applyToken = (insertText: string) => {
+        if (!token) return;
         const ta = inputRef.current;
         const caret = ta?.selectionStart ?? value.length;
-        const insert = `#${name} `;
-        const next = value.slice(0, tagToken.start) + insert + value.slice(caret);
-        const nextPos = tagToken.start + insert.length;
+        const next = value.slice(0, token.start) + insertText + value.slice(caret);
+        const nextPos = token.start + insertText.length;
         onChange(next);
-        setTagToken(null);
+        setToken(null);
         requestAnimationFrame(() => {
             ta?.focus();
             ta?.setSelectionRange(nextPos, nextPos);
         });
     };
 
+    const applyOption = (option: MenuOption) => {
+        if (option.kind === 'class') applyToken(`{${option.cls._id}} `);
+        else applyToken(`#${option.name} `);
+    };
+
     const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
         if (e.key === 'Escape') {
             e.preventDefault();
             e.stopPropagation();
-            if (menuOpen) setTagToken(null);
+            if (menuOpen) setToken(null);
             else onEscape?.();
             return;
         }
-        if (menuOpen && tagOptions.length) {
+        if (menuOpen && options.length) {
             if (e.key === 'ArrowDown') {
                 e.preventDefault();
-                setMenuIndex((i) => (i + 1) % tagOptions.length);
+                setMenuIndex((i) => (i + 1) % options.length);
                 return;
             }
             if (e.key === 'ArrowUp') {
                 e.preventDefault();
-                setMenuIndex((i) => (i - 1 + tagOptions.length) % tagOptions.length);
+                setMenuIndex((i) => (i - 1 + options.length) % options.length);
                 return;
             }
             if (e.key === 'Enter' || e.key === 'Tab') {
                 e.preventDefault();
-                applyTag(tagOptions[Math.min(menuIndex, tagOptions.length - 1)].name);
+                applyOption(options[Math.min(menuIndex, options.length - 1)]);
                 return;
             }
         }
@@ -145,7 +179,7 @@ export default function QuickTextEditor({
     const handleChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
         const next = e.target.value;
         onChange(next);
-        syncTagToken(next, e.target.selectionStart ?? next.length);
+        syncToken(next, e.target.selectionStart ?? next.length);
     };
 
     return (
@@ -158,8 +192,8 @@ export default function QuickTextEditor({
                 rows={rows}
                 onChange={handleChange}
                 onKeyDown={onKeyDown}
-                onSelect={(e) => syncTagToken(e.currentTarget.value, e.currentTarget.selectionStart ?? 0)}
-                onBlur={() => window.setTimeout(() => setTagToken(null), 120)}
+                onSelect={(e) => syncToken(e.currentTarget.value, e.currentTarget.selectionStart ?? 0)}
+                onBlur={() => window.setTimeout(() => setToken(null), 120)}
             />
             <div className="quick-capture-input quick-capture-mirror" ref={mirrorRef} aria-hidden="true" />
             {menuOpen ? (
@@ -168,24 +202,56 @@ export default function QuickTextEditor({
                     style={{ top: menuPos.top, left: menuPos.left }}
                     onMouseDown={(e) => e.preventDefault()}
                 >
-                    {tagOptions.length ? (
-                        tagOptions.map((option, index) => (
-                            <button
-                                key={`${option.kind}-${option.name}`}
-                                type="button"
-                                className={'quick-tag-item' + (index === menuIndex ? ' active' : '')}
-                                onMouseEnter={() => setMenuIndex(index)}
-                                onClick={() => applyTag(option.name)}
-                            >
-                                <span>{option.name}</span>
-                                {option.kind === 'create' ? (
-                                    <span className="quick-tag-badge">{t('quickCapture.newTag')}</span>
-                                ) : null}
-                            </button>
-                        ))
+                    {options.length ? (
+                        options.map((option, index) => {
+                            const active = index === menuIndex;
+                            if (option.kind === 'class') {
+                                const cls = option.cls;
+                                const resolved = resolveClassIcon(cls);
+                                const Icon = resolved?.Icon ?? CircleDot;
+                                return (
+                                    <button
+                                        key={`class-${cls._id}`}
+                                        type="button"
+                                        className={'quick-tag-item' + (active ? ' active' : '')}
+                                        onMouseEnter={() => setMenuIndex(index)}
+                                        onClick={() => applyOption(option)}
+                                    >
+                                        <span className="quick-tag-item-main">
+                                            <span
+                                                className="class-icon-dot"
+                                                style={{ background: cls.color || '#6366f1' }}
+                                            >
+                                                <Icon size={12} color="#fff" strokeWidth={2.2} />
+                                            </span>
+                                            <span>{cls.name || cls._id}</span>
+                                        </span>
+                                        <span className="quick-tag-badge mono">{cls._id}</span>
+                                    </button>
+                                );
+                            }
+                            return (
+                                <button
+                                    key={`${option.kind}-${option.name}`}
+                                    type="button"
+                                    className={'quick-tag-item' + (active ? ' active' : '')}
+                                    onMouseEnter={() => setMenuIndex(index)}
+                                    onClick={() => applyOption(option)}
+                                >
+                                    <span>{option.name}</span>
+                                    {option.kind === 'create-tag' ? (
+                                        <span className="quick-tag-badge">{t('quickCapture.newTag')}</span>
+                                    ) : null}
+                                </button>
+                            );
+                        })
                     ) : (
                         <div className="quick-tag-empty">
-                            {tagsQuery.isLoading ? t('quickCapture.tagLoading') : t('quickCapture.tagEmpty')}
+                            {token?.kind === 'class'
+                                ? t('quickCapture.classEmpty')
+                                : tagsQuery.isLoading
+                                  ? t('quickCapture.tagLoading')
+                                  : t('quickCapture.tagEmpty')}
                         </div>
                     )}
                 </div>

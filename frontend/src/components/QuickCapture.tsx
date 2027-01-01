@@ -5,11 +5,14 @@ import { Send, X } from 'lucide-react';
 import { useToastStore } from '../stores/toastStore';
 import { useT } from '../i18n/useT';
 import QuickTextEditor from './QuickTextEditor';
+import ClassChips from './ClassChips';
 import {
     appendLogLine,
     buildLogLine,
+    extractQuickClasses,
     finishActiveTimer,
     readActiveTimer,
+    toggleClassInText,
     writeActiveTimer
 } from '../utils/quickTimer';
 
@@ -126,6 +129,13 @@ export default function QuickCapture({ onClose }: { onClose: () => void }) {
                     onEscape={onClose}
                     onSubmit={() => void submit()}
                 />
+                <div className="quick-capture-classes">
+                    <span className="quick-capture-classes-label">{t('quickCapture.classLabel')}</span>
+                    <ClassChips
+                        selected={extractQuickClasses(content).classes}
+                        onToggle={(id) => setContent((prev) => toggleClassInText(prev, id))}
+                    />
+                </div>
                 <div className="quick-capture-foot">
                     <span className="quick-capture-draft">
                         {t('quickCapture.draft')} · {content.length}

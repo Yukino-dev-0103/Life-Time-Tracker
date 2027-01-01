@@ -63,47 +63,88 @@ export function extractQuickTags(text: string): { text: string; tags: string[] }
     return { text: cleaned, tags };
 }
 
+/** Extract inline `{CLASS}` tokens (e.g. `{SPR}` or `{SPR,NT}`) and remove them from the content. */
+export function extractQuickClasses(text: string): { text: string; classes: string[] } {
+    const classes: string[] = [];
+    const cleaned = text
+        .replace(/\{([^{}]*)\}/g, (_match, inner: string) => {
+            inner
+                .split(',')
+                .map((cls) => cls.trim())
+                .filter(Boolean)
+                .forEach((cls) => {
+                    if (!classes.includes(cls)) classes.push(cls);
+                });
+            return ' ';
+        })
+        .replace(/\s+/g, ' ')
+        .trim();
+    return { text: cleaned, classes };
+}
+
+const AUTO_TAG_MAX_LENGTH = 24;
+
+/** Make a safe `[tag]` value from free text (strip log-syntax characters, collapse spaces). */
+function sanitizeAutoTag(text: string): string {
+    return text
+        .replace(/[[\]{},<>$`#()]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, AUTO_TAG_MAX_LENGTH)
+        .trim();
+}
+
 /**
  * Build the log body (everything after the time prefix) from the user's text.
- * Inline `#tag` tokens become the log's `[tag]` block; explicit `[tag]` syntax is kept;
- * plain text falls back to the default tag so the parser keeps its content.
+ * Inline `{CLASS}` tokens become the class prefix `{CLASS}`; inline `#tag` tokens
+ * become the log's `[tag]` block; explicit `[tag]` syntax is kept. When no tag is
+ * given, the typed text itself becomes the custom tag (old-style `[听音乐] 听音乐`)
+ * instead of a fixed default tag; `defaultTag` is only a last-resort fallback for
+ * text with no usable tag characters.
  */
 export function buildLogBody(text: string, defaultTag: string): { body: string; text: string } {
-    const parsed = extractQuickTags(text);
-    let body: string;
+    const classParsed = extractQuickClasses(text);
+    const parsed = extractQuickTags(classParsed.text);
+    const classPrefix = classParsed.classes.length ? `{${classParsed.classes.join(',')}}` : '';
+    let tagPart: string;
     if (parsed.tags.length) {
-        body = `[${parsed.tags.join(',')}] ${parsed.text}`;
+        tagPart = `[${parsed.tags.join(',')}] ${parsed.text}`;
     } else if (/\[[^\]]+\]/.test(parsed.text)) {
-        body = parsed.text;
+        tagPart = parsed.text;
     } else {
-        body = `[${defaultTag}] ${parsed.text}`;
+        const autoTag = sanitizeAutoTag(parsed.text) || defaultTag;
+        tagPart = `[${autoTag}] ${parsed.text}`;
     }
-    return { body, text: parsed.text };
+    return { body: `${classPrefix}${tagPart}`, text: parsed.text };
 }
 
 /** Build the start log line from the user's text. */
-export function buildLogLine(
-    timeStr: string,
-    text: string,
-    defaultTag: string
-): { line: string; text: string } {
+export function buildLogLine(timeStr: string, text: string, defaultTag: string): { line: string; text: string } {
     const entry = buildLogBody(text, defaultTag);
     return { line: `${timeStr} ${entry.body}`, text: entry.text };
 }
 
-/** Convert a timer's log line into editable form, e.g. `#交通 测试事项`. */
+/** Convert a timer's log line into editable form, e.g. `{SPR} #交通 测试事项`. */
 export function buildEditableText(timer: ActiveTimer): string {
     const rest = timer.line.startsWith(`${timer.startTime} `)
         ? timer.line.slice(timer.startTime.length + 1)
         : timer.line;
-    const match = rest.match(/^\s*\[([^\]]+)\]\s*([\s\S]*)$/);
+    let remaining = rest;
+    let classPrefix = '';
+    const classMatch = remaining.match(/^\s*(\{[^{}]*\})\s*/);
+    if (classMatch) {
+        classPrefix = classMatch[1];
+        remaining = remaining.slice(classMatch[0].length);
+    }
+    const match = remaining.match(/^\s*\[([^\]]+)\]\s*([\s\S]*)$/);
     if (match) {
         const tags = match[1]
             .split(',')
             .map((tag) => tag.trim())
             .filter(Boolean);
         const hashtags = tags.map((tag) => `#${tag}`).join(' ');
-        return `${hashtags}${match[2] ? ` ${match[2].trim()}` : ''}`.trim();
+        const textPart = [classPrefix, hashtags, match[2] ? match[2].trim() : ''].filter(Boolean).join(' ');
+        return textPart.trim();
     }
     return timer.text || rest;
 }
@@ -122,17 +163,11 @@ export async function appendLogLine(date: string, line: string): Promise<void> {
  * `bodyOverride` (e.g. the edited content from the stop dialog) replaces the
  * original body after the time prefix when provided.
  */
-export async function finishActiveTimer(
-    timer: ActiveTimer,
-    endAt: dayjs.Dayjs,
-    bodyOverride?: string
-): Promise<void> {
+export async function finishActiveTimer(timer: ActiveTimer, endAt: dayjs.Dayjs, bodyOverride?: string): Promise<void> {
     const endTime = endAt.format('H:mm');
     const rest =
         bodyOverride ??
-        (timer.line.startsWith(`${timer.startTime} `)
-            ? timer.line.slice(timer.startTime.length + 1)
-            : timer.line);
+        (timer.line.startsWith(`${timer.startTime} `) ? timer.line.slice(timer.startTime.length + 1) : timer.line);
     const rangeLine = `${timer.startTime}~${endTime} ${rest}`;
     const existing = await fetchLogContent(timer.date);
     const previous = existing.fileContent ?? '';
@@ -147,4 +182,11 @@ export async function finishActiveTimer(
     }
     await importLogContent(timer.date, nextContent);
     clearActiveTimer();
+}
+
+/** Toggle a single class in quick-capture editor text (clicking an active class clears it). */
+export function toggleClassInText(text: string, classId: string): string {
+    const classParsed = extractQuickClasses(text);
+    if (classParsed.classes.includes(classId)) return classParsed.text;
+    return `{${classId}} ${classParsed.text}`.trim();
 }
